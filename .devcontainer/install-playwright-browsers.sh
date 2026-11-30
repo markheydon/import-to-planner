@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Installs Chromium for C# Playwright E2E (Microsoft.Playwright via NuGet playwright.ps1).
-# No Node.js or npm — see tests/ImportToPlanner.E2E.Tests/README.md.
+# No Node.js or npm - see tests/ImportToPlanner.E2E.Tests/README.md.
 
 set -euo pipefail
 

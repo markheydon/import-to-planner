@@ -33,6 +33,13 @@ Azurite), GitHub CLI, Azure CLI, and dev-agent tooling via markheydon Dev Contai
 Spec Kit is installed by the container feature; you do not need a separate `uv` or
 `setup-spec-kit.sh` step.
 
+Aspire CLI, Spec Kit, and dev-agent tooling are supplied by pinned
+[markheydon Dev Container features](https://github.com/markheydon/devcontainer-features) referenced in
+[`devcontainer-lock.json`](.devcontainer/devcontainer-lock.json). Upgrade those features deliberately
+(rebuild the container and run the full validation baseline) rather than floating unpinned tags in
+`devcontainer.json`. The base image is `mcr.microsoft.com/devcontainers/dotnet:10.0`, which includes
+PowerShell (`pwsh`) used by Playwright browser install when you opt in with `INSTALL_PLAYWRIGHT_E2E=1`.
+
 ### Optional local tooling
 
 - Aspire CLI (`aspire`) is recommended for contributor workflows. The AppHost and VS Code launch profiles use it to run authority-based sign-in paths with consistent storage wiring.

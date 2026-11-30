@@ -23,7 +23,7 @@ rg_args=(
   tests
 )
 
-for dir in docs adr specs plan .github website/content .specify/memory; do
+for dir in docs adr specs plan .github website/content .specify .agents .cursor .devcontainer scripts; do
   if [[ -d "$dir" ]]; then
     rg_args+=("$dir")
   fi
@@ -36,7 +36,7 @@ for md in AGENTS.md CONVENTIONS.md README.md SCOPE.md VERSIONING.md GOALS.md CON
 done
 
 if matches="$(rg "${rg_args[@]}" 2>/dev/null)"; then
-  echo "Em dash (U+2014) is forbidden in product sources."
+  echo "Em dash (U+2014) is forbidden in repository sources."
   echo "Use spaced ASCII hyphen ' - ' in prose and comments; use '-' for empty UI placeholders."
   echo "See CONVENTIONS.md (Documentation)."
   echo
@@ -44,4 +44,4 @@ if matches="$(rg "${rg_args[@]}" 2>/dev/null)"; then
   exit 1
 fi
 
-echo "No em dash found in product scope."
+echo "No em dash found in repository scope."
