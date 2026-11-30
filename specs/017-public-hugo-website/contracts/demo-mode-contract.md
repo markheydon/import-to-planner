@@ -41,8 +41,8 @@ real uploads as today).
 
 Deployment configuration MUST support:
 
-- `DemoMode:OperatorAllowlist` (or equivalent) — collection of object IDs and/or UPNs.
-- `DemoMode:DemoControlsEnabled` — boolean; false by default on production.
+- `DemoMode:OperatorAllowlist` (or equivalent) - collection of object IDs and/or UPNs.
+- `DemoMode:DemoControlsEnabled` - boolean; false by default on production.
 - Documentation in `docs/` MUST describe allowlist maintenance and safe environments for
   screenshot capture (staging/non-production expected).
 

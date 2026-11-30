@@ -12,7 +12,7 @@ Quick links:
 - Public docs: https://docs.importplanner.app
 - Contributor guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Developer quick-start: [docs/developer-quickstart.md](docs/developer-quickstart.md)
-- Public site (Hugo): `./scripts/invoke-hugo-site.sh build` — see [docs/developer-quickstart.md](docs/developer-quickstart.md)
+- Public site (Hugo): `./scripts/invoke-hugo-site.sh build` - see [docs/developer-quickstart.md](docs/developer-quickstart.md)
 - Architecture and governance: [.specify/memory/constitution.md](.specify/memory/constitution.md)
 
 ## Project Name and Description
@@ -49,7 +49,7 @@ Repository policy keeps self-hosting as a first-class supported path. Hosted or 
 Documentation split:
 
 - `website/content/`: public end-user and operator pages (Hugo; deploys on release tags)
-- `docs/`: internal contributor, engineering, and operational guidance — see [docs/README.md](docs/README.md)
+- `docs/`: internal contributor, engineering, and operational guidance - see [docs/README.md](docs/README.md)
 - `specs/`: Spec Kit feature specifications, plans, tasks, and contracts
 
 ## Key Features
@@ -199,7 +199,7 @@ For the full internal setup guide, including the recommended separate-registrati
   - Node.js (LTS) for local JavaScript syntax checks used in CI.
   - GitHub CLI for issue and pull request workflows.
 
-If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`.
+If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`. Container create provisions Playwright Chromium for E2E tests (see `tests/ImportToPlanner.E2E.Tests/README.md`).
 
 ### Restore, format, build, test
 
@@ -215,9 +215,9 @@ git ls-files '*.js' | xargs -n1 node --check
 
 The repository includes ready-made Aspire launch profiles in [.vscode/launch.json](.vscode/launch.json):
 
-- `Aspire: Run (Single Tenant - In Memory)` — recommended first run for contributors and local evaluation.
-- `Aspire: Run (Single Tenant + Graph)` — self-hosted single-tenant sign-in and real Planner calls.
-- `Aspire: Run (Multi Tenant + Hosted Storage)` — hosted shared multi-tenant verification with local hosted-storage emulation.
+- `Aspire: Run (Single Tenant - In Memory)` - recommended first run for contributors and local evaluation.
+- `Aspire: Run (Single Tenant + Graph)` - self-hosted single-tenant sign-in and real Planner calls.
+- `Aspire: Run (Multi Tenant + Hosted Storage)` - hosted shared multi-tenant verification with local hosted-storage emulation.
 
 The first profile is deliberately ordered first so a new VS Code user lands on the simplest path. Profile names are historical labels; all supported paths now use Graph plus storage-backed services.
 

@@ -62,8 +62,8 @@ Expected: Application and Domain contain no `Microsoft.Graph` / Kiota tokens; du
 
 Review:
 
-- `docs/csv-format.md` — optional Due Date, formats, full example only
-- `docs/troubleshooting.md` — invalid date as row-level validation
+- `docs/csv-format.md` - optional Due Date, formats, full example only
+- `docs/troubleshooting.md` - invalid date as row-level validation
 - Home compact accepted-fields line includes Due Date
 
 ## 5. Manual first-run (optional)

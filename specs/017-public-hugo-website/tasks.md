@@ -52,7 +52,7 @@ description: "Task list for Public Product Website, Documentation Layout, and Re
 - [X] T011 [P] Add `website/static/CNAME` with value `docs.importplanner.app` (FR-003)
 - [X] T012 [P] Set default `params.releaseVersion: unreleased` in `website/hugo.yaml` per `SitePublicationSettings` in data-model.md
 - [X] T013 [P] Add `website/layouts/_partials/custom/footer.html` (and optional `release-badge.html`) displaying `SitePublicationSettings.ReleaseVersionLabel` / Hugo `params.releaseVersion`
-- [X] T014 Audit and remove or disable legacy Jekyll/GitHub Pages **publish-on-main automation** targeting `docs/` only (FR-014), including repository **GitHub Pages** source branch/folder settings if still pointed at `docs/`; legacy end-user **content** under `docs/` is removed in US6 T063 after US1 migration — do not conflate automation retirement with content cutover; document replacement in `docs/release-runbook.md` stub if workflow removed before runbook is complete
+- [X] T014 Audit and remove or disable legacy Jekyll/GitHub Pages **publish-on-main automation** targeting `docs/` only (FR-014), including repository **GitHub Pages** source branch/folder settings if still pointed at `docs/`; legacy end-user **content** under `docs/` is removed in US6 T063 after US1 migration - do not conflate automation retirement with content cutover; document replacement in `docs/release-runbook.md` stub if workflow removed before runbook is complete
 
 **Checkpoint**: `hugo-validate` passes on an empty/minimal `website/` build; deploy workflow ready for tag dry-run.
 
@@ -159,7 +159,7 @@ description: "Task list for Public Product Website, Documentation Layout, and Re
 ### Implementation for User Story 5
 
 - [X] T050 [US5] Define `IDemoModeSession` / demo state port and commands in `src/ImportToPlanner.Application/` (`DemoModeSession.IsActive` defaults false at sign-in; forced false on sign-out per data-model.md)
-- [X] T051 [US5] Implement `DemoModeDeploymentPolicy` options (`OperatorAllowlist`, `DemoControlsEnabled` default false) in `src/ImportToPlanner.Web/` configuration binding matching `DemoMode:OperatorAllowlist` and `DemoMode:DemoControlsEnabled` contract names; committed `appsettings.json` (and Development template) MUST ship empty allowlist and safe defaults only — real Entra object IDs and/or operator UPNs MUST load from environment variables, .NET user secrets, or deployment-specific configuration, not from source control (per plan.md security note)
+- [X] T051 [US5] Implement `DemoModeDeploymentPolicy` options (`OperatorAllowlist`, `DemoControlsEnabled` default false) in `src/ImportToPlanner.Web/` configuration binding matching `DemoMode:OperatorAllowlist` and `DemoMode:DemoControlsEnabled` contract names; committed `appsettings.json` (and Development template) MUST ship empty allowlist and safe defaults only - real Entra object IDs and/or operator UPNs MUST load from environment variables, .NET user secrets, or deployment-specific configuration, not from source control (per plan.md security note)
 - [X] T052 [US5] Implement authorisation service in Application verifying allowlist (Entra object ID and/or normalised UPN); tenant administrator roles MUST NOT grant access
 - [X] T053 [US5] Register in-memory `DemoDataset` fixtures (synthetic groups, plans, tasks, CSV sample, report) in `src/ImportToPlanner.Application/` or dedicated fixtures project folder
 - [X] T054 [US5] Register demo-aware adapter routing in `src/ImportToPlanner.Web/Program.cs` composition root: synthetic read models when `DemoModeSession.IsActive`; no live `IPlannerGateway`/Graph for import steps
@@ -168,7 +168,7 @@ description: "Task list for Public Product Website, Documentation Layout, and Re
 - [X] T057 [US5] Add operator demo toggle UI (visible only when allowlisted AND `DemoControlsEnabled`) in `src/ImportToPlanner.Web/Components/Layout/MainLayout.razor` with clear demonstration labelling
 - [X] T058 [US5] Add persistent indicator when demo is active warning data is synthetic and Graph is not used for import steps
 - [X] T059 [US5] Clear demo session on sign-out in authentication pipeline (`src/ImportToPlanner.Web/Features/Authentication/` or session handler)
-- [X] T060 [US5] Document demo enablement (allowlist deployment pattern — empty committed template, operators configure IDs/UPNs via secrets or environment; policy, environments, privacy guarantees) in `docs/` engineering guidance per demo-mode-contract.md Documentation obligations
+- [X] T060 [US5] Document demo enablement (allowlist deployment pattern - empty committed template, operators configure IDs/UPNs via secrets or environment; policy, environments, privacy guarantees) in `docs/` engineering guidance per demo-mode-contract.md Documentation obligations
 - [X] T061 [US5] Update `website/content/import-workflow.md` with screenshots captured under demo mode when available (FR-016 SHOULD)
 
 **Checkpoint**: SC-005 privacy walkthrough possible; any Graph/upload during active demo is treated as defect.
@@ -190,7 +190,7 @@ description: "Task list for Public Product Website, Documentation Layout, and Re
 - [X] T066 [P] [US6] Update `.github/pull_request_template.md` documentation path guidance
 - [X] T067 [P] [US6] Update `.github/skills/end-user-docs/SKILL.md` to target `website/` and tag-only publish assumptions (FR-014)
 - [X] T068 [P] [US6] Update `.github/instructions/blazor-csharp.instructions.md` and other instruction files still pointing at `docs-internal/`
-- [X] T069 [US6] Search repository for remaining `docs-internal/` string references and update to `docs/` (`rg docs-internal` cleanup), including `.specify/memory/constitution.md` Delivery Workflow path to `docs/engineering-policies.md` (constitution amendment per governance section — maintainer approval on that file change)
+- [X] T069 [US6] Search repository for remaining `docs-internal/` string references and update to `docs/` (`rg docs-internal` cleanup), including `.specify/memory/constitution.md` Delivery Workflow path to `docs/engineering-policies.md` (constitution amendment per governance section - maintainer approval on that file change)
 - [X] T070 [US6] Add `docs/README.md` clarifying engineering-only scope and exclusion from Hugo artefact (FR-002)
 - [X] T071 [US6] Note supersession of `specs/007-end-user-docs-site/contracts/docs-site-contract.md` by `specs/017-public-hugo-website/contracts/public-site-contract.md` in `docs/release-runbook.md` or engineering README
 
@@ -205,7 +205,7 @@ description: "Task list for Public Product Website, Documentation Layout, and Re
 - [X] T072 [P] Run full `specs/017-public-hugo-website/quickstart.md` scenarios on a clean contributor machine and record gaps fixed in tasks or docs; record **SC-002** pass/fail (terms, privacy, support reachable within two clicks from app home/footer and public site per quickstart §8); record **SC-003** timing for §1 container preview; after US5, run quickstart.md §9 **SC-005** screenshot privacy checklist before publishing workflow images
 - [X] T073 [P] Verify built `website/public/` does not contain engineering-only strings (`engineering-policies`, `AppHost`) per quickstart.md §3
 - [X] T074 Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` after application changes
-- [X] T075 Run affected `dotnet test` projects covering demo mode and existing regression suites per `tests/README.md` (required for PRs touching application/demo code; Hugo-only changes rely on CI `hugo-validate` per plan constitution IX — no `dotnet test` gate for website-only PRs)
+- [X] T075 Run affected `dotnet test` projects covering demo mode and existing regression suites per `tests/README.md` (required for PRs touching application/demo code; Hugo-only changes rely on CI `hugo-validate` per plan constitution IX - no `dotnet test` gate for website-only PRs)
 - [X] T076 Confirm GitHub Pages repository settings document custom domain `docs.importplanner.app` aligned with `website/static/CNAME`
 - [X] T077 Run structured **SC-001** review: score pass/fail per mandatory obligation in `contracts/public-site-contract.md` (007 carry-forward, routes, navigation, **publication/version obligations** including tag-only live publish and explicit non-release labelling) and, where 017 defers, `specs/007-end-user-docs-site/contracts/docs-site-contract.md` page content obligations; record results in release checklist or runbook; require ≥90% mandatory items pass before first public site `v*` tag
 

@@ -43,16 +43,16 @@ If preview is blocked because **Task Name** could not be matched automatically:
 Common causes:
 
 - No source column mapped to **Task Name** (including files that use only unfamiliar headings).
-- Synonym headings that were not recognised — fix via the mapping editor rather than renaming the file externally.
+- Synonym headings that were not recognised - fix via the mapping editor rather than renaming the file externally.
 - Empty task names.
 - Invalid priority values.
 - Invalid due date values (row-level CSV validation, not a file separator error).
 - ISO due dates without zero-padded month or day (use `2026-05-31`, not `2026-5-31`).
-- Excel serial numbers in the Due Date column — use a recognised date shape instead.
-- Locale Excel CSV that uses semicolons — usually fine when the header uses semicolons consistently.
-- UTF-8 BOM at the start of the file — the app ignores a leading BOM; you do not need to remove it.
-- Mixed commas and semicolons in the header row — the app cannot determine the separator. Save as comma-separated UTF-8.
-- Tab- or pipe-separated files — not supported. Save as comma-separated UTF-8.
+- Excel serial numbers in the Due Date column - use a recognised date shape instead.
+- Locale Excel CSV that uses semicolons - usually fine when the header uses semicolons consistently.
+- UTF-8 BOM at the start of the file - the app ignores a leading BOM; you do not need to remove it.
+- Mixed commas and semicolons in the header row - the app cannot determine the separator. Save as comma-separated UTF-8.
+- Tab- or pipe-separated files - not supported. Save as comma-separated UTF-8.
 
 **File-level separator errors** (for example, “separator could not be determined” or “not supported”) mean the app could not read the file layout. They are different from a **missing Task Name heading**, which only appears after a separator has been chosen.
 
@@ -68,7 +68,7 @@ What to check:
 - The selected destination is available and you still have access.
 - Sign out and sign in again if consent or permissions recently changed.
 
-Individual unknown people in Assigned To cells are not a preview block — they appear as manual follow-up after import. Only a failed member lookup blocks preview.
+Individual unknown people in Assigned To cells are not a preview block - they appear as manual follow-up after import. Only a failed member lookup blocks preview.
 
 ## Unmatched people in Assigned To
 

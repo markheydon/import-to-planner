@@ -1,0 +1,47 @@
+name: Verify stack removal scripts
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: verify-stack-scripts-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  slim-and-build:
+    name: Remove stacks and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Install ripgrep
+        run: sudo apt-get update && sudo apt-get install -y ripgrep
+
+      - name: Remove Aspire and Spec Kit
+        run: |
+          bash scripts/remove-aspire.sh --yes
+          bash scripts/remove-spec-kit.sh --yes
+          bash scripts/verify-no-em-dash.sh
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          global-json-file: global.json
+
+      - name: Format, build, and test
+        run: |
+          dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
+          dotnet build ImportToPlanner.slnx -c Release -warnaserror
+          dotnet test ImportToPlanner.slnx -c Release --no-build

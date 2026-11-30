@@ -18,7 +18,7 @@ maintainer process only (no CI gate on deploy).
 | Field | Value |
 | --- | --- |
 | Approval date | 2026-09-30 |
-| Terms version reference | `website/content/terms.md` (last updated 30 September 2026; informed by Simply Docs ASP TR.IT.11 adaptation — not counsel-reviewed) |
+| Terms version reference | `website/content/terms.md` (last updated 30 September 2026; informed by Simply Docs ASP TR.IT.11 adaptation - not counsel-reviewed) |
 | Approver name / role | Director, MHCG LTD |
 
 ## Operational terms workflow
@@ -37,7 +37,7 @@ label parity is achievable at cut time.
 ### Staging versus tagged production
 
 - **Staging (hosted ACA)** tracks successful CI on `main` via
-  `.github/workflows/deploy-staging.yml` — see [ACA Staging Runbook](aca-staging-runbook.md).
+  `.github/workflows/deploy-staging.yml` - see [ACA Staging Runbook](aca-staging-runbook.md).
   Staging About labels use MinVer **pre-release** identifiers until the next official tag; they
   do **not** represent the live public documentation release.
 - **Tagged production** is the only routine path that updates the live public site (`v*` tag →
@@ -47,11 +47,11 @@ label parity is achievable at cut time.
 
 ### Release cut (ordered)
 
-1. **Changelog** — Update `CHANGELOG.md` under a new `## [vX.Y.Z] — YYYY-MM-DD` section.
-2. **Commit on `main`** — Merge changelog and any final content or application changes.
-3. **Annotated tag** — Create and push an annotated tag (not lightweight):
+1. **Changelog** - Update `CHANGELOG.md` under a new `## [vX.Y.Z] - YYYY-MM-DD` section.
+2. **Commit on `main`** - Merge changelog and any final content or application changes.
+3. **Annotated tag** - Create and push an annotated tag (not lightweight):
    `git tag -a vX.Y.Z -m "Release vX.Y.Z"` then `git push origin vX.Y.Z`.
-4. **GitHub Release (recommended)** — Create a GitHub Release for `vX.Y.Z` whose **title/name**
+4. **GitHub Release (recommended)** - Create a GitHub Release for `vX.Y.Z` whose **title/name**
    matches the tag string exactly (including the `v` prefix).
 5. **Hugo deploy verification**
    - Monitor the **Hugo Deploy** workflow (`.github/workflows/hugo-deploy.yml`), triggered by
@@ -61,26 +61,26 @@ label parity is achievable at cut time.
    - **SC-004**: Within one hour of a successful deploy, confirm the live site footer and
      above-fold guide applicability callouts show the new label at
      `https://docs.importplanner.app`.
-6. **Application deploy from the same tag** — Check out `vX.Y.Z` locally or in CI; do **not**
+6. **Application deploy from the same tag** - Check out `vX.Y.Z` locally or in CI; do **not**
    deploy production from a floating `main` commit when cutting a release.
-   - **Hosted production (ACA)** — Promote using the Aspire **Production** environment from
+   - **Hosted production (ACA)** - Promote using the Aspire **Production** environment from
      that tag (manual approval, isolated configuration). Pattern:
      `aspire deploy --environment Production --non-interactive` after checking out the tag.
      Guardrails and handoff notes: [Aspire production readiness](aspire-production-readiness.md).
      Staging deploy mechanics (OIDC, parameters, certificates) mirror production; use
      [ACA Staging Runbook](aca-staging-runbook.md) as the operational template with Production
      secrets and environment names substituted.
-   - **Self-hosted** — Operators build or pull an image (or publish binaries) from the **same**
+   - **Self-hosted** - Operators build or pull an image (or publish binaries) from the **same**
      git tag so MinVer embeds the official release label. Pass `/p:OfficialReleaseBuild=true`
      when publishing from the tag so About shows the shipping SemVer. Tag the published container image with
      `vX.Y.Z` (or your registry convention that maps 1:1 to the git tag). End-user orientation:
      [Self-hosted](https://docs.importplanner.app/self-hosted/) on the public site.
-7. **Three-way verification** — Complete the [Release verification checklist](#release-verification-checklist)
+7. **Three-way verification** - Complete the [Release verification checklist](#release-verification-checklist)
    before marking the release complete (SC-002). Any mismatch is **Fail** until remediated.
 
 Optional: pass CI build metadata (`SourceRevisionId`, `BuildTimestampUtc`,
 `ContinuousIntegrationBuild`) when publishing production images so About can show support
-context — see [Build metadata (in-app About)](developer-quickstart.md#build-metadata-in-app-about-fr-004).
+context - see [Build metadata (in-app About)](developer-quickstart.md#build-metadata-in-app-about-fr-004).
 
 ## Release verification checklist
 
@@ -91,10 +91,10 @@ complete with any label mismatch (FR-006, SC-002).
 
 Per `specs/018-in-app-about-version/data-model.md`, three-way checks compare:
 
-- **TagName** — git / GitHub Release tag (repository convention: leading `v`, for example `v1.0.0`).
-- **PublicSiteLabel** — value from `site.Params.releaseVersion` on the live docs site (footer and
+- **TagName** - git / GitHub Release tag (repository convention: leading `v`, for example `v1.0.0`).
+- **PublicSiteLabel** - value from `site.Params.releaseVersion` on the live docs site (footer and
   guide applicability partials).
-- **InAppAboutLabel** — `DeploymentReleaseLabel.DisplayValue` on the signed-in About page for the
+- **InAppAboutLabel** - `DeploymentReleaseLabel.DisplayValue` on the signed-in About page for the
   deployment built from that tag.
 
 For **Pass**, all three MUST represent the same SemVer after **normalisation**: strip a single

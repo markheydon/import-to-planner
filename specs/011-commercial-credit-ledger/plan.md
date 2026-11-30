@@ -32,7 +32,7 @@ Add a tenant-scoped, append-only credit ledger for **commercial mode on only**: 
 
 ## Constitution Check
 
-*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below — still passes.*
+*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below - still passes.*
 
 - **I. Dependency Direction**: Ledger adapters and policy live in `ImportToPlanner.Commercial`. Application depends only on a quota port and existing preview/execution models. Domain unchanged. Web maps session tenant id and presents UK English.
 - **II. Technology-neutral core**: Grant quantity, lot types, and diagnostic codes are repository types. Table entities, MudBlazor alerts, and any future Stripe types stay outer.
@@ -44,7 +44,7 @@ Add a tenant-scoped, append-only credit ledger for **commercial mode on only**: 
 - **VIII. Security**: Ledger partitioned by authenticated `TenantId`; no client-supplied tenant override; no new secrets; commercial Tables only when mode is on.
 - **IX. Quality evidence**: Architecture tests extended; commercial on/off tests; format gate at implement.
 - **X. Self-hosted viability**: Credit registration omitted when commercial mode is false; import journey and coordinator behaviour match today aside from a no-op quota.
-- **Policy alignment (non-constitutional)**: `engineering-policies.md` — xUnit v3, NSubstitute, Assert, no AppHost tests, commercial persistence only when enabled, UK English.
+- **Policy alignment (non-constitutional)**: `engineering-policies.md` - xUnit v3, NSubstitute, Assert, no AppHost tests, commercial persistence only when enabled, UK English.
 
 No constitution violations requiring Complexity Tracking.
 
@@ -109,9 +109,9 @@ See [research.md](./research.md). Technical Context has no NEEDS CLARIFICATION r
 
 ## Phase 1 Design
 
-- [data-model.md](./data-model.md) — lots, immutable transactions, month marker, derived balance, would-create, table keys.
-- [contracts/commercial-credit-ledger-contracts.md](./contracts/commercial-credit-ledger-contracts.md) — composition, Ensure, preview/confirm UI, quota, summary, security.
-- [quickstart.md](./quickstart.md) — test and Aspire validation scenarios.
+- [data-model.md](./data-model.md) - lots, immutable transactions, month marker, derived balance, would-create, table keys.
+- [contracts/commercial-credit-ledger-contracts.md](./contracts/commercial-credit-ledger-contracts.md) - composition, Ensure, preview/confirm UI, quota, summary, security.
+- [quickstart.md](./quickstart.md) - test and Aspire validation scenarios.
 
 ### Constitution re-check (post-design)
 

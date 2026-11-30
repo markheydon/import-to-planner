@@ -1,4 +1,4 @@
-# Feature Specification: UI/UX Redesign — Stepped Import Workflow
+# Feature Specification: UI/UX Redesign - Stepped Import Workflow
 
 **Feature Branch**: `002-ui-ux-redesign`  
 **Created**: 2026-05-11  
@@ -7,9 +7,9 @@
 
 ## User Scenarios & Testing *(mandatory)*
 
-### User Story 1 — Guided step-by-step import (Priority: P1)
+### User Story 1 - Guided step-by-step import (Priority: P1)
 
-A user opens the app and is immediately presented with a clear, numbered step layout guiding them through the import process. Each step appears distinct on the page, with later steps becoming active only when the earlier step's required inputs are satisfied. The user selects a container, then a plan, then uploads a CSV file, then validates, and finally executes — all flowing naturally down the page without needing to scroll back up or hunt for the next action.
+A user opens the app and is immediately presented with a clear, numbered step layout guiding them through the import process. Each step appears distinct on the page, with later steps becoming active only when the earlier step's required inputs are satisfied. The user selects a container, then a plan, then uploads a CSV file, then validates, and finally executes - all flowing naturally down the page without needing to scroll back up or hunt for the next action.
 
 **Why this priority**: This is the core user journey. The entire purpose of the redesign is to make this flow obvious and intuitive.
 
@@ -27,7 +27,7 @@ A user opens the app and is immediately presented with a clear, numbered step la
 
 ---
 
-### User Story 2 — Clear visual status and progress (Priority: P2)
+### User Story 2 - Clear visual status and progress (Priority: P2)
 
 The user can tell at a glance which steps are complete, which is currently active, and which are still pending. Visual indicators (such as step numbers, completion marks, or distinct card styling) communicate progress without requiring the user to read the full page content.
 
@@ -43,9 +43,9 @@ The user can tell at a glance which steps are complete, which is currently activ
 
 ---
 
-### User Story 3 — Stale preview warning inline with the execute step (Priority: P3)
+### User Story 3 - Stale preview warning inline with the execute step (Priority: P3)
 
-If the user changes the container, plan, or CSV file after a preview has been generated, the execute action becomes unavailable and a contextual warning appears within the relevant step — not as a separate floating message — prompting the user to re-validate before proceeding.
+If the user changes the container, plan, or CSV file after a preview has been generated, the execute action becomes unavailable and a contextual warning appears within the relevant step - not as a separate floating message - prompting the user to re-validate before proceeding.
 
 **Why this priority**: Prevents accidental stale-data imports and keeps error messaging contextual rather than scattered across the page.
 
@@ -58,7 +58,7 @@ If the user changes the container, plan, or CSV file after a preview has been ge
 
 ---
 
-### User Story 4 — Searchable selectors for large tenant datasets (Priority: P2)
+### User Story 4 - Searchable selectors for large tenant datasets (Priority: P2)
 
 When a tenant has many groups or plans, the user can quickly locate a target container and plan using search-enabled selection controls instead of manually scrolling long lists.
 

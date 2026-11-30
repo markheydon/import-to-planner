@@ -120,7 +120,7 @@ A technically capable user wants to run their own instance of the app rather tha
 
 - What happens when a user visits a page that does not yet have full content (stub page)?
 - How does the docs site render on a narrow mobile screen?
-- What if a user's Microsoft 365 tenant uses custom domain names — does the getting-started guide still apply?
+- What if a user's Microsoft 365 tenant uses custom domain names - does the getting-started guide still apply?
 - How should the site handle users accessing it from a country where GitHub Pages may be restricted?
 
 ## Requirements *(mandatory)*

@@ -11,7 +11,7 @@ Extends [011 data model](../011-commercial-credit-ledger/data-model.md). Commerc
 | `CreditEntryType.ComplimentaryGrant` | Commercial enum extension | Pairs with `Usage` for complimentary tenants. |
 | `LotType.Complimentary` | Commercial enum extension | Single logical lot per tenant for complimentary offset entries. |
 | `CommercialCreditBalanceResult.ComplimentaryUnlimitedAccess` | Commercial result | Drives UI gating and unlimited copy; not a ledger row. |
-| Existing ledger entities | Commercial (unchanged) | `CreditLedgerTransaction`, `CreditLot`, markers — extended usage rules only. |
+| Existing ledger entities | Commercial (unchanged) | `CreditLedgerTransaction`, `CreditLot`, markers - extended usage rules only. |
 
 ## 1. Complimentary tenant allowlist (configuration)
 
@@ -54,7 +54,7 @@ Add `CreditEntryType.ComplimentaryGrant`:
 |-----------|----------|------|
 | `Usage` | 1 | Each successful task create (unchanged semantics). |
 | `ComplimentaryGrant` | 1 | Immediately paired with complimentary `Usage` on the complimentary lot. |
-| `FreeGrant` / `FreeExpiry` | — | Not written for complimentary tenants during ensure. |
+| `FreeGrant` / `FreeExpiry` | - | Not written for complimentary tenants during ensure. |
 
 Validation:
 

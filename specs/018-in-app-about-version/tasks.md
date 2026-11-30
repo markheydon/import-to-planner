@@ -39,7 +39,7 @@ description: "Task list for in-app About page and release version alignment"
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Application release models, policy, formatter, and Web adapter — required before About UI and public-site work.
+**Purpose**: Application release models, policy, formatter, and Web adapter - required before About UI and public-site work.
 
 **⚠️ CRITICAL**: No user story implementation should merge until this phase is complete.
 
@@ -56,7 +56,7 @@ description: "Task list for in-app About page and release version alignment"
 
 ---
 
-## Phase 3: User Story 1 — Signed-In User Checks Their Running Release (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Signed-In User Checks Their Running Release (Priority: P1) 🎯 MVP
 
 **Goal**: Dedicated `/about` route with product name and release label; reachable from footer and Help (FR-002, FR-003).
 
@@ -67,14 +67,14 @@ description: "Task list for in-app About page and release version alignment"
 - [x] T010 [US1] Create `src/ImportToPlanner.Web/Features/About/Pages/About.razor` at route `/about` with `h1` product title, release label row, and sign-in prompt pattern aligned with `Profile.razor` / `Profile.razor.cs` (unsigned users MUST NOT see release content; no modal dialog)
 - [x] T011 [US1] Add `About.razor.cs` injecting `IReleaseInformationQuery`, `IOptions<DocsExternalLinksOptions>`, and auth services; assemble UK English copy in the presenter/code-behind per `contracts/about-page-ui-contract.md`
 - [x] T012 [P] [US1] Add internal About `MudLink` with `Href="/about"` in `src/ImportToPlanner.Web/Components/Layout/MainLayout.razor` footer row alongside Documentation, Terms, Privacy, and Support (MAY remain visible unsigned; `/about` gates content via sign-in prompt per `contracts/about-page-ui-contract.md`)
-- [x] T013 [US1] Add shared `ImportWorkflowHelpMenu.razor` under `src/ImportToPlanner.Web/Components/Layout/` (`MudMenu` with Documentation, Support, About) and render it from `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.razor` (`/` — sole import workflow route today); unsigned About selection MUST route through sign-in before content (Help path), not bypass auth
+- [x] T013 [US1] Add shared `ImportWorkflowHelpMenu.razor` under `src/ImportToPlanner.Web/Components/Layout/` (`MudMenu` with Documentation, Support, About) and render it from `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.razor` (`/` - sole import workflow route today); unsigned About selection MUST route through sign-in before content (Help path), not bypass auth
 - [x] T014 [P] [US1] Add bUnit tests in `tests/ImportToPlanner.Web.Tests/AboutPageTests.cs` for unsigned sign-in prompt, signed-in release label visibility, external link hrefs matching `DocsExternalLinksOptions` paths (`/`, `/terms`, `/privacy-and-security`, `/support`), and accessibility structure (`h1` product title; primary links are focusable anchors)
 
 **Checkpoint**: Signed-in user reaches About from footer and Help within three actions from `/` (SC-001); non-tag local build shows pre-release SemVer, not bare `v1.0.0` (SC-003).
 
 ---
 
-## Phase 4: User Story 2 — User Confirms Documentation Matches Their Product Release (Priority: P2)
+## Phase 4: User Story 2 - User Confirms Documentation Matches Their Product Release (Priority: P2)
 
 **Goal**: Above-fold public guide applicability using the same `site.Params.releaseVersion` as the footer (FR-007, SC-005).
 
@@ -92,7 +92,7 @@ description: "Task list for in-app About page and release version alignment"
 
 ---
 
-## Phase 5: User Story 3 — Maintainer Cuts a Coherent Public Release (Priority: P3)
+## Phase 5: User Story 3 - Maintainer Cuts a Coherent Public Release (Priority: P3)
 
 **Goal**: Extended release runbook with app deploy order and three-way verification checklist (FR-009, SC-002).
 
@@ -108,7 +108,7 @@ description: "Task list for in-app About page and release version alignment"
 
 ---
 
-## Phase 6: User Story 4 — Support Gathers Diagnostic Context (Priority: P4)
+## Phase 6: User Story 4 - Support Gathers Diagnostic Context (Priority: P4)
 
 **Goal**: Optional UTC build time and source revision on About when build supplies them; omit rows when unknown (FR-004).
 
@@ -140,9 +140,9 @@ description: "Task list for in-app About page and release version alignment"
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Phase 1 — **blocks all user stories**
-- **US1 (Phase 3)**: Depends on Phase 2 — MVP
+- **Setup (Phase 1)**: No dependencies - start immediately
+- **Foundational (Phase 2)**: Depends on Phase 1 - **blocks all user stories**
+- **US1 (Phase 3)**: Depends on Phase 2 - MVP
 - **US2 (Phase 4)**: Depends on Phase 1 only for Hugo params (can parallelise with US1 after Phase 2 if staffed separately; no Blazor dependency)
 - **US3 (Phase 5)**: Can start after plan/contracts; best completed after US1/US2 behaviour is known
 - **US4 (Phase 6)**: Depends on Phase 2 and US1 About shell (T010–T011)
@@ -150,7 +150,7 @@ description: "Task list for in-app About page and release version alignment"
 
 ### User Story Dependencies
 
-- **US1 (P1)**: Requires Foundational — no dependency on US2–US4
+- **US1 (P1)**: Requires Foundational - no dependency on US2–US4
 - **US2 (P2)**: Independent of Blazor About; aligns at release cut via shared tag discipline
 - **US3 (P3)**: Documents US1/US2 verification; no code dependency
 - **US4 (P4)**: Extends US1 About UI and Foundational query
@@ -220,7 +220,7 @@ description: "Task list for in-app About page and release version alignment"
 - Domain layer remains unchanged (constitution Dependency Rule)
 - Do not duplicate version strings in source; rely on MinVer + Hugo `HUGO_PARAMS_RELEASEVERSION`
 - Staging app on `main` keeps pre-release About labels while public site shows last tag until next release cut
-- `[P]` tasks touch different files — coordinate before merging conflicting layout changes
+- `[P]` tasks touch different files - coordinate before merging conflicting layout changes
 - Help menu: shared `ImportWorkflowHelpMenu` on `/` only until additional import routes exist; reuse component on new routes
 
 ---

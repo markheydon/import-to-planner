@@ -125,7 +125,7 @@ An operator or support reviewer needs to see how much complimentary tenants actu
 - **Complimentary allowlist**: Operator-supplied set of organisation tenant GUIDs effective at deployment; empty by default.
 - **Complimentary organisation**: A commercial tenant whose identifier is on the allowlist; shares one ledger and complimentary status for all its users.
 - **Complimentary grant transaction**: Ledger entry that offsets import usage for complimentary organisations so derived finite balance stays non-negative while preserving usage visibility.
-- **Import usage record**: Same as [#126](https://github.com/markheydon/import-to-planner/issues/126)—one credit per successfully created task during execution.
+- **Import usage record**: Same as [#126](https://github.com/markheydon/import-to-planner/issues/126) - one credit per successfully created task during execution.
 - **Unlimited remaining presentation**: User-visible remaining balance state for complimentary organisations, distinct from numeric exhaustion at zero.
 
 ## Success Criteria *(mandatory)*

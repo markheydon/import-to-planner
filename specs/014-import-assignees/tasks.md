@@ -55,7 +55,7 @@
 - [X] T013 Update all remaining `CreateTaskAsync` implementers and call sites (`GraphPlannerGateway.cs`, `ImportExecutionUseCase.cs`, `CreditLedgerExecutionIntegrationTests.cs`, `ImportExecutionUseCaseTests.cs` nested doubles) to accept assignee ids and return `CreatedPlannerTask`
 - [X] T014 Include each row's normalised assignee addresses (joined in stored order) in `ImportFingerprintBuilder.BuildRequestFingerprint` in `src/ImportToPlanner.Application/Services/ImportFingerprintBuilder.cs`
 
-**Checkpoint**: Foundation ready — inner models and gateway contract carry assignee data; fingerprint will detect assignee edits
+**Checkpoint**: Foundation ready - inner models and gateway contract carry assignee data; fingerprint will detect assignee edits
 
 ---
 
@@ -97,7 +97,7 @@
 - [X] T037 [US1] Add **Assigned to** column to the Task actions `MudDataGrid` in `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.razor`
 - [X] T038 [US1] Update `tests/ImportToPlanner.Tests/Fixtures/with-extra-columns.csv` so `Owner` is the extra column under test and `Assigned To` is a supported heading
 
-**Checkpoint**: User Story 1 should be fully functional — preview shows assignees and follow-up; lookup failure blocks; files without the column still succeed
+**Checkpoint**: User Story 1 should be fully functional - preview shows assignees and follow-up; lookup failure blocks; files without the column still succeed
 
 ---
 
@@ -122,7 +122,7 @@
 - [X] T046 [US2] Set `plannerTask.assignments` on create POST (`plannerAssignment` + `orderHint`) and return `CreatedPlannerTask` with applied ids in `src/ImportToPlanner.Infrastructure.Graph/Planner/GraphPlannerGateway.cs`
 - [X] T047 [US2] Verify execution remains blocked when planning result still has request-level Assigned To lookup errors (`HasValidationErrors` path unchanged) in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 
-**Checkpoint**: User Story 2 should be fully functional — create path assigns resolved members; empty assignees leave tasks unassigned
+**Checkpoint**: User Story 2 should be fully functional - create path assigns resolved members; empty assignees leave tasks unassigned
 
 ---
 
@@ -146,7 +146,7 @@
 - [X] T054 [US3] Implement create-without-assignments retry when assignment payload causes create failure in `src/ImportToPlanner.Infrastructure.Graph/Planner/GraphPlannerGateway.cs`
 - [X] T055 [US3] Map `AssignPersonToTask` to UK English display using reason codes (`not-a-member`, `not-an-address`, `assignment-refused`, `destination-limit`) and show `PersonIdentifier` in `src/ImportToPlanner.Web/Features/Import/Presenters/ImportExecutionPresenter.cs`
 
-**Checkpoint**: User Story 3 should be fully functional — create-and-follow-up pattern matches Goal; import continues per row
+**Checkpoint**: User Story 3 should be fully functional - create-and-follow-up pattern matches Goal; import continues per row
 
 ---
 
@@ -166,7 +166,7 @@
 
 - [X] T059 [US4] Confirm skip path in `ImportExecutionUseCase` never invokes create or assignee follow-up for already-exists rows in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 
-**Checkpoint**: User Story 4 should be fully functional — skip-only semantics preserved; CSV assignees visible but not applied to existing tasks
+**Checkpoint**: User Story 4 should be fully functional - skip-only semantics preserved; CSV assignees visible but not applied to existing tasks
 
 ---
 
@@ -184,7 +184,7 @@
 - [X] T063 [P] [US5] Note that existing `GroupMember.Read.All` scope resolves Assigned To (no new Graph permission) in `docs-internal/entra-app-registration-setup.md` and `docs-internal/microsoft-graph-guidelines.md`
 - [X] T064 [P] [US5] Update `tests/ImportToPlanner.Web.Tests/HomePageWorkflowTests.cs` (or equivalent accepted-fields assertion) if it asserts the accepted-fields copy
 
-**Checkpoint**: User Story 5 should be complete — operators can learn optional Assigned To from docs and in-app guidance
+**Checkpoint**: User Story 5 should be complete - operators can learn optional Assigned To from docs and in-app guidance
 
 ---
 
@@ -203,22 +203,22 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — can start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — delivers MVP preview and member lookup
+- **Setup (Phase 1)**: No dependencies - can start immediately
+- **Foundational (Phase 2)**: Depends on Setup - **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational - delivers MVP preview and member lookup
 - **User Story 2 (Phase 4)**: Depends on Foundational and US1 planning output (`ResolvedAssigneeIds`); gateway create wiring can start after Phase 2 in parallel with late US1 tasks
 - **User Story 3 (Phase 5)**: Depends on US2 create path and `CreatedPlannerTask.AppliedAssigneeIds`
-- **User Story 4 (Phase 6)**: Depends on US1 preview assignee display and US2/US3 create path — independently testable via execution doubles
+- **User Story 4 (Phase 6)**: Depends on US1 preview assignee display and US2/US3 create path - independently testable via execution doubles
 - **User Story 5 (Phase 7)**: Can start after US1 parser behaviour is stable; docs reference final format list from contracts
 - **Polish (Phase 8)**: Depends on all desired user stories being complete
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational — no dependencies on other stories
-- **User Story 2 (P1)**: Can start after Foundational — needs US1 `ResolvedAssigneeIds` for end-to-end create, but Graph assignment mapping can be built and tested with stubs first
-- **User Story 3 (P1)**: Depends on US2 create returning `AppliedAssigneeIds` — independently testable via execution doubles
+- **User Story 1 (P1)**: Can start after Foundational - no dependencies on other stories
+- **User Story 2 (P1)**: Can start after Foundational - needs US1 `ResolvedAssigneeIds` for end-to-end create, but Graph assignment mapping can be built and tested with stubs first
+- **User Story 3 (P1)**: Depends on US2 create returning `AppliedAssigneeIds` - independently testable via execution doubles
 - **User Story 4 (P2)**: Depends on US1 preview carrying assignees on skip rows and US2/US3 execution paths
-- **User Story 5 (P3)**: Largely independent once accepted format list is final — can run in parallel with US2–US4 after US1 parser formats are settled
+- **User Story 5 (P3)**: Largely independent once accepted format list is final - can run in parallel with US2–US4 after US1 parser formats are settled
 
 ### Within Each User Story
 
@@ -279,7 +279,7 @@ Task: "Set plannerTask.assignments in GraphPlannerGateway.cs"
 ### MVP First (User Story 1 Only)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL — blocks all stories)
+2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1 (parser + member lookup + preview)
 4. **STOP and VALIDATE**: Upload CSV with/without Assigned To; confirm preview assignees, follow-up, and lookup block
 5. Deploy/demo preview safety before create wiring

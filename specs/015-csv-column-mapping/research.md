@@ -8,18 +8,18 @@
 
 **Alternatives considered**:
 
-- **All logic inside `CsvImportParser`**: Rejected — duplicates policy in Infrastructure and blocks Excel (#55) from reusing the same mapper without pulling CsvHelper inward.
-- **Domain entities for aliases**: Rejected — no business invariant; this is import-format policy owned by Application.
+- **All logic inside `CsvImportParser`**: Rejected - duplicates policy in Infrastructure and blocks Excel (#55) from reusing the same mapper without pulling CsvHelper inward.
+- **Domain entities for aliases**: Rejected - no business invariant; this is import-format policy owned by Application.
 
 ## 2. Parser contract extension
 
 **Decision**: Extend `ICsvImportParser` with (a) `PeekHeadersAsync` returning raw header labels after delimiter detection, and (b) `ParseAsync` accepting a required `CsvColumnMapping` (confirmed assignments) plus existing `ignoreExtraColumns`. Legacy “exact heading only” behaviour becomes the outcome when the confirmed mapping maps canonical display names 1:1.
 
-**Rationale**: Issue #127 requires blocking preview until Task Name is mapped; the coordinator must validate mapping before row parse. Delimiter/BOM (#133) already runs inside the parser before headers are read — mapping consumes those headers without re-sniffing.
+**Rationale**: Issue #127 requires blocking preview until Task Name is mapped; the coordinator must validate mapping before row parse. Delimiter/BOM (#133) already runs inside the parser before headers are read - mapping consumes those headers without re-sniffing.
 
 **Alternatives considered**:
 
-- **Pre-process CSV to rewrite header row in Web**: Rejected — fragile for quoted headers and semicolon files; duplicates delimiter logic.
+- **Pre-process CSV to rewrite header row in Web**: Rejected - fragile for quoted headers and semicolon files; duplicates delimiter logic.
 - **Separate `ICsvHeaderReader` type**: Acceptable later; for v1 a second method on the existing parser interface keeps DI registration count low.
 
 ## 3. Canonical field catalog shape
@@ -30,7 +30,7 @@
 
 **Alternatives considered**:
 
-- **JSON in Web wwwroot**: Rejected — policy would be editable without tests and harder for Excel reuse from server-side paths.
+- **JSON in Web wwwroot**: Rejected - policy would be editable without tests and harder for Excel reuse from server-side paths.
 - **Database-backed aliases**: Rejected for v1 scope and self-hosted simplicity.
 
 ## 4. Header normalisation and layout identity
@@ -41,7 +41,7 @@
 
 **Alternatives considered**:
 
-- **Sorted-set signature (order-insensitive)**: Rejected — different tools export different column order; users may rely on remembered mapping per export shape.
+- **Sorted-set signature (order-insensitive)**: Rejected - different tools export different column order; users may rely on remembered mapping per export shape.
 
 ## 5. Conflict and ambiguity rules
 
@@ -63,8 +63,8 @@
 
 **Alternatives considered**:
 
-- **Server-side per-user store**: Deferred — depends on commercial account features; not blocking v1.
-- **Session-only memory**: Rejected — fails repeat-import value proposition.
+- **Server-side per-user store**: Deferred - depends on commercial account features; not blocking v1.
+- **Session-only memory**: Rejected - fails repeat-import value proposition.
 
 **Privacy**: User-facing copy on first save should note mappings stay on this browser only.
 
@@ -76,8 +76,8 @@
 
 **Alternatives considered**:
 
-- **Docs-only samples**: Rejected by spec — in-app download is mandatory.
-- **Dynamic generation endpoint**: Rejected — unnecessary moving parts for two fixed files.
+- **Docs-only samples**: Rejected by spec - in-app download is mandatory.
+- **Dynamic generation endpoint**: Rejected - unnecessary moving parts for two fixed files.
 
 ## 8. Mapping UI placement
 
@@ -87,7 +87,7 @@
 
 **Alternatives considered**:
 
-- **Dedicated wizard step**: Rejected for v1 — increases stepper churn when most canonical files need no interaction beyond summary.
+- **Dedicated wizard step**: Rejected for v1 - increases stepper churn when most canonical files need no interaction beyond summary.
 
 ## 9. Interaction with `ignoreExtraColumns`
 

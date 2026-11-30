@@ -1,4 +1,4 @@
-# Specification Quality Checklist: UI/UX Redesign — Stepped Import Workflow
+# Specification Quality Checklist: UI/UX Redesign - Stepped Import Workflow
 
 **Purpose**: Validate specification completeness and quality before proceeding to planning  
 **Created**: 2026-05-11  

@@ -58,7 +58,7 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 - [x] T017 [P] Add in-memory `ICreditLedgerStore` test double in `tests/ImportToPlanner.Tests/TestInfrastructure/InMemoryCreditLedgerStore.cs`
 - [x] T018 [P] Extend `tests/ImportToPlanner.Tests/ArchitectureComplianceTests.cs` to forbid `CreditLedgerTransaction`, `CreditLot`, and Azure Tables types in Application and Domain
 
-**Checkpoint**: Foundation ready — user story implementation can now begin.
+**Checkpoint**: Foundation ready - user story implementation can now begin.
 
 ---
 
@@ -76,12 +76,12 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ### Tests for User Story 1
 
-- [x] T022 [P] [US1] Add `EnsureCurrentCreditBalanceUseCaseTests.cs` — first grant 25 at `OccurredUtc`, mid-month still 25 (no prorate) in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
-- [x] T023 [P] [US1] Add test — second Ensure same UTC month does not grant again in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
-- [x] T024 [P] [US1] Add test — month-end leftover 10 expires then new month grants 25 (remaining 25, not 35) in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
-- [x] T025 [P] [US1] Add test — dormant tenant (no Ensure call) produces no grant or expiry rows in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
-- [x] T026 [P] [US1] Add test — concurrent Ensure same month yields exactly one `FreeGrant` in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
-- [x] T027 [US1] Add test — CSV parse/validation failure path does not invoke Ensure in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T022 [P] [US1] Add `EnsureCurrentCreditBalanceUseCaseTests.cs` - first grant 25 at `OccurredUtc`, mid-month still 25 (no prorate) in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T023 [P] [US1] Add test - second Ensure same UTC month does not grant again in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T024 [P] [US1] Add test - month-end leftover 10 expires then new month grants 25 (remaining 25, not 35) in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T025 [P] [US1] Add test - dormant tenant (no Ensure call) produces no grant or expiry rows in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T026 [P] [US1] Add test - concurrent Ensure same month yields exactly one `FreeGrant` in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
+- [x] T027 [US1] Add test - CSV parse/validation failure path does not invoke Ensure in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs`
 
 **Checkpoint**: Ledger grants and expiry work; tenant balance is auditable and idempotent per UTC month.
 
@@ -106,10 +106,10 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ### Tests for User Story 2
 
-- [x] T034 [P] [US2] Add bUnit test — N > M shows warning and disables Confirm import in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
-- [x] T035 [P] [US2] Add bUnit test — N ≤ M does not disable confirm for credit reasons in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
-- [x] T036 [P] [US2] Add bUnit test — live re-check blocks confirm when another consumer reduced remaining below would-create in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
-- [x] T037 [P] [US2] Add bUnit test — ledger unavailable on preview/confirm fails closed (error, no grant, remaining not zero) in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
+- [x] T034 [P] [US2] Add bUnit test - N > M shows warning and disables Confirm import in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
+- [x] T035 [P] [US2] Add bUnit test - N ≤ M does not disable confirm for credit reasons in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
+- [x] T036 [P] [US2] Add bUnit test - live re-check blocks confirm when another consumer reduced remaining below would-create in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
+- [x] T037 [P] [US2] Add bUnit test - ledger unavailable on preview/confirm fails closed (error, no grant, remaining not zero) in `tests/ImportToPlanner.Web.Tests/HomePageCreditPreviewTests.cs`
 
 **Checkpoint**: Preview and confirm gates enforce live credit balance fairly without consuming credits.
 
@@ -128,15 +128,15 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 - [x] T038 [US3] Implement `ImportTaskCreationCreditQuota.cs` (`BeforeCreateAsync`, `RecordSuccessfulCreateAsync` with one retry) in `src/ImportToPlanner.Commercial/Credits/ImportTaskCreationCreditQuota.cs`
 - [x] T039 [US3] Integrate quota `BeforeCreate` / `RecordSuccessfulCreate` around task `CreateTaskAsync` only (not buckets) in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 - [x] T040 [US3] Emit `credits.exhausted` diagnostic outcomes for remaining not-started Create rows in `src/ImportToPlanner.Web/Features/Import/Presenters/ImportExecutionPresenter.cs`
-- [x] T041 [US3] Handle `credits.usage_record_failed` — keep Planner task, retry once, stop further creates, surface UK English error in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
+- [x] T041 [US3] Handle `credits.usage_record_failed` - keep Planner task, retry once, stop further creates, surface UK English error in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 - [x] T042 [US3] Call Ensure at execute start in `src/ImportToPlanner.Web/Features/Import/Workflows/ImportWorkflowCoordinator.cs` before invoking execution use case
 
 ### Tests for User Story 3
 
-- [x] T043 [P] [US3] Add `ImportTaskCreationCreditQuotaTests.cs` — one usage per successfully created task in `tests/ImportToPlanner.Tests/Credits/ImportTaskCreationCreditQuotaTests.cs`
-- [x] T044 [P] [US3] Add test — execution stops at zero remaining without negative balance in `tests/ImportToPlanner.Tests/Credits/ImportTaskCreationCreditQuotaTests.cs`
-- [x] T045 [P] [US3] Add test — bucket/reuse/skip/failed rows do not consume credits in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs`
-- [x] T046 [P] [US3] Add test — created task kept when usage record fails after retry; no further creates start in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs`
+- [x] T043 [P] [US3] Add `ImportTaskCreationCreditQuotaTests.cs` - one usage per successfully created task in `tests/ImportToPlanner.Tests/Credits/ImportTaskCreationCreditQuotaTests.cs`
+- [x] T044 [P] [US3] Add test - execution stops at zero remaining without negative balance in `tests/ImportToPlanner.Tests/Credits/ImportTaskCreationCreditQuotaTests.cs`
+- [x] T045 [P] [US3] Add test - bucket/reuse/skip/failed rows do not consume credits in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs`
+- [x] T046 [P] [US3] Add test - created task kept when usage record fails after retry; no further creates start in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs`
 
 **Checkpoint**: Execution metering is bounded, auditable, and never drives balance below zero.
 
@@ -158,8 +158,8 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ### Tests for User Story 4
 
-- [x] T050 [P] [US4] Add bUnit test — summary shows created count, credits used, remaining matching ledger in `tests/ImportToPlanner.Web.Tests/HomePageCreditSummaryTests.cs`
-- [x] T051 [P] [US4] Add bUnit test — partial run stopped for credit exhaustion shows exhaustion copy on summary in `tests/ImportToPlanner.Web.Tests/HomePageCreditSummaryTests.cs`
+- [x] T050 [P] [US4] Add bUnit test - summary shows created count, credits used, remaining matching ledger in `tests/ImportToPlanner.Web.Tests/HomePageCreditSummaryTests.cs`
+- [x] T051 [P] [US4] Add bUnit test - partial run stopped for credit exhaustion shows exhaustion copy on summary in `tests/ImportToPlanner.Web.Tests/HomePageCreditSummaryTests.cs`
 
 **Checkpoint**: Users see honest post-run accounting without a separate wallet page.
 
@@ -169,7 +169,7 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 **Goal**: Commercial mode off requires no credit table setting; no credit UI, warnings, confirm blocks, or ledger writes; full import journey unchanged.
 
-**Independent Test**: Run full import with commercial off — no credit copy, no ledger rows, confirm not credit-blocked.
+**Independent Test**: Run full import with commercial off - no credit copy, no ledger rows, confirm not credit-blocked.
 
 **Depends on**: Phase 2 no-op quota (most wiring); verification after other stories.
 
@@ -180,8 +180,8 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ### Tests for User Story 5
 
-- [x] T054 [P] [US5] Extend `tests/ImportToPlanner.Tests/InfrastructureRegistrationTests.cs` — no credit `TableClient` when commercial off
-- [x] T055 [P] [US5] Add bUnit commercial-off journey — no warning, confirm not credit-blocked, summary has no credit figures in `tests/ImportToPlanner.Web.Tests/HomePageCommercialOffCreditTests.cs`
+- [x] T054 [P] [US5] Extend `tests/ImportToPlanner.Tests/InfrastructureRegistrationTests.cs` - no credit `TableClient` when commercial off
+- [x] T055 [P] [US5] Add bUnit commercial-off journey - no warning, confirm not credit-blocked, summary has no credit figures in `tests/ImportToPlanner.Web.Tests/HomePageCommercialOffCreditTests.cs`
 - [x] T056 [US5] Update `tests/ImportToPlanner.Web.Tests/TestInfrastructure/HomePageTestContext.cs` with commercial on/off configuration helpers for credit scenarios
 
 **Checkpoint**: Self-hosted and commercial-off deployments remain credit-free.
@@ -192,8 +192,8 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 **Purpose**: Architecture evidence, format gate, and manual validation per quickstart.md.
 
-- [x] T057 [P] Extend `tests/ImportToPlanner.Tests/ArchitectureComplianceTests.cs` — Commercial must not reference Graph, Kiota, MudBlazor, or Stripe.net
-- [x] T058 [P] Extend `tests/ImportToPlanner.Tests/InfrastructureRegistrationTests.cs` — credit table client registered only when commercial on
+- [x] T057 [P] Extend `tests/ImportToPlanner.Tests/ArchitectureComplianceTests.cs` - Commercial must not reference Graph, Kiota, MudBlazor, or Stripe.net
+- [x] T058 [P] Extend `tests/ImportToPlanner.Tests/InfrastructureRegistrationTests.cs` - credit table client registered only when commercial on
 - [x] T059 Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal`
 - [x] T060 Run `dotnet test ImportToPlanner.slnx` and fix any failures
 - [x] T061 Validate quickstart.md manual Aspire spot-check scenarios (commercial on: grant, warning, execute summary; commercial off: no credit copy)
@@ -205,9 +205,9 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **US1 (Phase 3)**: Depends on Foundational — **BLOCKS US2, US3, US4**
+- **Setup (Phase 1)**: No dependencies - start immediately
+- **Foundational (Phase 2)**: Depends on Setup - **BLOCKS all user stories**
+- **US1 (Phase 3)**: Depends on Foundational - **BLOCKS US2, US3, US4**
 - **US2 (Phase 4)**: Depends on US1 (Ensure and balance)
 - **US3 (Phase 5)**: Depends on US1 (consume); integrates with US2 (Ensure at execute)
 - **US4 (Phase 6)**: Depends on US3 (usage figures during execute)
@@ -248,11 +248,11 @@ description: "Task list for Commercial Credit Ledger feature implementation"
 
 ```bash
 # After T019 completes, launch US1 tests together:
-Task T022: "EnsureCurrentCreditBalanceUseCaseTests.cs — first grant 25"
-Task T023: "EnsureCurrentCreditBalanceUseCaseTests.cs — no second grant"
-Task T024: "EnsureCurrentCreditBalanceUseCaseTests.cs — month boundary"
-Task T025: "EnsureCurrentCreditBalanceUseCaseTests.cs — dormant tenant"
-Task T026: "EnsureCurrentCreditBalanceUseCaseTests.cs — concurrent grant"
+Task T022: "EnsureCurrentCreditBalanceUseCaseTests.cs - first grant 25"
+Task T023: "EnsureCurrentCreditBalanceUseCaseTests.cs - no second grant"
+Task T024: "EnsureCurrentCreditBalanceUseCaseTests.cs - month boundary"
+Task T025: "EnsureCurrentCreditBalanceUseCaseTests.cs - dormant tenant"
+Task T026: "EnsureCurrentCreditBalanceUseCaseTests.cs - concurrent grant"
 ```
 
 ---
@@ -261,10 +261,10 @@ Task T026: "EnsureCurrentCreditBalanceUseCaseTests.cs — concurrent grant"
 
 ```bash
 # After T031 completes, launch bUnit tests together:
-Task T034: "HomePageCreditPreviewTests.cs — insufficient credits warning"
-Task T035: "HomePageCreditPreviewTests.cs — confirm enabled when N ≤ M"
-Task T036: "HomePageCreditPreviewTests.cs — live re-check at confirm"
-Task T037: "HomePageCreditPreviewTests.cs — ledger unavailable fail closed"
+Task T034: "HomePageCreditPreviewTests.cs - insufficient credits warning"
+Task T035: "HomePageCreditPreviewTests.cs - confirm enabled when N ≤ M"
+Task T036: "HomePageCreditPreviewTests.cs - live re-check at confirm"
+Task T037: "HomePageCreditPreviewTests.cs - ledger unavailable fail closed"
 ```
 
 ---
@@ -316,16 +316,16 @@ With multiple developers after Foundational:
 
 ## Phase 9: Convergence
 
-- [x] T063 Add `ImportExecutionUseCaseTests` case — preview with bucket Create, task Reuse, and task Skip rows does not call `BeforeCreate`/`RecordSuccessfulCreate` for non-task rows per T045/SC-008/quickstart #8 (missing)
-- [x] T064 Add test — after grant applied, preview Ensure leaves remaining unchanged and writes no `Usage` transactions per SC-005/US2/AC1 in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs` or `tests/ImportToPlanner.Web.Tests/HomePageCreditWorkflowTests.cs` (partial)
-- [x] T065 Add bUnit test — ledger unavailable at `ExecuteAsync` fails closed with no execution report per SC-015/T037 in `tests/ImportToPlanner.Web.Tests/HomePageCreditWorkflowTests.cs` (partial)
+- [x] T063 Add `ImportExecutionUseCaseTests` case - preview with bucket Create, task Reuse, and task Skip rows does not call `BeforeCreate`/`RecordSuccessfulCreate` for non-task rows per T045/SC-008/quickstart #8 (missing)
+- [x] T064 Add test - after grant applied, preview Ensure leaves remaining unchanged and writes no `Usage` transactions per SC-005/US2/AC1 in `tests/ImportToPlanner.Tests/Credits/EnsureCurrentCreditBalanceUseCaseTests.cs` or `tests/ImportToPlanner.Web.Tests/HomePageCreditWorkflowTests.cs` (partial)
+- [x] T065 Add bUnit test - ledger unavailable at `ExecuteAsync` fails closed with no execution report per SC-015/T037 in `tests/ImportToPlanner.Web.Tests/HomePageCreditWorkflowTests.cs` (partial)
 - [x] T066 Add `TableCreditLedgerStore` unit tests with `FakeTableClient` (grant marker idempotency, usage EGT) mirroring `CommercialAccountTableStoreTests.cs` per plan:008/009 adapter pattern (partial)
 
 ---
 
 ## Phase 10: Convergence
 
-- [x] T067 Fix `HandleAsync_WithMetering_DoesNotCallQuotaForBucketReuseOrTaskSkip` in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs` — include planning-request CSV rows for all preview `Create` task actions (e.g. row 4 for "Brand New") so task creation succeeds and `RecordSuccessfulCreate` is exercised once per SC-008/quickstart #8/T063 (partial)
+- [x] T067 Fix `HandleAsync_WithMetering_DoesNotCallQuotaForBucketReuseOrTaskSkip` in `tests/ImportToPlanner.Tests/ImportExecutionUseCaseTests.cs` - include planning-request CSV rows for all preview `Create` task actions (e.g. row 4 for "Brand New") so task creation succeeds and `RecordSuccessfulCreate` is exercised once per SC-008/quickstart #8/T063 (partial)
 - [x] T068 Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` and fix import ordering in `tests/ImportToPlanner.Tests/Credits/CreditLedgerTableStoreTests.cs` per T059/plan polish (partial)
 - [x] T069 Run `dotnet test ImportToPlanner.slnx` and resolve any remaining failures so the quickstart automated suite passes per T060/Constitution VI (partial)
 
@@ -342,22 +342,22 @@ With multiple developers after Foundational:
 
 ## Phase 12: Convergence
 
-- [x] T074 Add `ImportExecutionUseCaseTests` case — multi-row preview where quota allows first create(s) then returns `Exhausted` on next `BeforeCreate`; assert partial `CreatedItems`, `CreditsUsed` matches created count, `credits.exhausted` failures for not-started rows, and `RemainingCredits` ≥ 0 per SC-009/US3/AC3–AC4/quickstart #8 (partial)
-- [x] T075 Add `ImportTaskCreationCreditQuotaTests` case — first `RecordUsageAsync` fails then second succeeds; assert `Succeeded` true and store called twice per SC-016/FR-031/US3/AC5/quickstart #9 (partial)
-- [x] T076 Add integration-style test — execute with in-memory ledger via real `ImportTaskCreationCreditQuota` + `EnsureCurrentCreditBalanceUseCase`, then fresh `EnsureAsync`; assert summary `CreditsUsed` and `RemainingCredits` match ledger-derived balance per SC-010/FR-025/US4/AC3 (partial)
-- [x] T077 Add `EnsureCurrentCreditBalanceUseCaseTests` cases — store double fails `ExpireFreeLotAsync` or `TryGrantFreeMonthlyAsync`; assert `Failed` with `ExpiryFailed`/`GrantFailed` and no grant row on grant failure per SC-015/FR-030 (partial)
-- [x] T078 Add `ImportExecutionUseCaseTests` case — first `BeforeCreate` returns `Unavailable`; assert execution stops with `credits.ledger_unavailable`, no further creates per SC-015/FR-030/contract §5 (partial)
-- [x] T079 Add `ImportExecutionUseCaseTests` case — `CreateTaskAsync` throws on one Create row; assert `RecordSuccessfulCreate` not called and `CreditsUsed` unchanged per SC-008/FR-021/US3/AC1 (partial)
-- [x] T080 Add bUnit or unit test — commercial Allow/CreateAccount sign-in invokes `EnsureAsync` with `EnsureBalanceReason.SignIn` per SC-001/US1/AC1/plan:T021 (partial)
-- [x] T081 Extend `HomePageCommercialOffCreditTests` — journey through confirm + execute; assert no credit figures on summary and credit Ensure stub call count remains 0 per SC-011/US5/AC2 (partial)
-- [x] T082 Add `CreditLedgerTableStoreTests` case — `ExpireFreeLotAsync` retries after 412 ETag conflict then succeeds, mirroring `RecordUsageAsync_WhenFirstTransactionConflictFails_RetriesAndSucceeds` per plan:T071/Constitution VII (partial)
+- [x] T074 Add `ImportExecutionUseCaseTests` case - multi-row preview where quota allows first create(s) then returns `Exhausted` on next `BeforeCreate`; assert partial `CreatedItems`, `CreditsUsed` matches created count, `credits.exhausted` failures for not-started rows, and `RemainingCredits` ≥ 0 per SC-009/US3/AC3–AC4/quickstart #8 (partial)
+- [x] T075 Add `ImportTaskCreationCreditQuotaTests` case - first `RecordUsageAsync` fails then second succeeds; assert `Succeeded` true and store called twice per SC-016/FR-031/US3/AC5/quickstart #9 (partial)
+- [x] T076 Add integration-style test - execute with in-memory ledger via real `ImportTaskCreationCreditQuota` + `EnsureCurrentCreditBalanceUseCase`, then fresh `EnsureAsync`; assert summary `CreditsUsed` and `RemainingCredits` match ledger-derived balance per SC-010/FR-025/US4/AC3 (partial)
+- [x] T077 Add `EnsureCurrentCreditBalanceUseCaseTests` cases - store double fails `ExpireFreeLotAsync` or `TryGrantFreeMonthlyAsync`; assert `Failed` with `ExpiryFailed`/`GrantFailed` and no grant row on grant failure per SC-015/FR-030 (partial)
+- [x] T078 Add `ImportExecutionUseCaseTests` case - first `BeforeCreate` returns `Unavailable`; assert execution stops with `credits.ledger_unavailable`, no further creates per SC-015/FR-030/contract §5 (partial)
+- [x] T079 Add `ImportExecutionUseCaseTests` case - `CreateTaskAsync` throws on one Create row; assert `RecordSuccessfulCreate` not called and `CreditsUsed` unchanged per SC-008/FR-021/US3/AC1 (partial)
+- [x] T080 Add bUnit or unit test - commercial Allow/CreateAccount sign-in invokes `EnsureAsync` with `EnsureBalanceReason.SignIn` per SC-001/US1/AC1/plan:T021 (partial)
+- [x] T081 Extend `HomePageCommercialOffCreditTests` - journey through confirm + execute; assert no credit figures on summary and credit Ensure stub call count remains 0 per SC-011/US5/AC2 (partial)
+- [x] T082 Add `CreditLedgerTableStoreTests` case - `ExpireFreeLotAsync` retries after 412 ETag conflict then succeeds, mirroring `RecordUsageAsync_WhenFirstTransactionConflictFails_RetriesAndSucceeds` per plan:T071/Constitution VII (partial)
 
 ---
 
 ## Phase 13: Convergence
 
 - [x] T083 Re-read live remaining credits when binding preview-step Confirm import `Disabled` state (not only preview-time `creditBalanceSnapshot`) in `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.WorkflowActions.razor.cs` and/or `ImportWorkflowCoordinator.cs`; add bUnit coverage that confirm enablement reflects live balance after snapshot changes per FR-018/FR-029/US2/AC6/SC-007/SC-013/contract §4 (partial)
-- [x] T084 Add bUnit test — commercial sign-in still renders import workflow when `IEnsureCurrentCreditBalanceUseCase` returns `Failed` (not only exceptions) in `tests/ImportToPlanner.Web.Tests/HomePageCommercialAccessTests.cs` per FR-030/plan sign-in/Constitution VI (missing)
-- [x] T085 Add integration test — `ImportExecutionUseCase` + real `ImportTaskCreationCreditQuota` when `RecordUsageAsync` fails twice; assert Planner task kept, no further creates, `credits.usage_record_failed` on summary per FR-031/SC-016/US3/AC5/Constitution VI (partial)
-- [x] T086 Add `CreditLedgerTableStoreTests` case — mixed free and paid lots; `RecordUsageAsync` debits free lot first then oldest paid per FR-005/contract §5/Constitution VI (missing)
-- [x] T087 Extend `CreditLedgerExecutionIntegrationTests` — multi-row preview with limited ledger balance; assert partial creates, `credits.exhausted` on not-started rows, and non-negative derived balance per SC-009/US3/AC3–AC4/Constitution VI (partial)
+- [x] T084 Add bUnit test - commercial sign-in still renders import workflow when `IEnsureCurrentCreditBalanceUseCase` returns `Failed` (not only exceptions) in `tests/ImportToPlanner.Web.Tests/HomePageCommercialAccessTests.cs` per FR-030/plan sign-in/Constitution VI (missing)
+- [x] T085 Add integration test - `ImportExecutionUseCase` + real `ImportTaskCreationCreditQuota` when `RecordUsageAsync` fails twice; assert Planner task kept, no further creates, `credits.usage_record_failed` on summary per FR-031/SC-016/US3/AC5/Constitution VI (partial)
+- [x] T086 Add `CreditLedgerTableStoreTests` case - mixed free and paid lots; `RecordUsageAsync` debits free lot first then oldest paid per FR-005/contract §5/Constitution VI (missing)
+- [x] T087 Extend `CreditLedgerExecutionIntegrationTests` - multi-row preview with limited ledger balance; assert partial creates, `credits.exhausted` on not-started rows, and non-negative derived balance per SC-009/US3/AC3–AC4/Constitution VI (partial)

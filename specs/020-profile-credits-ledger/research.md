@@ -9,8 +9,8 @@ All Technical Context items are resolved from spec 020, `docs/credits-billing-us
 **Rationale**: FR-012 forbids changing preview/confirm/execute gates. Profile is a separate account surface (FR-013). Coordinator snapshots are import-scoped; reusing them would couple `/profile` to workflow state and complicate independent balance vs activity failure (spec edge case).
 
 **Alternatives considered**:
-- Shared “balance service” in Web only — rejected; ensure and ledger access belong in Commercial (011/019 pattern).
-- Sign-in-only ensure without profile ensure — rejected; FR-003 requires same ensure on profile load including month boundary.
+- Shared “balance service” in Web only - rejected; ensure and ledger access belong in Commercial (011/019 pattern).
+- Sign-in-only ensure without profile ensure - rejected; FR-003 requires same ensure on profile load including month boundary.
 
 ## 2. Ledger transaction listing (Azure Tables)
 
@@ -19,8 +19,8 @@ All Technical Context items are resolved from spec 020, `docs/credits-billing-us
 **Rationale**: FR-006 requires twelve-month activity. Transactions are already stored with `BuildTransactionRowKey` for time ordering. No new Aspire resources or tables.
 
 **Alternatives considered**:
-- Separate activity projection table — rejected (duplicates ledger; violates single source of truth).
-- Load all transactions always — rejected (unbounded growth; spec limits display to twelve months).
+- Separate activity projection table - rejected (duplicates ledger; violates single source of truth).
+- Load all transactions always - rejected (unbounded growth; spec limits display to twelve months).
 
 ## 3. Activity grouping and complimentary filtering
 
@@ -36,8 +36,8 @@ Pairing rule: never surface `ComplimentaryGrant` as its own row; it exists for a
 **Rationale**: FR-007, FR-006, User Story 4. Import runs are already keyed on usage rows (`ImportRunId` on `CreditLedgerTransaction`).
 
 **Alternatives considered**:
-- One row per task on profile — rejected (FR-007).
-- Show complimentary grants as “free top-up” lines — rejected (clarification: grouped import usage only).
+- One row per task on profile - rejected (FR-007).
+- Show complimentary grants as “free top-up” lines - rejected (clarification: grouped import usage only).
 
 ## 4. Free monthly lot presentation
 
@@ -46,7 +46,7 @@ Pairing rule: never surface `ComplimentaryGrant` as its own row; it exists for a
 **Rationale**: Aligns with `CreditLot` model and product contract month-end expiry wording.
 
 **Alternatives considered**:
-- Recompute lot remaining from transactions on profile only — rejected; lot projection is already maintained on usage/expiry (011).
+- Recompute lot remaining from transactions on profile only - rejected; lot projection is already maintained on usage/expiry (011).
 
 ## 5. Fail-closed and independent errors
 
@@ -55,7 +55,7 @@ Pairing rule: never surface `ComplimentaryGrant` as its own row; it exists for a
 **Rationale**: FR-004, spec edge case (balance succeeds while activity list fails), constitution VII. Matches import fail-closed pattern (`ImportCreditPreviewPresenter`).
 
 **Alternatives considered**:
-- Single combined error for whole section — rejected (spec requires independent handling).
+- Single combined error for whole section - rejected (spec requires independent handling).
 
 ## 6. UI placement and commercial gating
 
@@ -64,7 +64,7 @@ Pairing rule: never surface `ComplimentaryGrant` as its own row; it exists for a
 **Rationale**: Spec FR-001, FR-013; existing profile structure in `CommercialAccounts/Pages`.
 
 **Alternatives considered**:
-- New `/profile/credits` route — rejected (spec fixes surface to `/profile`).
+- New `/profile/credits` route - rejected (spec fixes surface to `/profile`).
 
 ## 7. Remaining credits copy alignment
 
@@ -79,4 +79,4 @@ Pairing rule: never surface `ComplimentaryGrant` as its own row; it exists for a
 **Rationale**: Constitution VI/IX and `docs/engineering-policies.md`.
 
 **Alternatives considered**:
-- Playwright profile journey — not required unless explicitly requested later.
+- Playwright profile journey - not required unless explicitly requested later.

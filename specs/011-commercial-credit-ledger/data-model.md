@@ -36,7 +36,7 @@ A dated allocation of credits.
 | `RemainingQuantity` | int | Projection; 0 after full use or expiry. Must be ≥ 0. |
 | `GrantedAtUtc` | `DateTimeOffset` | Actual grant instant (not backdated to month start). |
 | `ExpiresAtUtc` | `DateTimeOffset` | Free: exclusive end of the UTC calendar month of `GrantedAtUtc` (first instant of next UTC month). Paid: reserved 12 months from purchase; no paid lots this increment. |
-| `ETag` | storage concurrency token | Adapter-only; not a domain field on the public model if it would leak Azure types — keep on the table entity. |
+| `ETag` | storage concurrency token | Adapter-only; not a domain field on the public model if it would leak Azure types - keep on the table entity. |
 
 Validation:
 
@@ -157,7 +157,7 @@ Called from: successful commercial sign-in (Allow / CreateAccount; failure does 
 `IImportTaskCreationQuota`:
 
 - Self-host / commercial off: always `Allow`; `RecordSuccessfulCreate` is no-op.
-- Commercial: `BeforeCreate` returns `Allow` if remaining > 0 after ensure+read, `Exhausted` if remaining = 0, `Unavailable` if ledger cannot be used (fail closed — execution must not start or must stop without treating remaining as zero).
+- Commercial: `BeforeCreate` returns `Allow` if remaining > 0 after ensure+read, `Exhausted` if remaining = 0, `Unavailable` if ledger cannot be used (fail closed - execution must not start or must stop without treating remaining as zero).
 - `RecordSuccessfulCreate` writes `Usage` (retry once internally); failure surfaces as recording failure to the use case.
 
 No Stripe customer ids, checkout session ids, or webhook payloads on any entity.

@@ -9,9 +9,9 @@ All Technical Context items are resolved from spec 011, `docs-internal/credits-b
 **Rationale**: Spec FR-003 requires an immutable ledger with balances derived from transactions. 008/009 already isolate commercial persistence in `ImportToPlanner.Commercial` using keyed `TableClient`s from `AddAzureTableServiceClient("tables")`. Reusing that account keeps commercial mode off free of Tables and matches engineering-policy isolation.
 
 **Alternatives considered**:
-- Mutable remaining-credits column as source of truth — rejected (FR-003, product contract).
-- SQL ledger — rejected; no SQL in topology; would force self-host or AppHost changes.
-- Separate storage account — unnecessary for V1 free grants.
+- Mutable remaining-credits column as source of truth - rejected (FR-003, product contract).
+- SQL ledger - rejected; no SQL in topology; would force self-host or AppHost changes.
+- Separate storage account - unnecessary for V1 free grants.
 
 **Concurrency**: Azure entity-group transactions (same partition = tenant) update a lot projection and insert a usage/grant/expiry row together. Optimistic ETag retry on conflict. A insert-only month marker (`RowKey` unique per UTC `yyyyMM`) enforces one free grant per tenant per month. Derived remaining is recomputed from transactions when a projection conflicts; the ledger remains the source of record. Combined creates across concurrent imports must not drive remaining below zero.
 
@@ -22,9 +22,9 @@ All Technical Context items are resolved from spec 011, `docs-internal/credits-b
 **Rationale**: FR-004/FR-005 require consumption order (free first, then oldest paid) so #125 can add purchases later. User constraint for this increment: no paid path and no fake purchase UI.
 
 **Alternatives considered**:
-- Free-only schema with a later rewrite — rejected (painful for #125).
-- Shipping a stub checkout button — rejected (FR-020).
-- Free-account SKU or “one free import” — rejected (out of scope; user constraint).
+- Free-only schema with a later rewrite - rejected (painful for #125).
+- Shipping a stub checkout button - rejected (FR-020).
+- Free-account SKU or “one free import” - rejected (out of scope; user constraint).
 
 ## 3. Application seam vs gateway decorator
 
@@ -35,9 +35,9 @@ All Technical Context items are resolved from spec 011, `docs-internal/credits-b
 **Coordinator rule (only new gate)**: After a valid preview, compare **would-create** (count of `TaskActions` with `PlannedEntityAction.Create`, not file rows, not buckets, not reuse/skip) with **live** remaining. If N > M, disable/refuse Confirm import. Re-check at `ExecuteAsync`, not only at preview time. Do not reserve credits.
 
 **Alternatives considered**:
-- Decorating `IPlannerGateway` in Web only — rejected; use case continues after failures.
-- Putting ledger types in Application — rejected (009 moved commercial types out; architecture tests forbid them).
-- Changing `canValidate` or preview-staleness rules — rejected (user: preserve coordinator gating except the credit confirm rule).
+- Decorating `IPlannerGateway` in Web only - rejected; use case continues after failures.
+- Putting ledger types in Application - rejected (009 moved commercial types out; architecture tests forbid them).
+- Changing `canValidate` or preview-staleness rules - rejected (user: preserve coordinator gating except the credit confirm rule).
 
 ## 4. Lazy UTC grant and expiry (no dormant jobs)
 
@@ -46,9 +46,9 @@ All Technical Context items are resolved from spec 011, `docs-internal/credits-b
 **Rationale**: FR-007, FR-012, FR-013, clarifications (session across month-end; dormant tenants stay silent). Sign-in may succeed if the ledger call fails; preview/confirm/execute fail closed (FR-030).
 
 **Alternatives considered**:
-- Timer job for all tenants — rejected (dormant noise; out of scope).
-- Prorating or backdating to the 1st — rejected (FR-008, FR-009).
-- Billing timezone per tenant — out of scope (assumption: UTC).
+- Timer job for all tenants - rejected (dormant noise; out of scope).
+- Prorating or backdating to the 1st - rejected (FR-008, FR-009).
+- Billing timezone per tenant - out of scope (assumption: UTC).
 
 ## 5. Fail-closed errors and usage-record retry
 
@@ -57,8 +57,8 @@ All Technical Context items are resolved from spec 011, `docs-internal/credits-b
 **Rationale**: Clarifications and FR-030/FR-031. Credits never go negative (EGT decrement only when lot remaining > 0).
 
 **Alternatives considered**:
-- Treat ledger down as remaining zero — rejected (would false-block as insufficient credits).
-- Delete the Planner task if usage cannot be recorded — rejected (FR-031).
+- Treat ledger down as remaining zero - rejected (would false-block as insufficient credits).
+- Delete the Planner task if usage cannot be recorded - rejected (FR-031).
 
 ## 6. Testing and delivery evidence
 

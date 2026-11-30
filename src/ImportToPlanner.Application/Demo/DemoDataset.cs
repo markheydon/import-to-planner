@@ -18,7 +18,7 @@ public static class DemoDataset
     public const string DemoBucketId = "demo-bucket-general";
 
     /// <summary>Label copy for UI surfaces.</summary>
-    public const string DemonstrationLabel = "Demonstration data — not your Microsoft 365 tenant";
+    public const string DemonstrationLabel = "Demonstration data - not your Microsoft 365 tenant";
 
     /// <summary>Gets synthetic planner containers.</summary>
     public static IReadOnlyList<PlannerContainer> Containers =>

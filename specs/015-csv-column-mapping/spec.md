@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "GitHub issue #127 — CSV sample files, column aliases, and remembered mapping. Help first-time and repeat importers succeed without already knowing exact CSV headings: offer downloadable sample files, map common column aliases onto required fields, and remember a user’s mapping when the same header layout appears again. CSV only; Excel/Planner export (#55) must reuse this layer later. Delimiter/BOM sniffing (#133) is separate. Not the personal template library (#45). Canonical fields today: Task Name (required), Description, Priority, Bucket, Goal; Due Date (#131) and Assigned To (#132) must plug into the same mapper when those features ship. Block preview until Task Name is mapped. Do not persist CSV row contents in mapping memory."
+**Input**: User description: "GitHub issue #127 - CSV sample files, column aliases, and remembered mapping. Help first-time and repeat importers succeed without already knowing exact CSV headings: offer downloadable sample files, map common column aliases onto required fields, and remember a user’s mapping when the same header layout appears again. CSV only; Excel/Planner export (#55) must reuse this layer later. Delimiter/BOM sniffing (#133) is separate. Not the personal template library (#45). Canonical fields today: Task Name (required), Description, Priority, Bucket, Goal; Due Date (#131) and Assigned To (#132) must plug into the same mapper when those features ship. Block preview until Task Name is mapped. Do not persist CSV row contents in mapping memory."
 
 ## User Scenarios & Testing *(mandatory)*
 
@@ -94,8 +94,8 @@ As any importer, when every required field mapped uniquely without my input, I s
 
 - What happens when the header row is empty or contains duplicate source column names after normalisation?
 - How does the system handle a CSV with only headers and no data rows after mapping is confirmed?
-- What if a remembered mapping references a canonical field that is no longer applicable in a future release—can the user still adjust or clear it?
-- What if new columns appear in a later upload with the same otherwise-matching layout—aliases fill gaps, and any still-unmapped optional fields remain optional?
+- What if a remembered mapping references a canonical field that is no longer applicable in a future release - can the user still adjust or clear it?
+- What if new columns appear in a later upload with the same otherwise-matching layout - aliases fill gaps, and any still-unmapped optional fields remain optional?
 - How are ambiguous aliases avoided (for example not treating unrelated export columns such as Status as Bucket)?
 
 ## Requirements *(mandatory)*
@@ -118,10 +118,10 @@ As any importer, when every required field mapped uniquely without my input, I s
 
 For this feature, terms in FR-010 are interpreted as follows:
 
-- **Incomplete** — Task Name is not assigned to exactly one source column (`NeedsTaskName`). Preview and import MUST remain blocked until the user maps Task Name and confirms in the mapping editor.
-- **Ambiguous** — Two or more source columns compete for the same canonical field (`Conflict`). Preview and import MUST remain blocked until the user resolves the competition and confirms in the mapping editor.
-- **Explicit user confirmation** — The user completes the mapping editor (including **Confirm mapping**) for `NeedsTaskName` and `Conflict` only. Optional fields MAY be set to “do not import” in that editor.
-- **Not incomplete or ambiguous** — When every required field is uniquely assigned and there is no conflict, including when matches used **aliases** (`NeedsConfirmation`) or **canonical** headings (`Ready`). FR-011 applies: show the compact summary, allow **Change mapping**, and MAY proceed to preview without a separate confirm click. Alias-based mapping is transparent via the summary, not a blocking gate under FR-010.
+- **Incomplete** - Task Name is not assigned to exactly one source column (`NeedsTaskName`). Preview and import MUST remain blocked until the user maps Task Name and confirms in the mapping editor.
+- **Ambiguous** - Two or more source columns compete for the same canonical field (`Conflict`). Preview and import MUST remain blocked until the user resolves the competition and confirms in the mapping editor.
+- **Explicit user confirmation** - The user completes the mapping editor (including **Confirm mapping**) for `NeedsTaskName` and `Conflict` only. Optional fields MAY be set to “do not import” in that editor.
+- **Not incomplete or ambiguous** - When every required field is uniquely assigned and there is no conflict, including when matches used **aliases** (`NeedsConfirmation`) or **canonical** headings (`Ready`). FR-011 applies: show the compact summary, allow **Change mapping**, and MAY proceed to preview without a separate confirm click. Alias-based mapping is transparent via the summary, not a blocking gate under FR-010.
 - **FR-012**: When the user confirms a mapping, the system MUST remember it keyed by normalised header layout (not file name, not row data) and MUST apply it on subsequent uploads with the same layout, while still applying aliases for any new headers.
 - **FR-013**: Users MUST be able to change a remembered mapping; the latest confirmed mapping for that layout MUST be used on the next upload.
 - **FR-014**: Mapping memory MUST NOT store CSV row contents or task data from imported files.

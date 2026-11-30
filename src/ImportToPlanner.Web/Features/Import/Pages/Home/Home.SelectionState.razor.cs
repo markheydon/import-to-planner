@@ -28,7 +28,7 @@ public partial class Home
         var previewStatus = parseErrors.Count > 0 || preview?.Preview.HasValidationErrors == true
             ? "Validation errors"
             : isPreviewStale
-                ? "Stale — regenerate preview"
+                ? "Stale - regenerate preview"
                 : preview is not null
                     ? "Ready"
                     : "Not generated";
