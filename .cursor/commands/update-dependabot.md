@@ -71,6 +71,19 @@ While the app targets the current LTS runtime (e.g. net10.0), do not take `Micro
         update-types:
           - version-update:semver-major
 
+### LTS repos: System.* major versions
+
+While the app targets a fixed runtime generation (e.g. `net10.0` in project files and `global.json`), Microsoft ships many runtime-aligned `System.*` packages on the same major band as the next runtime (e.g. `System.Security.Cryptography.Pkcs` 11.0.0 while the repo stays on .NET 10). Repos that pin those packages for transitive security or servicing (often noted in `Directory.Packages.props` as align with .NET N servicing) must stay on the current band's `N.0.x` line, not the next major.
+
+Dependabot treats a 10.x to 11.x bump as semver-major. The `other` group (minor and patch only) does not block those PRs. Add a job-level ignore on the NuGet job when the repo targets a fixed LTS or STS generation:
+
+    ignore:
+      - dependency-name: "System.*"
+        update-types:
+          - version-update:semver-major
+
+Apply this alongside the `Microsoft.Extensions.*` ignore for LTS repos. Patch and minor updates within the current band (e.g. 10.0.14 to 10.0.15) should still flow through groups as usual.
+
 ### Repos with Aspire hosting packages (`Aspire.*`)
 
 Apply when central package management or project references include `Aspire.Hosting.*` (or other `Aspire.*` NuGet packages). Hosting packages ship on a single aligned major line and must update together; a jump such as 12.x to 17.x is a deliberate migration (CLI pin, dev container install, workflow skills), not routine dependency churn.
