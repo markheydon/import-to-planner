@@ -12,9 +12,9 @@ Existing workflow entities (container, plan, CSV content, planning preview, exec
 
 - Purpose: Which Home chrome is visible.
 - Values:
-  - `ImportWizard` — user may import; header + stepper + working pane (+ summary rail from Story 3).
-  - `CommercialLoginGate` — signed-out commercial; header only (login copy + Sign in).
-  - `CommercialDeletedAccountGate` — retention; header + paused-access actions; no wizard.
+  - `ImportWizard` - user may import; header + stepper + working pane (+ summary rail from Story 3).
+  - `CommercialLoginGate` - signed-out commercial; header only (login copy + Sign in).
+  - `CommercialDeletedAccountGate` - retention; header + paused-access actions; no wizard.
 - Derivation: existing `showCommercialLoginGate` / `showCommercialDeletedAccountGate`. No new commercial rules.
 
 ### ViewedWorkflowStep
@@ -35,12 +35,12 @@ Existing workflow entities (container, plan, CSV content, planning preview, exec
 
 - Purpose: Sticky rail contents (Story 3).
 - Fields:
-  - `LocationLabel` — formatted container or empty/not chosen.
-  - `PlanLabel` — formatted plan or empty/not chosen.
-  - `CsvFileName` — selected file name or the existing “no file” wording.
-  - `PreviewStatus` — none / ready / stale / validation errors (derived from preview, `isPreviewStale`, parse errors).
-  - `ExecutionStatus` — none / succeeded / succeeded with warnings (derived from execution report).
-  - `PlannerUrl` — optional; same plan URLs already used on preview and report.
+  - `LocationLabel` - formatted container or empty/not chosen.
+  - `PlanLabel` - formatted plan or empty/not chosen.
+  - `CsvFileName` - selected file name or the existing “no file” wording.
+  - `PreviewStatus` - none / ready / stale / validation errors (derived from preview, `isPreviewStale`, parse errors).
+  - `ExecutionStatus` - none / succeeded / succeeded with warnings (derived from execution report).
+  - `PlannerUrl` - optional; same plan URLs already used on preview and report.
 - Validation: never show a previous page-load’s values; empty until the current session has a choice. Do not invent a tenant or plan name.
 
 ### SetupPanelExpansion

@@ -33,7 +33,7 @@ Microsoft 365 tenant administrator roles **do not** grant demo access by themsel
 
 - Demo mode is **off** at sign-in for every user.
 - Allowlisted operators may toggle demo on; it stays on until toggled off or sign-out.
-- While active, import steps use in-memory fixtures only — no Microsoft Graph and no real CSV
+- While active, import steps use in-memory fixtures only - no Microsoft Graph and no real CSV
   parsing for import steps.
 - Use non-production environments for screenshot capture.
 
@@ -59,4 +59,6 @@ writes PNG files to `website/static/import-workflow/`, then runs
 `scripts/verify-import-workflow-screenshots.sh --require`. That check fails if any two
 files are byte-identical or if one of the five step files is missing. Hugo validation
 runs the same script without `--require`, so an empty folder is allowed and identical
-files are not. Requires Chromium for Playwright (see `tests/README.md`).
+files are not. Requires Chromium for Playwright (see `tests/README.md`). Dev container
+and Codespaces workspaces install Chromium on create; run the capture script to refresh
+browsers or images when needed.

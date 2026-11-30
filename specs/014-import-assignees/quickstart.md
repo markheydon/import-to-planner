@@ -72,10 +72,10 @@ Expected: Application and Domain contain no `Microsoft.Graph` / Kiota tokens; no
 
 Review:
 
-- `docs/csv-format.md` — optional Assigned To, match rule, follow-up vs row error, full example only
-- `docs/troubleshooting.md` — lookup block and unmatched people
+- `docs/csv-format.md` - optional Assigned To, match rule, follow-up vs row error, full example only
+- `docs/troubleshooting.md` - lookup block and unmatched people
 - Home compact accepted-fields line includes Assigned To
-- `docs-internal/entra-app-registration-setup.md` / Graph guidelines — existing `GroupMember.Read.All` used for this feature; no new scope
+- `docs-internal/entra-app-registration-setup.md` / Graph guidelines - existing `GroupMember.Read.All` used for this feature; no new scope
 
 ## 5. Manual first-run (optional)
 

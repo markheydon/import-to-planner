@@ -256,7 +256,7 @@ public sealed record ImportExecutionReportViewModel(
     /// </summary>
     public string RemainingCreditsDisplay => ComplimentaryUnlimitedAccess
         ? "Unlimited"
-        : RemainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "—";
+        : RemainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "-";
     /// <summary>
     /// Gets structured per-row outcomes for CSV export.
     /// </summary>

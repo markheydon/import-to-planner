@@ -75,13 +75,13 @@ specs/017-public-hugo-website/
 │   ├── public-site-contract.md
 │   ├── app-external-links-contract.md
 │   └── demo-mode-contract.md
-└── tasks.md                    # Phase 2 — implementation tasks (complete)
+└── tasks.md                    # Phase 2 - implementation tasks (complete)
 ```
 
 ### Source Code (repository root)
 
 ```text
-website/                              # NEW — Hugo + Hextra public product site
+website/                              # NEW - Hugo + Hextra public product site
 ├── hugo.yaml
 ├── go.mod / go.sum
 ├── content/                          # Migrated end-user pages + terms/support/billing stub
@@ -90,24 +90,24 @@ website/                              # NEW — Hugo + Hextra public product sit
 └── public/                           # Build output (gitignored)
 
 scripts/
-├── invoke-hugo-site.sh               # NEW — port from solo-dev-board
-└── Invoke-HugoSite.ps1               # NEW — optional Windows parity
+├── invoke-hugo-site.sh               # NEW - port from solo-dev-board
+└── Invoke-HugoSite.ps1               # NEW - optional Windows parity
 
 .github/workflows/
-├── hugo-build.yml                    # NEW — reusable build (validate + deploy artefact)
-├── hugo-validate.yml                 # NEW — PR path filter on website/**
-└── hugo-deploy.yml                   # NEW — v* tags + workflow_dispatch
+├── hugo-build.yml                    # NEW - reusable build (validate + deploy artefact)
+├── hugo-validate.yml                 # NEW - PR path filter on website/**
+└── hugo-deploy.yml                   # NEW - v* tags + workflow_dispatch
 
 docs/                                 # Engineering docs ONLY after cutover
 ├── README.md
 ├── engineering-policies.md           # migrated from docs-internal/
 ├── microsoft-graph-guidelines.md
-├── release-runbook.md                # NEW — tags, Pages, terms publication record
+├── release-runbook.md                # NEW - tags, Pages, terms publication record
 └── …                                 # other former docs-internal content
 
-CHANGELOG.md                          # NEW — Keep a Changelog at repo root
+CHANGELOG.md                          # NEW - Keep a Changelog at repo root
 
-docs/ (legacy end-user Jekyll)        # REMOVED at cutover — index, guides, _config.yml, CNAME
+docs/ (legacy end-user Jekyll)        # REMOVED at cutover - index, guides, _config.yml, CNAME
 
 src/ImportToPlanner.Application/      # Demo session policy, interfaces for synthetic journey
 src/ImportToPlanner.Web/              # Demo toggle UI, footer/help links, DI registration
@@ -136,7 +136,7 @@ and adapter routing but stays within replaceable outer layers and explicit Appli
 
 ## Phase 0: Outline & Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions include Hugo/Hextra under `website/`, stable URL preservation, container
 invoke scripts, tag-only Pages deploy, release version params, `docs-internal/` → `docs/`
@@ -150,7 +150,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design & Contracts
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and
 [contracts/](contracts/).
 
 ### Design highlights
@@ -176,7 +176,7 @@ Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
 - `hugo-deploy.yml` on `v*` only; inject tag into `HUGO_PARAMS_RELEASEVERSION`.
 - Remove publish-on-main behaviour from spec 007 era.
 
-**Application — demo mode**
+**Application - demo mode**
 
 - Configuration: allowlist + `DemoControlsEnabled` (default false in production).
 - Session: off at sign-in; toggled by allowlisted operators; forced off on sign-out.
@@ -184,7 +184,7 @@ Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
   Graph and real CSV processing are unreachable for import steps.
 - Persistent UI indicator when demo is active.
 
-**Application — external links**
+**Application - external links**
 
 - Configurable `DocsBaseUrl`; footer or help component linking to terms, privacy, support, docs
   home per `app-external-links-contract.md`.
@@ -218,5 +218,5 @@ Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
 
 ## Phase 2: Implementation Tasks
 
-Complete — see [tasks.md](tasks.md) (**77** tasks: setup, foundational CI/CD, user stories US1–US6,
+Complete - see [tasks.md](tasks.md) (**77** tasks: setup, foundational CI/CD, user stories US1–US6,
 and polish including SC-001 contract review before the first public site `v*` tag).

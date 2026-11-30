@@ -26,13 +26,13 @@ Add a deploy-time comma-separated **Entra tenant GUID allowlist** for hosted com
 
 **Performance Goals**: Allowlist parse is O(n) on tiny n; no extra Graph calls; one policy check per credit action; complimentary usage still one EGT per create (usage + grant pair)
 
-**Constraints**: Clean Architecture inward deps; UK English UI; no tenant GUIDs in repo; commercial off ignores allowlist; `IOptionsMonitor` for live config; issue #129 — no AppHost tests; format gate enforced in CI
+**Constraints**: Clean Architecture inward deps; UK English UI; no tenant GUIDs in repo; commercial off ignores allowlist; `IOptionsMonitor` for live config; issue #129 - no AppHost tests; format gate enforced in CI
 
-**Scale/Scope**: Small delta on 011 — options + policy + ledger enum/store + ensure/quota branches + Web snapshot/presenters + AppHost env + product doc
+**Scale/Scope**: Small delta on 011 - options + policy + ledger enum/store + ensure/quota branches + Web snapshot/presenters + AppHost env + product doc
 
 ## Constitution Check
 
-*GATE: Passes before Phase 0. Re-checked after Phase 1 — passes.*
+*GATE: Passes before Phase 0. Re-checked after Phase 1 - passes.*
 
 - **I. Dependency direction**: Policy, ledger extensions, and paired recording stay in Commercial. Application quota port behaviour extended via Commercial implementation. Web maps flags to UK English only.
 - **II. Technology-neutral core**: `ComplimentaryUnlimitedAccess` on balance/snapshot results; no MudBlazor in Commercial.
@@ -114,9 +114,9 @@ See [research.md](./research.md). No NEEDS CLARIFICATION in Technical Context.
 
 ## Phase 1 Design
 
-- [data-model.md](./data-model.md) — allowlist, complimentary lot/grant, snapshot flags.
-- [contracts/complimentary-tenant-credits-contracts.md](./contracts/complimentary-tenant-credits-contracts.md) — config, ensure, UI, quota, ledger, security.
-- [quickstart.md](./quickstart.md) — validation scenarios.
+- [data-model.md](./data-model.md) - allowlist, complimentary lot/grant, snapshot flags.
+- [contracts/complimentary-tenant-credits-contracts.md](./contracts/complimentary-tenant-credits-contracts.md) - config, ensure, UI, quota, ledger, security.
+- [quickstart.md](./quickstart.md) - validation scenarios.
 
 ### Constitution re-check (post-design)
 
@@ -124,12 +124,12 @@ Still passes: complimentary logic remains outer Commercial + Web presentation; s
 
 ## Implementation notes (for `/speckit-tasks`)
 
-1. **Configuration** — AppHost parameter + Commercial `CommercialCreditModeOptions` binding in `AddCommercial`; operator doc in `docs/credits-billing-usage-model.md` (not committed GUIDs).
-2. **Policy** — Parse and `IsComplimentary`; log invalid segments.
-3. **Ensure** — Early complimentary branch before expiry/grant loops.
-4. **Store** — `RecordComplimentaryUsageAsync` or branch inside `RecordUsageAsync` with paired transactions.
-5. **Quota** — Allow + never exhausted for complimentary; keep retry on usage failure.
-6. **Web** — Snapshot flag; coordinator + Home + presenters + execution report unlimited copy.
-7. **Buy CTA** — Guard any existing or stub purchase prompts with complimentary flag (#125-ready).
-8. **Tests** — Per quickstart; keep 011 non-allowlisted cases green.
-9. **Format** — `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes`.
+1. **Configuration** - AppHost parameter + Commercial `CommercialCreditModeOptions` binding in `AddCommercial`; operator doc in `docs/credits-billing-usage-model.md` (not committed GUIDs).
+2. **Policy** - Parse and `IsComplimentary`; log invalid segments.
+3. **Ensure** - Early complimentary branch before expiry/grant loops.
+4. **Store** - `RecordComplimentaryUsageAsync` or branch inside `RecordUsageAsync` with paired transactions.
+5. **Quota** - Allow + never exhausted for complimentary; keep retry on usage failure.
+6. **Web** - Snapshot flag; coordinator + Home + presenters + execution report unlimited copy.
+7. **Buy CTA** - Guard any existing or stub purchase prompts with complimentary flag (#125-ready).
+8. **Tests** - Per quickstart; keep 011 non-allowlisted cases green.
+9. **Format** - `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes`.

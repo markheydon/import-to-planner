@@ -31,7 +31,7 @@ A signed-in user who may import tasks opens the Home page and sees a persistent 
 
 ### User Story 2 - Keep identity, theme, and commercial gates outside the wizard (Priority: P1)
 
-The same Home page still hosts theme switching, signed-in email, tenant display name when available, Sign out, Sign in when not authorised, and (when commercial hosting is on) a Profile control that opens the existing profile page. Commercial-only blocking states — signed-out login gate and deleted-account retention — replace the wizard entirely. Self-hosted mode must not show Profile or those commercial gates.
+The same Home page still hosts theme switching, signed-in email, tenant display name when available, Sign out, Sign in when not authorised, and (when commercial hosting is on) a Profile control that opens the existing profile page. Commercial-only blocking states - signed-out login gate and deleted-account retention - replace the wizard entirely. Self-hosted mode must not show Profile or those commercial gates.
 
 **Why this priority**: The layout refactor must not hide identity or commercial access; those behaviours already exist and are independently valuable. Shipping a stepper that only works in one hosting mode would be a regression.
 
@@ -140,7 +140,7 @@ On small viewports, the user can still complete the import: the step list may be
 
 ### Key Entities
 
-- **Import wizard layout**: The Home import experience when the user is allowed to import — header, step list, active working pane, and (from Story 3) summary rail.
+- **Import wizard layout**: The Home import experience when the user is allowed to import - header, step list, active working pane, and (from Story 3) summary rail.
 - **Workflow step**: One of the five existing import steps, with states complete, active, upcoming/locked, matching existing availability rather than new business rules.
 - **Import context summary**: The current location, plan, CSV file, and preview or execution status shown beside the working pane on wide layouts.
 - **Commercial access gate**: Home states that replace the wizard (signed-out commercial login; deleted-account retention) rather than sitting inside a step.
@@ -150,7 +150,7 @@ On small viewports, the user can still complete the import: the step list may be
 
 ### Measurable Outcomes
 
-- **SC-001**: After completing an import, a reviewer comparing the report step with today’s always-expanded five-card layout finds the page materially shorter — specifically, earlier step forms are not fully expanded below the header — in 100% of reviewed runs.
+- **SC-001**: After completing an import, a reviewer comparing the report step with today’s always-expanded five-card layout finds the page materially shorter - specifically, earlier step forms are not fully expanded below the header - in 100% of reviewed runs.
 - **SC-002**: In a screenshot of any in-progress import, a reviewer who does not know the product can correctly identify the current step, completed steps, and locked steps in at least 9 out of 10 samples.
 - **SC-003**: Users can still complete location → plan → CSV → preview and confirm → report on the first attempt when inputs are valid, with no extra mandatory screens compared with today.
 - **SC-004**: Preview remains blocked until existing preview-ready conditions are met, and confirm remains blocked until existing execute-ready conditions are met, in 100% of automated workflow scenarios covering happy path, stale preview, and commercial blocking states.

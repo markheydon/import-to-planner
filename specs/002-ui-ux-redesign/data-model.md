@@ -1,4 +1,4 @@
-# Data Model: UI/UX Redesign — Stepped Import Workflow (MudBlazor)
+# Data Model: UI/UX Redesign - Stepped Import Workflow (MudBlazor)
 
 **Feature**: 002-ui-ux-redesign  
 **Date**: 2026-05-12
@@ -55,11 +55,11 @@ ensures:
 
 ```text
 StepState (derived inline from existing fields in Home.razor):
-  Locked   — step index is above the currently reachable step
-  Active   — step is the currently reachable step (prerequisite satisfied, current step's
+  Locked   - step index is above the currently reachable step
+  Active   - step is the currently reachable step (prerequisite satisfied, current step's
               own required input is not yet satisfied)
-  Complete — step's required input is satisfied
-  Error    — Step 3 (Validate & Preview) when parseErrors.Count > 0
+  Complete - step's required input is satisfied
+  Error    - Step 3 (Validate & Preview) when parseErrors.Count > 0
 ```
 
 Visual state is computed inline in Razor markup via C# conditional expressions against
@@ -83,7 +83,7 @@ existing properties on `ImportExecutionResult`:
 
 | Tab            | Source property                               | Badge condition            |
 |----------------|-----------------------------------------------|---------------------------|
-| Summary        | `ExecutionResult.Created` + `ReusedOrSkipped` | —                         |
+| Summary        | `ExecutionResult.Created` + `ReusedOrSkipped` | -                         |
 | Manual Actions | `ExecutionResult.ManualActions`               | `ManualActions.Count > 0` |
 | Errors         | `ExecutionResult.Errors`                      | `Errors.Count > 0`        |
 

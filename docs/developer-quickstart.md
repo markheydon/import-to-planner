@@ -51,7 +51,7 @@ aspire stop
 ```
 
 For local development, a container runtime is required so Azurite can run.
-ASP.NET Core Data Protection keys are always persisted to blob storage in this feature branch.
+ASP.NET Core Data Protection keys are always persisted to blob storage when you run through Aspire or equivalent storage-backed configuration.
 
 ## Configuration focus
 
@@ -110,7 +110,7 @@ Preview the end-user product site without installing Hugo locally. Docker or Pod
 Windows parity: `./scripts/Invoke-HugoSite.ps1` with the same commands.
 
 Source content lives under `website/content/`. Build output is `website/public/` (gitignored).
-Production publishes only on `v*` tags via GitHub Actions — see `docs/release-runbook.md`.
+Production publishes only on `v*` tags via GitHub Actions - see `docs/release-runbook.md`.
 
 Native Hugo installs are optional; container scripts are the supported contributor path.
 

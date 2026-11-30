@@ -9,7 +9,7 @@
 
 ## Decision 2: Runtime mode compatibility
 - Decision: Ensure behavioural parity across in-memory and Graph gateway modes for validation, preview, and execution outcomes.
-- Rationale: Both modes must be supported—in-memory for local validation and development, Graph for live tenant operations.
+- Rationale: Both modes must be supported - in-memory for local validation and development, Graph for live tenant operations.
 - Alternatives considered:
   - Graph-only behaviour: rejected because it breaks local development/test workflows.
   - In-memory-only behaviour: rejected because production utility requires Graph execution.

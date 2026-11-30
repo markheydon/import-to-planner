@@ -638,7 +638,7 @@ public sealed class HomePageWorkflowTests
         {
             var steps = cut.FindComponents<MudStep>();
             Assert.True(steps[4].Instance.GetState(static x => x.Disabled));
-            Assert.Contains("Preview ready — confirm to import.", cut.Markup, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("Preview ready - confirm to import.", cut.Markup, StringComparison.OrdinalIgnoreCase);
         });
     }
 
@@ -787,7 +787,7 @@ public sealed class HomePageWorkflowTests
         {
             Assert.True(state.IsPreviewStale);
             Assert.Null(state.PlanningViewModel);
-            Assert.Contains("Stale — regenerate preview", cut.Markup, StringComparison.OrdinalIgnoreCase);
+            Assert.Contains("Stale - regenerate preview", cut.Markup, StringComparison.OrdinalIgnoreCase);
         });
     }
 

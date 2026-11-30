@@ -9,7 +9,7 @@ No new persisted entities. Due date is an optional field on the existing import 
 Normalised row after a successful parse.
 
 - Existing: `RowNumber`, `TaskName`, `Description`, `Priority`, `Bucket`, `Goal`
-- **Add**: `DueDate` (`DateOnly?`) — calendar date from CSV, or `null` when omitted
+- **Add**: `DueDate` (`DateOnly?`) - calendar date from CSV, or `null` when omitted
 
 Relationship: produced by `CsvImportParser` after heading/row validation. Invalid due dates do not produce a row (same as invalid Priority).
 
@@ -18,7 +18,7 @@ Relationship: produced by `CsvImportParser` after heading/row validation. Invali
 Dry-run decision for one CSV row.
 
 - Existing: `RowNumber`, `TaskName`, `Bucket`, `Goals`, `Action`, `Reason`, …
-- **Add**: `DueDate` (`DateOnly?`) — value that would be applied **if** `Action` is Create; still shown when Action is Skip so operators can see the CSV date will not be written
+- **Add**: `DueDate` (`DateOnly?`) - value that would be applied **if** `Action` is Create; still shown when Action is Skip so operators can see the CSV date will not be written
 
 ### ImportValidationError
 

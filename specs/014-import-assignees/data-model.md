@@ -7,21 +7,21 @@ No new persisted entities. Assignees are optional values on the import row, prev
 ### CsvTaskRow
 
 - Existing: `RowNumber`, `TaskName`, `Description`, `Priority`, `Bucket`, `Goal`, `DueDate`
-- **Add**: `AssigneeAddresses` (`IReadOnlyList<string>`) — trimmed, de-duplicated CSV values in first-seen order; empty list when omitted
+- **Add**: `AssigneeAddresses` (`IReadOnlyList<string>`) - trimmed, de-duplicated CSV values in first-seen order; empty list when omitted
 
 Invalid assignee text still produces a row. Directory matching is not a parse concern.
 
 ### ImportTaskPlanItem
 
 - **Add**:
-  - `AssigneeAddresses` — original CSV list (preview, including skip rows)
-  - `ResolvedAssigneeIds` — opaque destination member ids to send on create (empty on skip)
-  - `UnresolvedAssignees` — list of `{ Address, ReasonCode }` for preview follow-up (empty on skip for execution; may still show in preview as “will not assign”)
+  - `AssigneeAddresses` - original CSV list (preview, including skip rows)
+  - `ResolvedAssigneeIds` - opaque destination member ids to send on create (empty on skip)
+  - `UnresolvedAssignees` - list of `{ Address, ReasonCode }` for preview follow-up (empty on skip for execution; may still show in preview as “will not assign”)
 
 ### ManualAction
 
 - Existing: `ActionType`, `GoalName`, `TaskName`, `Details`
-- **Add**: `PersonIdentifier` (`string?`) — CSV address for `AssignPersonToTask`
+- **Add**: `PersonIdentifier` (`string?`) - CSV address for `AssignPersonToTask`
 - New `ActionType`: `AssignPersonToTask`
 - `Details` for that type: reason code only (`not-a-member`, `not-an-address`, `assignment-refused`, `destination-limit`)
 

@@ -38,7 +38,7 @@ resource to open the app.
 
 Walk through the five-step flow to confirm the redesign:
 
-### Step 1 — Select Container
+### Step 1 - Select Container
 1. The page loads showing a `MudProgressLinear` bar briefly while containers load.
 2. Step 1 displays an active `MudPaper` card (elevated, accent left-border) with a
    `MudAvatar Color="Color.Primary"` showing "1".
@@ -48,20 +48,20 @@ Walk through the five-step flow to confirm the redesign:
 5. Select a container. Step 1 transitions to complete: avatar shows a success checkmark,
    compact summary ("Container: My Group (Group)") appears below.
 
-### Step 2 — Select Plan
+### Step 2 - Select Plan
 1. Step 2 is now active.
 2. Select a plan from the `MudAutocomplete`. Step 2 transitions to complete with summary.
 3. If no plans exist for the container, a `MudAlert Severity="Warning"` appears within
    Step 2 prompting the user to create a plan.
 
-### Step 3 — Upload CSV & Options
+### Step 3 - Upload CSV & Options
 1. Step 3 is now active.
 2. Click the "Browse CSV file" `MudButton` (inside `MudFileUpload`) and select a `.csv`
    file from `tests/ImportToPlanner.Tests/TestData/` (e.g., `valid-tasks.csv`).
 3. The selected file name appears below the button. Step 3 transitions to complete.
 4. Toggle the "Ignore extra columns" `MudSwitch` if needed.
 
-### Step 4 — Validate & Preview
+### Step 4 - Validate & Preview
 1. Step 4 is now active.
 2. Click "Validate And Preview" (`MudButton Variant.Filled Color.Primary`).
 3. On success: bucket actions appear in a `MudSimpleTable` and task actions in a
@@ -70,13 +70,13 @@ Walk through the five-step flow to confirm the redesign:
    step remains active (error state).
 5. When Step 4 has a valid preview, Step 5 unlocks.
 
-### Step 5 — Confirm & Import
+### Step 5 - Confirm & Import
 1. Step 5 is now active.
 2. Click "Confirm And Execute" (`MudButton Variant.Filled Color.Primary`).
 3. The execution report appears within Step 5 using three `MudTabPanel` tabs:
-   - **Summary** — `MudSimpleTable` rows for created and reused/skipped items.
-   - **Manual Actions** — `MudDataGrid<ManualAction>` with a `MudBadge` count when > 0.
-   - **Errors** — `MudDataGrid<string>` with a `MudBadge` count when > 0.
+   - **Summary** - `MudSimpleTable` rows for created and reused/skipped items.
+   - **Manual Actions** - `MudDataGrid<ManualAction>` with a `MudBadge` count when > 0.
+   - **Errors** - `MudDataGrid<string>` with a `MudBadge` count when > 0.
 4. A `MudAlert Severity="Success"` with a link to the plan in Planner appears at the
    top of the results.
 
@@ -93,7 +93,7 @@ Walk through the five-step flow to confirm the redesign:
 1. Load the app with the in-memory gateway.
 2. In Step 1, click the `MudAutocomplete` without typing anything, then explicitly click
    the first option in the dropdown list.
-3. Step 2 must unlock — confirming that explicit selection of the first option is treated
+3. Step 2 must unlock - confirming that explicit selection of the first option is treated
    as a valid progression event (not silently preselected on render).
 
 ## Running Tests

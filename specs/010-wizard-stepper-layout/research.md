@@ -2,7 +2,7 @@
 
 **Feature**: 010-wizard-stepper-layout  
 **Date**: 2026-09-01  
-**Status**: Complete — all unknowns resolved
+**Status**: Complete - all unknowns resolved
 
 ## Summary
 
@@ -21,9 +21,9 @@ No Technical Context item remains NEEDS CLARIFICATION.
 **Rationale**: Vertical `MudStepper` with bodies inside each `MudStep` stacks label-plus-content in one column, which recreates the long page. Empty (or near-empty) step bodies plus a sibling pane match issue #117’s left / centre / right model while still using the official stepper for ARIA and completion ticks.
 
 **Alternatives considered**:
-- Five `MudPaper` cards (status quo): Rejected — this is the problem.
+- Five `MudPaper` cards (status quo): Rejected - this is the problem.
 - All forms inside `MudStep` ChildContent: Rejected for the target desktop layout; acceptable only as a last-resort fallback if stepper-as-nav cannot hide empty bodies cleanly.
-- Custom `MudNavLink` list instead of `MudStepper`: Rejected — issue #117 and the spec require a stepper control from the existing library.
+- Custom `MudNavLink` list instead of `MudStepper`: Rejected - issue #117 and the spec require a stepper control from the existing library.
 - Tailwind sidebar wizard: Rejected in #117.
 
 ---
@@ -35,7 +35,7 @@ No Technical Context item remains NEEDS CLARIFICATION.
 **Rationale**: Today every step is visible, so `ActiveStep` is only a highlight. A single pane requires an explicit “which form is showing” value that can differ from “next incomplete step” when the user goes back.
 
 **Alternatives considered**:
-- Drive the pane solely from `ActiveStep`: Rejected — users could not reopen location/plan/CSV after preview.
+- Drive the pane solely from `ActiveStep`: Rejected - users could not reopen location/plan/CSV after preview.
 - Persist viewed step in session storage: Out of scope; page lifetime is enough.
 
 ---
@@ -49,8 +49,8 @@ No Technical Context item remains NEEDS CLARIFICATION.
 **Rationale**: Existing lock rules (`IsStepLocked`) already encode prerequisites. Linear mode would fight “go back and change location”. Default stepper footer would duplicate and confuse those labels.
 
 **Alternatives considered**:
-- Linear stepper: Rejected — changing a completed setup step is required (stale-preview path).
-- Keep stepper Next as a synonym for Preview: Rejected — step 4/5 already have named buttons.
+- Linear stepper: Rejected - changing a completed setup step is required (stale-preview path).
+- Keep stepper Next as a synonym for Preview: Rejected - step 4/5 already have named buttons.
 
 ---
 
@@ -73,7 +73,7 @@ No Technical Context item remains NEEDS CLARIFICATION.
 **Rationale**: Matches FR-010/011 and current tests that assert login gate copy and absence of “Select Planner location”.
 
 **Alternatives considered**:
-- Disabled stepper behind the gate: Rejected — spec forbids showing the stepper.
+- Disabled stepper behind the gate: Rejected - spec forbids showing the stepper.
 
 ---
 
@@ -84,8 +84,8 @@ No Technical Context item remains NEEDS CLARIFICATION.
 **Rationale**: Skill maps “expandable panel” to `MudExpansionPanel` and “page section” to `MudPaper`. Sticky context replaces information lost when inactive forms are hidden.
 
 **Alternatives considered**:
-- Accordion for all five steps instead of stepper: Rejected — stepper is the progress affordance.
-- Summary inside the header: Rejected — header is identity/theme; spec wants a right rail on wide layouts.
+- Accordion for all five steps instead of stepper: Rejected - stepper is the progress affordance.
+- Summary inside the header: Rejected - header is identity/theme; spec wants a right rail on wide layouts.
 
 ---
 

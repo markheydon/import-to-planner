@@ -21,17 +21,17 @@ If other projects were untouched, Web.Tests is sufficient for this feature. Befo
 
 Expected:
 
-- `HomePageSmokeTests` — five step titles present (including **Preview and confirm** and **Report**); no `Step 1` / `Step 5` in headings; **Preview import** and **Confirm import** action labels on step 4; **not** five `.step-card` nodes.
-- `HomePageWorkflowTests` — step progression, preview/execute enablement, stale preview still hold; current/complete/upcoming asserted via stepper/step state or copy, not card CSS.
-- `HomePageIdentityContextTests` — email, tenant name, Profile `/profile` when commercial and signed in.
-- `HomePageCommercialAccessTests` — signed-out commercial gate; no “Select Planner location”; first-sign-in alert then wizard.
-- `HomePageCommercialRetentionTests` — paused access, Restore, Open profile; no wizard.
-- `ProfilePageTests` — unchanged pass.
+- `HomePageSmokeTests` - five step titles present (including **Preview and confirm** and **Report**); no `Step 1` / `Step 5` in headings; **Preview import** and **Confirm import** action labels on step 4; **not** five `.step-card` nodes.
+- `HomePageWorkflowTests` - step progression, preview/execute enablement, stale preview still hold; current/complete/upcoming asserted via stepper/step state or copy, not card CSS.
+- `HomePageIdentityContextTests` - email, tenant name, Profile `/profile` when commercial and signed in.
+- `HomePageCommercialAccessTests` - signed-out commercial gate; no “Select Planner location”; first-sign-in alert then wizard.
+- `HomePageCommercialRetentionTests` - paused access, Restore, Open profile; no wizard.
+- `ProfilePageTests` - unchanged pass.
 
 Add or extend tests for:
 
 - No stepper on commercial login and deleted-account gates.
-- Self-host (`commercialModeEnabled: false`) — no Profile, no commercial gates, wizard visible when signed in.
+- Self-host (`commercialModeEnabled: false`) - no Profile, no commercial gates, wizard visible when signed in.
 - After Story 3: summary labels for location/plan/file; Open in Planner when a plan id exists.
 - After Story 3: completed setup not showing full location/plan/CSV forms while `viewedStep` is 4 or 5 unless expanded.
 

@@ -16,7 +16,7 @@ Excel locale CSV (semicolon separators) and Excel “CSV UTF-8” (leading BOM) 
 
 **Primary Dependencies**: CsvHelper (already in `ImportToPlanner.Infrastructure.Graph`), existing `ICsvImportParser` / `CsvParseResult`, MudBlazor Home validation grid (display only), public docs under `docs/`
 
-**Storage**: N/A — no new persistence
+**Storage**: N/A - no new persistence
 
 **Testing**: xUnit v3 unit tests in `ImportToPlanner.Tests` (`CsvImportParserTests`); architecture compliance unchanged; no AppHost tests; no Playwright for this increment
 
@@ -57,7 +57,7 @@ specs/012-csv-delimiter-bom/
 ├── quickstart.md
 ├── contracts/
 │   └── csv-delimiter-bom-contracts.md
-└── tasks.md             # Phase 2 (/speckit-tasks) — not created by /speckit-plan
+└── tasks.md             # Phase 2 (/speckit-tasks) - not created by /speckit-plan
 ```
 
 ### Source Code (repository root)
@@ -92,7 +92,7 @@ No constitution violations. No extra projects or cross-layer abstractions.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -109,7 +109,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/csv-delimiter-bom-contracts.md](contracts/csv-delimiter-bom-contracts.md).
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/csv-delimiter-bom-contracts.md](contracts/csv-delimiter-bom-contracts.md).
 
 Key design outcomes:
 

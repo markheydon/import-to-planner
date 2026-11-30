@@ -46,14 +46,14 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 - [x] T004 Define `IGetProfileCreditSummaryUseCase` with `GetAsync(ProfileCreditSummaryRequest, CancellationToken)` per contracts §3 in `src/ImportToPlanner.Commercial/Abstractions/IGetProfileCreditSummaryUseCase.cs`
 - [x] T005 [P] Define `IGetProfileCreditActivityUseCase` with `GetAsync(ProfileCreditActivityRequest, CancellationToken)` per contracts §4 in `src/ImportToPlanner.Commercial/Abstractions/IGetProfileCreditActivityUseCase.cs`
 - [x] T006 Extend `ICreditLedgerStore` with read-only `ListTransactionsAsync(string tenantId, DateTimeOffset occurredSinceUtc, CancellationToken cancellationToken)` returning `IReadOnlyList<CreditLedgerTransaction>` and `HasTransactionsBeforeAsync(string tenantId, DateTimeOffset beforeOccurredUtc, CancellationToken cancellationToken)` returning whether any `tx|` row exists with `OccurredUtc < beforeOccurredUtc` (for `HasOlderHistory` without loading pre-window rows); implement per [contracts/profile-credits-ledger-contracts.md](./contracts/profile-credits-ledger-contracts.md) §5 and [data-model.md](./data-model.md) §2 in `src/ImportToPlanner.Commercial/Abstractions/ICreditLedgerStore.cs`
-- [x] T007 Implement `ListTransactionsAsync` and `HasTransactionsBeforeAsync` in `TableCreditLedgerStore` — single tenant partition, `tx|` row prefix; list filters `OccurredUtc >= occurredSinceUtc`; existence check stops at first older row (efficient partition scan) in `src/ImportToPlanner.Commercial/Credits/Storage/TableCreditLedgerStore.cs`
+- [x] T007 Implement `ListTransactionsAsync` and `HasTransactionsBeforeAsync` in `TableCreditLedgerStore` - single tenant partition, `tx|` row prefix; list filters `OccurredUtc >= occurredSinceUtc`; existence check stops at first older row (efficient partition scan) in `src/ImportToPlanner.Commercial/Credits/Storage/TableCreditLedgerStore.cs`
 - [x] T008 [P] Implement `ListTransactionsAsync` and `HasTransactionsBeforeAsync` with same semantics in `tests/ImportToPlanner.Tests/TestInfrastructure/InMemoryCreditLedgerStore.cs`
-- [x] T009 Implement `GetProfileCreditSummaryUseCase.cs` — call `IEnsureCurrentCreditBalanceUseCase` with `EnsureBalanceReason.Profile` (FR-003); on success map `RemainingCredits`, `ComplimentaryUnlimitedAccess`, optional current-month `FreeMonthly` lot (`GrantedQuantity` > 0, `RemainingQuantity` 0..`GrantedQuantity`, `ExpiresAtUtc` UTC month end); return empty `PaidLots` until #125; on failure return structured codes (`credits.ledger_unavailable`, `credits.grant_failed`, `credits.expiry_failed`) without numeric remaining in `src/ImportToPlanner.Commercial/Credits/GetProfileCreditSummaryUseCase.cs`
-- [x] T010 Implement `GetProfileCreditActivityUseCase.cs` — inject `IComplimentaryTenantPolicy` (019) to decide usage-only vs full activity types; `ActivityWindowStartUtc = request.OccurredUtc.AddMonths(-12)`; `ListTransactionsAsync` since window start; map ledger `EntryType` `FreeGrant`/`FreeExpiry`/`Usage` (and future paid types) to `ProfileCreditActivityKind` rows; build entries newest-first; group `Usage` by `ImportRunId` when present (one `ImportRunUsage` row per run, `Quantity` = sum, `OccurredUtc` = latest in group); usage rows with missing `ImportRunId` become one grouped usage row each (spec assumption; never one activity row per task); non-complimentary include grant/expiry rows (never `ComplimentaryGrant` as its own row); complimentary include grouped usage only; set `HasOlderHistory` via `HasTransactionsBeforeAsync(tenantId, ActivityWindowStartUtc)`; on list or existence-check failure return `GetProfileCreditActivityOutcome.Failed` with `credits.ledger_unavailable` (independent of summary outcome) in `src/ImportToPlanner.Commercial/Credits/GetProfileCreditActivityUseCase.cs`
+- [x] T009 Implement `GetProfileCreditSummaryUseCase.cs` - call `IEnsureCurrentCreditBalanceUseCase` with `EnsureBalanceReason.Profile` (FR-003); on success map `RemainingCredits`, `ComplimentaryUnlimitedAccess`, optional current-month `FreeMonthly` lot (`GrantedQuantity` > 0, `RemainingQuantity` 0..`GrantedQuantity`, `ExpiresAtUtc` UTC month end); return empty `PaidLots` until #125; on failure return structured codes (`credits.ledger_unavailable`, `credits.grant_failed`, `credits.expiry_failed`) without numeric remaining in `src/ImportToPlanner.Commercial/Credits/GetProfileCreditSummaryUseCase.cs`
+- [x] T010 Implement `GetProfileCreditActivityUseCase.cs` - inject `IComplimentaryTenantPolicy` (019) to decide usage-only vs full activity types; `ActivityWindowStartUtc = request.OccurredUtc.AddMonths(-12)`; `ListTransactionsAsync` since window start; map ledger `EntryType` `FreeGrant`/`FreeExpiry`/`Usage` (and future paid types) to `ProfileCreditActivityKind` rows; build entries newest-first; group `Usage` by `ImportRunId` when present (one `ImportRunUsage` row per run, `Quantity` = sum, `OccurredUtc` = latest in group); usage rows with missing `ImportRunId` become one grouped usage row each (spec assumption; never one activity row per task); non-complimentary include grant/expiry rows (never `ComplimentaryGrant` as its own row); complimentary include grouped usage only; set `HasOlderHistory` via `HasTransactionsBeforeAsync(tenantId, ActivityWindowStartUtc)`; on list or existence-check failure return `GetProfileCreditActivityOutcome.Failed` with `credits.ledger_unavailable` (independent of summary outcome) in `src/ImportToPlanner.Commercial/Credits/GetProfileCreditActivityUseCase.cs`
 - [x] T011 Register `IGetProfileCreditSummaryUseCase` and `IGetProfileCreditActivityUseCase` only when commercial mode is composed in `src/ImportToPlanner.Commercial/DependencyInjection.cs`
-- [x] T012 [P] Add `CreditLedgerStoreListTests.cs` — partition filter, `occurredSinceUtc` boundary, `HasTransactionsBeforeAsync` true/false with seeded pre-window row, ordering assumptions in `tests/ImportToPlanner.Tests/Credits/CreditLedgerStoreListTests.cs`
-- [x] T013 [P] Add `GetProfileCreditSummaryUseCaseTests.cs` — SC-001 ensure + remaining match ledger; SC-003 free lot fields; `Profile` ensure reason; tenant id from request only in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
-- [x] T014 [P] Add `GetProfileCreditActivityUseCaseTests.cs` — SC-004 two import runs ⇒ two grouped usage rows; grants/expiry for non-complimentary; twelve-month omission + `HasOlderHistory`; complimentary usage-only filter; usage without `ImportRunId` ⇒ one activity row per usage transaction (not per task); simulated `ListTransactionsAsync` or `HasTransactionsBeforeAsync` failure ⇒ `Failed` with `credits.ledger_unavailable` and no entries (quickstart item 8 / FR-004 activity path) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
+- [x] T012 [P] Add `CreditLedgerStoreListTests.cs` - partition filter, `occurredSinceUtc` boundary, `HasTransactionsBeforeAsync` true/false with seeded pre-window row, ordering assumptions in `tests/ImportToPlanner.Tests/Credits/CreditLedgerStoreListTests.cs`
+- [x] T013 [P] Add `GetProfileCreditSummaryUseCaseTests.cs` - SC-001 ensure + remaining match ledger; SC-003 free lot fields; `Profile` ensure reason; tenant id from request only in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
+- [x] T014 [P] Add `GetProfileCreditActivityUseCaseTests.cs` - SC-004 two import runs ⇒ two grouped usage rows; grants/expiry for non-complimentary; twelve-month omission + `HasOlderHistory`; complimentary usage-only filter; usage without `ImportRunId` ⇒ one activity row per usage transaction (not per task); simulated `ListTransactionsAsync` or `HasTransactionsBeforeAsync` failure ⇒ `Failed` with `credits.ledger_unavailable` and no entries (quickstart item 8 / FR-004 activity path) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
 
 **Checkpoint**: Commercial profile summary and activity use cases pass unit tests without Web changes.
 
@@ -67,13 +67,13 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Tests for User Story 1
 
-- [x] T015 [P] [US1] Extend `ProfilePageTests.cs` — commercial on shows credits section with remaining matching stubbed summary in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
-- [x] T016 [P] [US1] Add bUnit fail-closed balance — summary failure shows UK English error; markup must not present remaining as `0` or insufficient-credits/buy-credits substitute (FR-004) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
-- [x] T017 [P] [US1] Add bUnit commercial off / self-host composition — no credits copy on `Profile` (regression SC-005) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs` and `tests/ImportToPlanner.Web.Tests/SelfHostWebCompositionTests.cs` if needed
+- [x] T015 [P] [US1] Extend `ProfilePageTests.cs` - commercial on shows credits section with remaining matching stubbed summary in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T016 [P] [US1] Add bUnit fail-closed balance - summary failure shows UK English error; markup must not present remaining as `0` or insufficient-credits/buy-credits substitute (FR-004) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T017 [P] [US1] Add bUnit commercial off / self-host composition - no credits copy on `Profile` (regression SC-005) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs` and `tests/ImportToPlanner.Web.Tests/SelfHostWebCompositionTests.cs` if needed
 
 ### Implementation for User Story 1
 
-- [x] T018 [P] [US1] Create `ProfileCreditPresenter.cs` — UK English balance labels and error messages; delegate unlimited/numeric remaining formatting via `ImportCreditPreviewPresenter.FormatRemainingCredits` and reuse `BuildLedgerUnavailableMessage()` (or equivalent) for ledger read failures where appropriate; no Stripe or diagnostic text (FR-008) in `src/ImportToPlanner.Web/Features/CommercialAccounts/Presenters/ProfileCreditPresenter.cs`
+- [x] T018 [P] [US1] Create `ProfileCreditPresenter.cs` - UK English balance labels and error messages; delegate unlimited/numeric remaining formatting via `ImportCreditPreviewPresenter.FormatRemainingCredits` and reuse `BuildLedgerUnavailableMessage()` (or equivalent) for ledger read failures where appropriate; no Stripe or diagnostic text (FR-008) in `src/ImportToPlanner.Web/Features/CommercialAccounts/Presenters/ProfileCreditPresenter.cs`
 - [x] T019 [US1] Inject optional `IGetProfileCreditSummaryUseCase` and load summary on profile init when commercial services registered; pass `TenantId` and `ActorUserId` from session identity only (never from query or form); map summary failure to balance error state independent of activity in `src/ImportToPlanner.Web/Features/CommercialAccounts/Pages/Profile.razor.cs`
 - [x] T020 [US1] Add `MudPaper` credits section (between account details and delete account) with remaining headline and balance-only `MudAlert` on failure in `src/ImportToPlanner.Web/Features/CommercialAccounts/Pages/Profile.razor`
 - [x] T021 [US1] Gate credits section on commercial mode + authenticated session + registered use cases; do not query ledger when commercial off (FR-001) in `src/ImportToPlanner.Web/Features/CommercialAccounts/Pages/Profile.razor` and `Profile.razor.cs`
@@ -90,8 +90,8 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Tests for User Story 2
 
-- [x] T022 [P] [US2] Extend `GetProfileCreditSummaryUseCaseTests.cs` — month-boundary ensure updates lot; grant-before-display when month not yet granted in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
-- [x] T023 [P] [US2] Extend `ProfilePageTests.cs` — free lot row visible with granted/remaining/expiry for non-complimentary tenant in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T022 [P] [US2] Extend `GetProfileCreditSummaryUseCaseTests.cs` - month-boundary ensure updates lot; grant-before-display when month not yet granted in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
+- [x] T023 [P] [US2] Extend `ProfilePageTests.cs` - free lot row visible with granted/remaining/expiry for non-complimentary tenant in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
 
 ### Implementation for User Story 2
 
@@ -110,9 +110,9 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Tests for User Story 3
 
-- [x] T026 [P] [US3] Extend `GetProfileCreditActivityUseCaseTests.cs` — never one row per task; quantity equals per-run total (FR-007) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
-- [x] T027 [P] [US3] Extend `ProfilePageTests.cs` — activity list newest-first; `HasOlderHistory` shows UK English omission copy in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
-- [x] T028 [P] [US3] Add bUnit independent activity failure — summary succeeds, activity fails: balance/lot visible; activity region error only (quickstart item 8) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T026 [P] [US3] Extend `GetProfileCreditActivityUseCaseTests.cs` - never one row per task; quantity equals per-run total (FR-007) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
+- [x] T027 [P] [US3] Extend `ProfilePageTests.cs` - activity list newest-first; `HasOlderHistory` shows UK English omission copy in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T028 [P] [US3] Add bUnit independent activity failure - summary succeeds, activity fails: balance/lot visible; activity region error only (quickstart item 8) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
 
 ### Implementation for User Story 3
 
@@ -132,8 +132,8 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Tests for User Story 4
 
-- [x] T032 [P] [US4] Extend `GetProfileCreditActivityUseCaseTests.cs` — complimentary tenant excludes grant/expiry/purchase/complimentary-grant lines in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
-- [x] T033 [P] [US4] Extend `ProfilePageTests.cs` — complimentary: Unlimited remaining, no free lot section, usage-only activity in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T032 [P] [US4] Extend `GetProfileCreditActivityUseCaseTests.cs` - complimentary tenant excludes grant/expiry/purchase/complimentary-grant lines in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
+- [x] T033 [P] [US4] Extend `ProfilePageTests.cs` - complimentary: Unlimited remaining, no free lot section, usage-only activity in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
 
 ### Implementation for User Story 4
 
@@ -152,9 +152,9 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Tests for User Story 5
 
-- [x] T036 [P] [US5] Extend `GetProfileCreditSummaryUseCaseTests.cs` — map open `Paid` lots with twelve-month expiry when ledger contains paid lots (skip or `[Explicit]` until #125 fixtures exist) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
-- [x] T037 [P] [US5] Extend `GetProfileCreditActivityUseCaseTests.cs` — `PaidPurchase` and `PaidLotExpiry` (`CreditEntryType.PaidExpiry`) activity rows for non-complimentary when ledger entry types present (skip or `[Explicit]` until #125 fixtures exist) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
-- [x] T038 [P] [US5] Extend `ProfilePageTests.cs` — paid lot rows and buy-credits visible only for non-allowlisted when checkout feature registered (mock/stub #125 availability) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T036 [P] [US5] Extend `GetProfileCreditSummaryUseCaseTests.cs` - map open `Paid` lots with twelve-month expiry when ledger contains paid lots (skip or `[Explicit]` until #125 fixtures exist) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditSummaryUseCaseTests.cs`
+- [x] T037 [P] [US5] Extend `GetProfileCreditActivityUseCaseTests.cs` - `PaidPurchase` and `PaidLotExpiry` (`CreditEntryType.PaidExpiry`) activity rows for non-complimentary when ledger entry types present (skip or `[Explicit]` until #125 fixtures exist) in `tests/ImportToPlanner.Tests/Credits/GetProfileCreditActivityUseCaseTests.cs`
+- [x] T038 [P] [US5] Extend `ProfilePageTests.cs` - paid lot rows and buy-credits visible only for non-allowlisted when checkout feature registered (mock/stub #125 availability) in `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
 
 ### Implementation for User Story 5
 
@@ -170,9 +170,9 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 **Purpose**: FR-012/FR-013 verification, format gate, and quickstart evidence.
 
-- [x] T042 [P] Add FR-002 tenant isolation tests — Commercial use cases honour request `TenantId` from caller; Web profile passes session tenant only (extend `ProfilePageTests.cs` to assert use case invoked with session tenant) in `tests/ImportToPlanner.Tests/Credits/ProfileCreditTenancyTests.cs` and `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
-- [x] T043 Confirm import preview/confirm/execute credit gates unchanged — no edits to `ImportWorkflowCoordinator` balance gates beyond existing ensure calls (FR-012); confirm no operator-only ledger browser or support UI added on `/profile` (FR-013); document in PR if touched
-- [x] T044 [P] Confirm profile credits registration and UI expose no Stripe usage metering, customer portal links, or payment-provider statement chrome (FR-009, contracts §1) — review `DependencyInjection.cs`, `Profile.razor`, and presenters only; no new Stripe dependencies for profile reads
+- [x] T042 [P] Add FR-002 tenant isolation tests - Commercial use cases honour request `TenantId` from caller; Web profile passes session tenant only (extend `ProfilePageTests.cs` to assert use case invoked with session tenant) in `tests/ImportToPlanner.Tests/Credits/ProfileCreditTenancyTests.cs` and `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
+- [x] T043 Confirm import preview/confirm/execute credit gates unchanged - no edits to `ImportWorkflowCoordinator` balance gates beyond existing ensure calls (FR-012); confirm no operator-only ledger browser or support UI added on `/profile` (FR-013); document in PR if touched
+- [x] T044 [P] Confirm profile credits registration and UI expose no Stripe usage metering, customer portal links, or payment-provider statement chrome (FR-009, contracts §1) - review `DependencyInjection.cs`, `Profile.razor`, and presenters only; no new Stripe dependencies for profile reads
 - [x] T045 Run `dotnet test ImportToPlanner.slnx` and fix regressions in `tests/ImportToPlanner.Tests/Credits/` and `tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs`
 - [x] T046 Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal`
 - [x] T047 Validate [quickstart.md](./quickstart.md) manual Aspire spot-check scenarios (commercial on profile, complimentary tenant, commercial off)
@@ -183,8 +183,8 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — start immediately
-- **Foundational (Phase 2)**: Depends on Phase 1 — **blocks all user stories**
+- **Setup (Phase 1)**: No dependencies - start immediately
+- **Foundational (Phase 2)**: Depends on Phase 1 - **blocks all user stories**
 - **User Stories (Phases 3–7)**: Depend on Phase 2 completion
   - US1 (Phase 3) is MVP; US2–US4 can proceed after US1 Web shell exists
   - US3 activity UI depends on activity use case (Phase 2) and benefits from US1 profile section
@@ -193,7 +193,7 @@ description: "Task list for Profile Credits and Ledger Activity feature implemen
 
 ### User Story Dependencies
 
-- **US1 (P1)**: After Phase 2 — no dependency on other stories
+- **US1 (P1)**: After Phase 2 - no dependency on other stories
 - **US2 (P1)**: After Phase 2; Web depends on US1 credits section shell
 - **US3 (P2)**: After Phase 2; Web integrates with US1 section
 - **US4 (P1)**: Commercial filtering in Phase 2; Web presentation after US1–US3 regions exist
@@ -246,7 +246,7 @@ tests/ImportToPlanner.Web.Tests/ProfilePageTests.cs  # remaining + fail-closed +
 
 1. Developer A: Phase 2 store + summary use case + T013
 2. Developer B: Phase 2 activity use case + T014
-3. After Phase 2: Developer A — US1 Web; Developer B — US3 activity UI; Developer C — US4 complimentary tests/UI
+3. After Phase 2: Developer A - US1 Web; Developer B - US3 activity UI; Developer C - US4 complimentary tests/UI
 
 ---
 

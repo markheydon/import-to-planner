@@ -64,7 +64,7 @@ Run the app locally (Aspire or Web project), confirm both URLs return UTF-8 CSV 
 4. Upload CSV with headers `Subject,Title` (both alias Task Name); confirm conflict UI; resolve; preview succeeds.
 5. Upload CSV with header `Work item` only; confirm preview blocked until user maps Task Name.
 6. Confirm mapping, upload second file same headers different name; mapping applies without full re-edit.
-7. Inspect browser `localStorage` for mapping key — JSON must list headers and field ids only, no task titles from rows.
+7. Inspect browser `localStorage` for mapping key - JSON must list headers and field ids only, no task titles from rows.
 
 ## 5. Docs check
 

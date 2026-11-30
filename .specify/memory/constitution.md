@@ -176,7 +176,7 @@ intended to remain self-hostable.
   not architecture-constitutional are defined in AGENTS.md and
   docs/engineering-policies.md and MUST still be followed.
   Stack, library, and convention choices MUST live in those documents,
-  tech-stack notes, guidelines, or decision logs — not in this
+  tech-stack notes, guidelines, or decision logs - not in this
   constitution.
 
 ## Governance

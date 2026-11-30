@@ -81,10 +81,10 @@ Operators and maintainers need commercial account lifecycle, audit, retention, a
 ### Edge Cases
 
 - What happens when commercial mode is on but commercial account storage is missing or misconfigured at startup?
-- What happens when a commercial persistence or retention operation fails — users still receive a clear, human-friendly failure rather than raw storage diagnostics?
-- What happens if someone tries to restore a separate commercial process or remote commercial service as part of this work — that approach stays out of scope unless import work regularly starves the user interface, independent background workers become necessary, or a second consumer of commercial operations appears?
+- What happens when a commercial persistence or retention operation fails - users still receive a clear, human-friendly failure rather than raw storage diagnostics?
+- What happens if someone tries to restore a separate commercial process or remote commercial service as part of this work - that approach stays out of scope unless import work regularly starves the user interface, independent background workers become necessary, or a second consumer of commercial operations appears?
 - How does the app ensure self-host never loads commercial persistence “just in case”?
-- What happens to existing commercial accounts, audit records, and retention windows already created under the current commercial feature — they remain valid; this feature must not require users to recreate accounts?
+- What happens to existing commercial accounts, audit records, and retention windows already created under the current commercial feature - they remain valid; this feature must not require users to recreate accounts?
 
 ## Requirements *(mandatory)*
 

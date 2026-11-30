@@ -89,7 +89,7 @@ Produced by `GetProfileCreditActivityUseCase` after listing and aggregating ledg
 
 - `ActivityWindowStartUtc` = `occurredUtc.AddMonths(-12)` (rolling).
 - Sort: `OccurredUtc` descending.
-- `HasOlderHistory` = `ICreditLedgerStore.HasTransactionsBeforeAsync(tenantId, ActivityWindowStartUtc)` is true (any `tx|` row with `OccurredUtc < ActivityWindowStartUtc`; boolean for copy only — not inferred from the windowed list alone).
+- `HasOlderHistory` = `ICreditLedgerStore.HasTransactionsBeforeAsync(tenantId, ActivityWindowStartUtc)` is true (any `tx|` row with `OccurredUtc < ActivityWindowStartUtc`; boolean for copy only - not inferred from the windowed list alone).
 
 ## 3. Failure models and use case outcomes
 

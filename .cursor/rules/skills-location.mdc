@@ -1,0 +1,23 @@
+---
+description: Project skills location for agent workflows
+alwaysApply: true
+---
+
+# Project Skills
+
+Project-authored agent skills live in `.agents/skills/`. Cursor plugin skills load from [`.cursor/settings.json`](../settings.json): five **dotnet-agent-skills** bundles and **aspire-skills/aspire**. Vendored aspire/playwright trees under `.agents/skills/` may exist for historical bundles; prefer the **aspire** plugin router when both apply. When a task matches a skill's description, read that skill's `SKILL.md` before proceeding. Read `AGENTS.md` for precedence when a plugin skill overlaps repository guidance.
+
+## Path → rule → primary skills
+
+| Path | Cursor rule | Primary skills |
+| --- | --- | --- |
+| `src/**/*AppHost/**` | [apphost.mdc](apphost.mdc) | `aspire` router and aspire sub-skills, `dotnet-inspect` |
+| `src/**/*.cs` | [csharp.mdc](csharp.mdc) | `implementation-guardrails`, `csharp-refactoring`, `dotnet-inspect`, `msbuild`, plugin skills per table in rule |
+| `src/**/*.razor` | [csharp.mdc](csharp.mdc) | `mudblazor`, `implementation-guardrails` |
+| `tests/**/*.cs` | [testing.mdc](testing.mdc) | `run-tests`, `code-testing`, `platform-detection` |
+| `docs/**` | [markdown.mdc](markdown.mdc) | `project-documentation` |
+| `website/content/**` | [markdown.mdc](markdown.mdc) | `end-user-docs` |
+| `adr/*.md` | [adr.mdc](adr.mdc) | `create-architectural-decision-record` |
+| `specs/**` | (no glob rule) | Spec Kit: `.cursor/skills/speckit-*` via `/speckit-*` or [do-implement](../commands/do-implement.md) commands |
+
+Precedence and the full plugin catalogue: [`AGENTS.md`](../../AGENTS.md) (Skills).

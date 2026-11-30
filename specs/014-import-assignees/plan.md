@@ -16,7 +16,7 @@ Accept optional CSV heading **Assigned To**, split email/sign-in names in the ex
 
 **Primary Dependencies**: Existing `ICsvImportParser` / `CsvTaskRow`, `IPlannerGateway`, Microsoft Graph group members + `plannerTask.assignments` (Infrastructure only), MudBlazor preview grid, public docs under `docs/`
 
-**Storage**: N/A — no new persistence
+**Storage**: N/A - no new persistence
 
 **Testing**: xUnit v3 in `ImportToPlanner.Tests` (`CsvImportParserTests`, `ImportPlanningUseCaseTests`, `ImportExecutionUseCaseTests`, `GraphPlannerGatewayTests`); architecture compliance unchanged; no AppHost tests; no Playwright for this increment
 
@@ -57,7 +57,7 @@ specs/014-import-assignees/
 ├── quickstart.md
 ├── contracts/
 │   └── import-assignees-contracts.md
-└── tasks.md             # Phase 2 (/speckit-tasks) — not created by /speckit-plan
+└── tasks.md             # Phase 2 (/speckit-tasks) - not created by /speckit-plan
 ```
 
 ### Source Code (repository root)
@@ -106,7 +106,7 @@ No constitution violations. `CreateTaskAsync` gains a list parameter and a riche
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -124,7 +124,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/import-assignees-contracts.md](contracts/import-assignees-contracts.md).
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/import-assignees-contracts.md](contracts/import-assignees-contracts.md).
 
 Key design outcomes:
 

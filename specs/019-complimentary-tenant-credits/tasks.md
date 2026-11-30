@@ -46,13 +46,13 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 - [x] T004 [P] Add `LotType.Complimentary` and `CreditEntryType.ComplimentaryGrant` to `src/ImportToPlanner.Commercial/Models/CreditLedgerEnums.cs`
 - [x] T005 [P] Add `ComplimentaryUnlimitedAccess` bool to `CommercialCreditBalanceResult` factory/helpers in `src/ImportToPlanner.Commercial/Models/CommercialCreditBalanceModels.cs`
 - [x] T006 [P] Define `IComplimentaryTenantPolicy` with `IsComplimentary(string tenantId)` in `src/ImportToPlanner.Commercial/Abstractions/IComplimentaryTenantPolicy.cs`
-- [x] T007 Implement `ComplimentaryTenantPolicy.cs` — read allowlist from `IOptionsMonitor<CommercialCreditModeOptions>`; parse comma-separated `ComplimentaryTenantIds` on each `IsComplimentary` call; trim; skip empties; `Guid.TryParse` per segment; log invalid tokens; match tenant via `Guid.TryParse` + `Guid.Equals` (no substring) in `src/ImportToPlanner.Commercial/Credits/ComplimentaryTenantPolicy.cs`
+- [x] T007 Implement `ComplimentaryTenantPolicy.cs` - read allowlist from `IOptionsMonitor<CommercialCreditModeOptions>`; parse comma-separated `ComplimentaryTenantIds` on each `IsComplimentary` call; trim; skip empties; `Guid.TryParse` per segment; log invalid tokens; match tenant via `Guid.TryParse` + `Guid.Equals` (no substring) in `src/ImportToPlanner.Commercial/Credits/ComplimentaryTenantPolicy.cs`
 - [x] T008 Register `IComplimentaryTenantPolicy` as singleton when commercial mode is composed in `src/ImportToPlanner.Commercial/DependencyInjection.cs`
 - [x] T009 Extend `ICreditLedgerStore` with complimentary paired recording (e.g. `RecordComplimentaryUsageAsync`) in `src/ImportToPlanner.Commercial/Abstractions/ICreditLedgerStore.cs`
 - [x] T010 Implement paired `Usage` + `ComplimentaryGrant` (quantity 1 each, same import run/task refs) without consuming `FreeMonthly`/`Paid` lots in `src/ImportToPlanner.Commercial/Credits/Storage/TableCreditLedgerStore.cs`
 - [x] T011 [P] Extend `tests/ImportToPlanner.Tests/TestInfrastructure/InMemoryCreditLedgerStore.cs` for complimentary paired usage
-- [x] T012 Branch `EnsureCurrentCreditBalanceUseCase.cs` — when policy is complimentary: skip free expiry and `TryGrantFreeMonthlyAsync`; return success with `ComplimentaryUnlimitedAccess = true` and numeric remaining fields 0 in `src/ImportToPlanner.Commercial/Credits/EnsureCurrentCreditBalanceUseCase.cs`
-- [x] T013 Branch `ImportTaskCreationCreditQuota.cs` — complimentary: `BeforeCreateAsync` always `Allow` (except ledger unavailable); `RecordSuccessfulCreateAsync` calls complimentary store method; never `Exhausted` for credit zero in `src/ImportToPlanner.Commercial/Credits/ImportTaskCreationCreditQuota.cs`
+- [x] T012 Branch `EnsureCurrentCreditBalanceUseCase.cs` - when policy is complimentary: skip free expiry and `TryGrantFreeMonthlyAsync`; return success with `ComplimentaryUnlimitedAccess = true` and numeric remaining fields 0 in `src/ImportToPlanner.Commercial/Credits/EnsureCurrentCreditBalanceUseCase.cs`
+- [x] T013 Branch `ImportTaskCreationCreditQuota.cs` - complimentary: `BeforeCreateAsync` always `Allow` (except ledger unavailable); `RecordSuccessfulCreateAsync` calls complimentary store method; never `Exhausted` for credit zero in `src/ImportToPlanner.Commercial/Credits/ImportTaskCreationCreditQuota.cs`
 
 **Checkpoint**: Complimentary tenants can ensure balance, record usage, and execute without exhaustion in Commercial layer.
 
@@ -66,11 +66,11 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 
 ### Tests for User Story 1
 
-- [x] T014 [P] [US1] Add `ComplimentaryTenantPolicyTests.cs` — empty list, exact GUID match, non-match, whitespace, duplicate GUIDs in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs`
-- [x] T015 [P] [US1] Add `ComplimentaryCreditEnsureTests.cs` — complimentary tenant skips `FreeGrant`/`FreeExpiry` and sets `ComplimentaryUnlimitedAccess` in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditEnsureTests.cs`
-- [x] T016 [P] [US1] Add `ComplimentaryCreditQuotaTests.cs` — never returns `Exhausted` for complimentary; large import completes in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditQuotaTests.cs`
-- [x] T017 [P] [US1] Add bUnit tests — no insufficient-credits alert, confirm not credit-disabled, unlimited copy when allowlisted in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs`
-- [x] T038 [P] [US1] Add bUnit tests — allowlisted tenant with ledger ensure/read failure: preview shows ledger-unavailable (not insufficient-credits alert); confirm/`canExecute` stays credit-fail-closed; execution path does not show numeric zero exhaustion framing — per FR-016 and quickstart item 10 in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs` (and related Web credit tests if split)
+- [x] T014 [P] [US1] Add `ComplimentaryTenantPolicyTests.cs` - empty list, exact GUID match, non-match, whitespace, duplicate GUIDs in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs`
+- [x] T015 [P] [US1] Add `ComplimentaryCreditEnsureTests.cs` - complimentary tenant skips `FreeGrant`/`FreeExpiry` and sets `ComplimentaryUnlimitedAccess` in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditEnsureTests.cs`
+- [x] T016 [P] [US1] Add `ComplimentaryCreditQuotaTests.cs` - never returns `Exhausted` for complimentary; large import completes in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditQuotaTests.cs`
+- [x] T017 [P] [US1] Add bUnit tests - no insufficient-credits alert, confirm not credit-disabled, unlimited copy when allowlisted in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs`
+- [x] T038 [P] [US1] Add bUnit tests - allowlisted tenant with ledger ensure/read failure: preview shows ledger-unavailable (not insufficient-credits alert); confirm/`canExecute` stays credit-fail-closed; execution path does not show numeric zero exhaustion framing - per FR-016 and quickstart item 10 in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs` (and related Web credit tests if split)
 
 ### Implementation for User Story 1
 
@@ -96,12 +96,12 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 
 ### Tests for User Story 4
 
-- [x] T025 [P] [US4] Add `ComplimentaryLedgerRecordingTests.cs` — N creates ⇒ N `Usage` and N `ComplimentaryGrant`; derived balance ≥ 0 in `tests/ImportToPlanner.Tests/Credits/ComplimentaryLedgerRecordingTests.cs`
+- [x] T025 [P] [US4] Add `ComplimentaryLedgerRecordingTests.cs` - N creates ⇒ N `Usage` and N `ComplimentaryGrant`; derived balance ≥ 0 in `tests/ImportToPlanner.Tests/Credits/ComplimentaryLedgerRecordingTests.cs`
 - [x] T026 [P] [US4] Extend `CreditLedgerExecutionIntegrationTests.cs` with complimentary allowlist scenario (credits used = creates; no mid-run exhaustion stop) in `tests/ImportToPlanner.Tests/Credits/CreditLedgerExecutionIntegrationTests.cs`
 
 ### Implementation for User Story 4
 
-- [x] T027 [US4] After US1 Web wiring (T018–T023), verify import execution summary fields: map complimentary `CreditsUsed` and unlimited remaining via existing neutral Application/Web presenter paths; touch `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs` only if a gap remains — do not reference Commercial types in Application
+- [x] T027 [US4] After US1 Web wiring (T018–T023), verify import execution summary fields: map complimentary `CreditsUsed` and unlimited remaining via existing neutral Application/Web presenter paths; touch `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs` only if a gap remains - do not reference Commercial types in Application
 
 **Checkpoint**: Operator can audit complimentary usage from ledger transactions.
 
@@ -115,8 +115,8 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 
 ### Tests for User Story 2
 
-- [x] T028 [P] [US2] Add `ComplimentaryCreditRegressionTests.cs` — empty allowlist preserves insufficient preview/confirm and mid-run exhaustion in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditRegressionTests.cs`
-- [x] T029 [P] [US2] Add bUnit regression — non-allowlisted tenant still shows insufficient warning when N &gt; M in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs`
+- [x] T028 [P] [US2] Add `ComplimentaryCreditRegressionTests.cs` - empty allowlist preserves insufficient preview/confirm and mid-run exhaustion in `tests/ImportToPlanner.Tests/Credits/ComplimentaryCreditRegressionTests.cs`
+- [x] T029 [P] [US2] Add bUnit regression - non-allowlisted tenant still shows insufficient warning when N &gt; M in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditPreviewTests.cs`
 - [x] T030 [US2] Run full existing credit test suite unchanged (`tests/ImportToPlanner.Tests/Credits/`, relevant `ImportToPlanner.Web.Tests`) and fix only if this feature caused regressions
 
 **Checkpoint**: Default commercial metering unchanged when allowlist empty or tenant not listed.
@@ -131,13 +131,13 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 
 ### Tests for User Story 3
 
-- [x] T031 [P] [US3] Add policy tests — `"not-a-guid,<valid-guid>"` logs and still allowlists valid GUID only in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs`
-- [x] T032 [P] [US3] Add test — `Features:CommercialMode:Enabled=false` with allowlist set does not register complimentary behaviour (no-op quota path) in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditCommercialOffTests.cs`
-- [x] T033 [P] [US3] Add test — `IOptionsMonitor` configuration change removes complimentary on next preview without new sign-in in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs` or Web tests with options reload
+- [x] T031 [P] [US3] Add policy tests - `"not-a-guid,<valid-guid>"` logs and still allowlists valid GUID only in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs`
+- [x] T032 [P] [US3] Add test - `Features:CommercialMode:Enabled=false` with allowlist set does not register complimentary behaviour (no-op quota path) in `tests/ImportToPlanner.Web.Tests/ComplimentaryCreditCommercialOffTests.cs`
+- [x] T033 [P] [US3] Add test - `IOptionsMonitor` configuration change removes complimentary on next preview without new sign-in in `tests/ImportToPlanner.Tests/Credits/ComplimentaryTenantPolicyTests.cs` or Web tests with options reload
 
 ### Implementation for User Story 3
 
-- [x] T034 [US3] Verify `IOptionsMonitor<CommercialCreditModeOptions>` reload path — allowlist change applies on next credit action without new sign-in (extend T033 coverage; implementation covered by T002/T007) in `src/ImportToPlanner.Commercial/Credits/ComplimentaryTenantPolicy.cs`
+- [x] T034 [US3] Verify `IOptionsMonitor<CommercialCreditModeOptions>` reload path - allowlist change applies on next credit action without new sign-in (extend T033 coverage; implementation covered by T002/T007) in `src/ImportToPlanner.Commercial/Credits/ComplimentaryTenantPolicy.cs`
 
 **Checkpoint**: Operator-safe parsing and live config refresh validated.
 
@@ -167,7 +167,7 @@ description: "Task list for Complimentary Tenant Credits feature implementation"
 
 | Story | Depends on | Notes |
 |-------|------------|--------|
-| US1 | Phase 2 | MVP — unlimited UI + gates |
+| US1 | Phase 2 | MVP - unlimited UI + gates |
 | US4 | Phase 2 | Ledger audit; integrates with US1 execution |
 | US2 | Phase 2 | Regression; no new product code if Phases 2–3 correct |
 | US3 | T007 | Parser/logging; T034 for options monitor |

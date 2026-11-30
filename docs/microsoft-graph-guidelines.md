@@ -29,7 +29,7 @@ Where to place Graph code
 -------------------------
 - Implement Graph calls and any Kiota-specific code inside `ImportToPlanner.Infrastructure.Graph`.
 - Map Graph DTOs to domain types before passing data into `ImportToPlanner.Application` or `ImportToPlanner.Domain`.
-- Keep configuration, authentication, and token handling inside infrastructure code — avoid leaking secrets or SDK types into higher layers.
+- Keep configuration, authentication, and token handling inside infrastructure code - avoid leaking secrets or SDK types into higher layers.
 
 Testing and safety
 ------------------

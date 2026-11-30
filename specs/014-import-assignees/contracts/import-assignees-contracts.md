@@ -91,7 +91,7 @@ MUST:
 
 SHOULD mention blocked preview when destination members cannot be loaded, and unmatched people appearing as follow-up.
 
-Hosted and self-hosted operator docs that list Graph permissions (`docs-internal/entra-app-registration-setup.md`, guidelines) MUST note Assigned To uses existing `GroupMember.Read.All` — no new scope.
+Hosted and self-hosted operator docs that list Graph permissions (`docs-internal/entra-app-registration-setup.md`, guidelines) MUST note Assigned To uses existing `GroupMember.Read.All` - no new scope.
 
 ## Fixture impact
 

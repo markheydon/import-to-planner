@@ -1,174 +1,187 @@
-# AGENTS.md — Repository agent policy
+# Agent Instructions
 
-This file is the single source of repository-wide policy for AI agents, regardless of
-which product loads it.
+Repository-specific operating rules for AI coding agents.
 
 ## Precedence (authoritative)
 
-When repository guidance conflicts, resolve according to this order:
+When guidance conflicts, resolve in this order:
 
-1. `AGENTS.md` (this file) — repository-wide policy and skill mapping
-2. `.specify/memory/constitution.md` — Spec Kit architecture governance
-3. Other skill or workflow files (for example, files under `.agents/skills/`,
-   `.cursor/skills/`, or `.specify/`)
+1. `AGENTS.md` (this file)
+2. `.specify/memory/constitution.md` - architecture governance
+3. `CONVENTIONS.md` and `docs/engineering-policies.md` - coding, testing, and delivery
+4. Other skill or workflow files (for example `.agents/skills/`, `.cursor/skills/`, `.specify/`)
 
-This order keeps repo-level policy in one place while allowing Spec Kit and
-discipline-specific files to operate.
+Do not modify third-party-sourced skill bodies under `.agents/skills/aspire*`, `.agents/skills/playwright-cli/`, or `.cursor/skills/speckit-*` unless that is the only way to achieve the desired result or the maintainer has approved. Prefer updating this file for repo policy so upstream skill refreshes do not lose local overrides.
+
+## Core Context
+
+Read before non-trivial changes:
+
+- `GOALS.md`
+- `SCOPE.md`
+- `CONVENTIONS.md`
+- `adr/` - accepted decisions
+- `docs/engineering-policies.md` - layer map, testing, format gates
+- `docs/microsoft-graph-guidelines.md` - Graph adapter work
+- `.specify/memory/constitution.md` - Spec Kit feature work (principles and quality gates)
 
 ## Repository overview
 
-This repository contains a single-purpose Blazor app whose sole function is importing
-tasks from CSV into Microsoft Planner.
+This repository contains a single-purpose Blazor app for importing tasks from CSV into Microsoft Planner.
 
-## Purpose
+## Language
 
-Do not modify third-party-sourced skill files unless that is the only way to achieve
-the desired result or the maintainer has approved the change. Prefer updating this file
-to express repo-level overrides so upstream refreshes of third-party files do not lose
-local policy.
+UK English in documentation, comments, and user-facing text. Do not use the em dash (U+2014); see `CONVENTIONS.md` (Documentation). YAML examples must use spaces only (never tabs).
 
-## Agent asset layout
+## Tech Stack
 
-| Location | Role |
-|----------|------|
-| `AGENTS.md` | Single policy source: precedence and delegation |
-| `.agents/skills/` | Skills (upstream Aspire/Playwright/Spec Kit git bundles and repo-specific skills) |
-| `.cursor/skills/speckit-*` | Spec Kit workflow skills (Cursor integration; installer-managed) |
-| `.cursor/rules/` | Optional glob-scoped pointers (for example C# and Blazor) |
-| `.specify/` | Spec Kit templates, scripts, constitution memory, integration manifests |
+- .NET 10.0 (SDK pinned in `global.json`).
+- xUnit v3 with Microsoft.Testing.Platform; NSubstitute when mocks are required; built-in asserts only.
+- MudBlazor for UI; Aspire AppHost for local orchestration.
 
-`.github/` holds CI, issue/PR templates, and repository governance only—not agent skills,
-instructions, or prompts. The sole exception is `.github/copilot-instructions.md`, a
-required pointer to this file for GitHub Copilot.
+## Skills
 
-Repository-specific skills live under `.agents/skills/` alongside portable upstream
-bundles. Do not edit upstream skill bodies for local policy; override here in
-`AGENTS.md` instead.
+### Configuration inventory
 
-## C# and architecture standards
+[`.cursor/settings.json`](.cursor/settings.json) enables Cursor plugin bundles for **dotnet-agent-skills** and **aspire-skills/aspire**. Plugin skills load from the Cursor plugin cache, **not** from `.agents/skills/`. Do not pin `gitRef` in settings unless the user explicitly asks; unpinned entries track current skills from official .NET and Aspire plugin sources.
 
-For .NET/C# coding, architecture, refactorings, and tests, follow:
+| Source | In this repo |
+| --- | --- |
+| Project skills | [`.agents/skills/`](.agents/skills/) (authored in git) |
+| .NET plugin bundles | `dotnet`, `dotnet-blazor`, `dotnet-test`, `dotnet-data`, `dotnet-nuget` |
+| Aspire workflow bundle | `aspire-skills/aspire` (prefer over vendored `.agents/skills/aspire*` for routing) |
+| Spec Kit | `.cursor/skills/speckit-*` after `specify init` (installer-managed) |
+| `dotnet-inspect` companion | Vendored [`.agents/skills/dotnet-inspect/`](.agents/skills/dotnet-inspect/) |
 
-- `.specify/memory/constitution.md`
-- `docs/engineering-policies.md`
-- `docs/microsoft-graph-guidelines.md` for Microsoft Graph work
-- `.cursor/rules/csharp-and-blazor.mdc` when editing C# or Blazor sources (glob-scoped)
+`.github/` holds CI and governance only, not agent skills. The exception is [`.github/copilot-instructions.md`](.github/copilot-instructions.md), a pointer to this file for GitHub Copilot.
 
-Do not use this path for non-.NET stacks unless explicitly requested.
+### Project skills
 
-## Language and style
+| Skill | Use when |
+| --- | --- |
+| `create-architectural-decision-record` | Creating or major-updating an ADR |
+| `project-documentation` | Diátaxis and project-aware docs (README, `docs/`, placement) |
+| `code-review` | PR or branch review before merge (see `.cursor/commands/loop-code-review.md`) |
+| `implementation-guardrails` | Non-trivial implementation, refactors, analyzer/build fixes, new abstractions |
+| `dotnet-inspect` | Evidence-first .NET package and API investigation |
+| `mudblazor` | Blazor UI components, layout, dialogs, theming |
+| `end-user-docs` | Public Hugo pages under `website/content/` |
+| `github-issues` | Issue create/update, labels, dependencies (not default PR code review) |
+| `github-issue-spec-seeds` | Issue bodies with specify/plan seeds for Spec Kit |
+| `repo-readme-generator` | Root README generation or major restructuring |
 
-- All internal and end-user-facing documentation, including code comments, must be in
-  UK English (colour, behaviour, organisation, and so on).
-- Documentation should be concise, friendly, and welcoming to contributors who may want
-  to adapt implementations.
-- YAML examples must use spaces only (never tabs).
+### Precedence (repository guidance wins)
 
-## Microsoft Graph
+| Topic | Use first | Plugin skill only when |
+| --- | --- | --- |
+| Implementation / architecture | `implementation-guardrails` + constitution / engineering policies | `csharp-refactoring`, `csharp-expert`, `msbuild` for mechanical or build-specific work |
+| Pre-merge review | `code-review` | - |
+| Tests | `CONVENTIONS.md`, `.cursor/rules/testing.mdc`, `docs/engineering-policies.md` | `run-tests`, `platform-detection`, `code-testing`, `test-gap-analysis` |
+| Blazor UI | `mudblazor` | - |
+| Public docs | `end-user-docs` | - |
+| NuGet / CPM | Explicit user approval in this file | `convert-to-cpm` when maintaining `Directory.Packages.props` |
+| Aspire / AppHost | `aspire` plugin router + `dotnet-inspect` | - |
 
-See `docs/microsoft-graph-guidelines.md` for implementation guidance on using
-Microsoft Graph in this repository.
+### Curated plugin routing
+
+| Skill or bundle | Use when |
+| --- | --- |
+| `run-tests` | Choosing correct `dotnet test` / MTP flags for this solution |
+| `platform-detection` | Uncertain test platform before running or filtering |
+| `code-testing` | Writing or repairing xUnit tests (respect repo assert and mock rules) |
+| `test-gap-analysis` | Checking whether tests would catch a production change |
+| `csharp-refactoring` | Behaviour-preserving refactors (pair with `dotnet-breaking-changes` if public API) |
+| `msbuild` | Build failures, targets, binlogs (not routine feature work) |
+| `convert-to-cpm` | Central package management changes |
+| `aspire`, `aspire-init`, `aspireify`, `aspire-orchestration`, `aspire-monitoring`, `aspire-deployment`, `aspire-project-v2-migration`, `aspire-terminals` | AppHost wiring, CLI lifecycle, logs, deploy, terminals |
+
+## Aspire and dependencies
+
+When a distributed app is modelled in a .NET Aspire AppHost, consume every integrated resource through the DI registrations and client types from the matching Aspire integration package. Do **not** construct connections from guessed or hard-coded connection strings when AppHost already models that resource.
+
+Do not unit-test Aspire AppHost resource modelling or orchestration.
+
+When the AppHost is running: after coding, testing, and validation, issue `aspire resource <resource> rebuild` for any .NET project resource that was modified.
+
+### Central package management
+
+Do not add or remove NuGet packages unless the user has explicitly instructed that work. When implementation **does** introduce packages, or when you are explicitly maintaining central versions:
+
+- Add package versions only in `Directory.Packages.props`.
+- Pin each newly introduced package at the **latest stable version** available when it is added.
+- Before finishing dependency-related work, run `dotnet package list --outdated`, upgrade where appropriate, then run the full test suite after version changes.
+
+## Spec Kit
+
+The Dev Container includes the Specify CLI (`spec-kit` feature). Feature workflow assets live under `.specify/`, `.cursor/skills/speckit-*`, and `specs/`. Do not edit `.specify/` templates or Spec Kit skill sources unless the user explicitly asks.
+
+Typical flow:
+
+```text
+/speckit-constitution → /speckit-specify → /speckit-plan → /speckit-tasks
+  → (optional) do-analyse-after-tasks → do-implement → (optional) do-converge-after-implement
+  → (optional) loop-code-review
+```
+
+During `/speckit.implement`, coding tasks MUST follow constitution, `docs/engineering-policies.md`, and `CONVENTIONS.md`. Public docs under `website/content/` MUST use the `end-user-docs` skill.
+
+| Cursor command | Role |
+| --- | --- |
+| [do-analyse-after-tasks.md](.cursor/commands/do-analyse-after-tasks.md) | Optional pre-implementation audit of spec/plan/tasks |
+| [do-implement.md](.cursor/commands/do-implement.md) | Implement `tasks.md` with branch, build/test, and PR conventions |
+| [do-converge-after-implement.md](.cursor/commands/do-converge-after-implement.md) | Optional post-implement gap pass |
+| [loop-code-review.md](.cursor/commands/loop-code-review.md) | Looped merge-readiness review |
+
+## Task Routing
+
+- **Code** (`src/`, `tests/`): `CONVENTIONS.md` and path-scoped rules in `.cursor/rules/`.
+- **New product work:** Spec Kit under `specs/` when initialised; product code still follows `CONVENTIONS.md` and `implementation-guardrails`.
+- **Documentation** (`docs/`): `project-documentation` skill.
+- **Public site** (`website/content/`): `end-user-docs` skill.
+- **ADRs** (`adr/*.md`): ADR skill only.
+- **Feature specs** (`specs/**`): Spec Kit skills and constitution when present.
 
 ## Testing, coverage, and format
 
-See `tests/README.md` for test-running and coverage guidance. Mandatory testing and
-runtime-mode standards that are not architecture-constitutional live in
-`docs/engineering-policies.md`.
-
-Before proposing or finalising any code change, agents MUST run:
+See [tests/README.md](tests/README.md) and [docs/engineering-policies.md](docs/engineering-policies.md). Before proposing or finalising any code change, agents MUST run:
 
 ```bash
 dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
 ```
 
-CI enforces this check in `.github/workflows/ci.yml`, so skipping it will cause
-avoidable failures.
+Pull request review comment handling: [CONTRIBUTING.md](CONTRIBUTING.md).
 
-## Pull request review comments
+## Not allowed without explicit instruction
 
-See `CONTRIBUTING.md` for PR review reply policy and guidance on handling review threads.
+- Add or remove NuGet packages (except updating central versions in `Directory.Packages.props` when the user explicitly asks you to maintain dependencies).
+- Modify CI/CD behaviour.
+- Commit secrets or API keys.
 
-## Skills and delegation
+## Pull request workflow
 
-The following skills are expected to be used by agents handling related tasks. Exact
-delegation rules and precedence are defined above.
+Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) and [`.github/pull_request_template.md`](.github/pull_request_template.md).
 
-*Note*: The following list is in alphabetical order and does not indicate precedence:
+Before opening a PR:
 
-- `aspire`
-- `end-user-docs`
-- `github-issue-spec-seeds`
-- `github-issues`
-- `mudblazor`
-- `repo-readme-generator`
+```bash
+bash scripts/verify-no-em-dash.sh
+dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
+dotnet build ImportToPlanner.slnx -c Release -warnaserror
+dotnet test ImportToPlanner.slnx -c Release --no-build
+```
 
-Expected delegation:
+Title shape: `[Type] Imperative summary (#NNN)` with labels from [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md).
 
-- Coding, architecture, and tests → constitution, `docs/engineering-policies.md`, and
-  the C#/Blazor rule above for .NET/C# implementation, refactoring, async/reliability
-  fixes, documentation updates, and unit/integration test work. Generated tests MUST
-  follow `docs/engineering-policies.md` (xUnit v3, NSubstitute, built-in Assert; no
-  AppHost tests; Playwright only for explicit end-to-end journeys).
-- Blazor UI work → `mudblazor` skill for all component implementation, layout, theming,
-  dialogs, and troubleshooting; refer to the skill's decision order and reference files
-  before writing any custom CSS or HTML.
-- .NET Aspire projects and distributed application architecture → `aspire` skill when
-  tasks involve AppHost/resource orchestration, Aspire CLI operations (`aspire start`,
-  `aspire describe`, `aspire logs`, `aspire otel`, `aspire add`, `aspire doctor`,
-  `aspire resource rebuild`), integrations, or distributed diagnostics; do not use for
-  non-Aspire .NET apps (use `dotnet`), container-only workflows (use Docker/Podman), or
-  Azure deployment execution after local validation.
-- Issue / GitHub workflow tasks → `github-issues` skill for issue creation/updates,
-  labelling, dependencies, and workflow metadata; do not use it as the default for PR
-  code-review implementation or general repository coding tasks.
-- GitHub issues that will use Spec Kit (`/speckit.specify`, `/speckit.plan`) →
-  `github-issue-spec-seeds` skill for WHAT/HOW seed separation and issue body structure;
-  use `github-issues` for the actual GitHub API/MCP writes.
-- Public end-user documentation (Hugo site under `website/content/`) → `end-user-docs`
-  skill for structure, tone, UK English, and contract-aligned coverage; do not use it
-  for internal engineering content under `docs/` or for C# implementation work.
-- Repository (root only) README generation or significant README restructuring →
-  `repo-readme-generator` skill for documentation synthesis from repository artefacts;
-  do not use it for small targeted content edits where direct manual updates are
-  clearer.
+All agent-authored pull requests require human review before merge.
 
-Implementation workflow expectation:
+## Optional CI rule (em dash)
 
-- During `/speckit.implement`, any coding, architecture, and test implementation tasks
-  MUST follow repository C# standards in this file and `docs/engineering-policies.md`.
-- During `/speckit.implement`, public docs authoring or refinement under
-  `website/content/` MUST apply the `end-user-docs` skill as the default writing
-  guidance.
-- When the AppHost is running: after coding, testing, and validation, issue
-  `aspire resource <resource> rebuild` for any .NET project resource that was modified.
-  This ensures the user receives the latest compiled code ready for testing, eliminating
-  manual rebuild steps.
+Forks that do not want the em-dash workflow can remove it without editing product code:
 
-## How to request or change policy or delegation
+Run:
 
-- Repository-level policy changes (precedence, language rules, format gates, skill list,
-  and similar) belong in this file. Note the reason in the PR.
+```bash
+bash scripts/remove-no-em-dash-ci.sh
+```
 
-## Conflict handling and guidance
-
-If a skill file under `.agents/skills/` conflicts with higher-priority files, follow the
-Precedence list above. Avoid editing third-party skill sources; add an override or
-clarification here instead.
-
-## Non-constitutional repository policies
-
-The constitution focuses on architecture governance. Operational and delivery policies
-that still remain mandatory are preserved in `docs/engineering-policies.md`.
-
-All agents and contributors MUST continue to follow those policies, including:
-
-- testing and runtime-mode verification expectations
-- UX, accessibility, and UK English wording requirements
-- performance evidence and operational safety expectations
-- external integration constraints and scope controls
-
-Agent-process requirements defined in this file remain mandatory and continuous
-throughout all work phases.
-
-Maintainers: modify this file to reflect approved changes in agent policy, delegation,
-or precedence.
+Or delete [`.github/workflows/no-em-dash.yml`](.github/workflows/no-em-dash.yml) manually.

@@ -32,7 +32,7 @@ public sealed class HomePageSmokeTests
         // Act
         var cut = ctx.Render<Home>();
 
-        // Assert — verify key structural elements are present
+        // Assert - verify key structural elements are present
         Assert.Single(cut.FindComponents<MudStepper>());
         Assert.Equal(5, cut.FindComponents<MudStep>().Count);
         Assert.Contains("Select Planner location", cut.Markup, StringComparison.OrdinalIgnoreCase);
@@ -124,7 +124,7 @@ public sealed class HomePageSmokeTests
         // Arrange
         await using var ctx = new HomePageTestContext();
 
-        // Act — verifies OnInitializedAsync completes without exception
+        // Act - verifies OnInitializedAsync completes without exception
         var exception = Record.Exception(() => ctx.Render<Home>());
 
         // Assert

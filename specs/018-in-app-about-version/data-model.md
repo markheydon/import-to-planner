@@ -43,7 +43,7 @@ configuration at runtime.
   - `SourceRevisionId`: optional short SHA or full commit id.
   - `SourceRevisionUrl`: optional link to repository commit (when base URL configured).
 - Validation rules:
-  - If a field is unknown, omit the UI row — do not show “Unknown” or fabricated values.
+  - If a field is unknown, omit the UI row - do not show “Unknown” or fabricated values.
   - MUST NOT include tenant ids, tokens, or secrets.
 
 ### ReleaseInformation

@@ -12,7 +12,7 @@ Quick links:
 - Public docs: https://docs.importplanner.app
 - Contributor guide: [CONTRIBUTING.md](CONTRIBUTING.md)
 - Developer quick-start: [docs/developer-quickstart.md](docs/developer-quickstart.md)
-- Public site (Hugo): `./scripts/invoke-hugo-site.sh build` — see [docs/developer-quickstart.md](docs/developer-quickstart.md)
+- Public site (Hugo): `./scripts/invoke-hugo-site.sh build` - see [docs/developer-quickstart.md](docs/developer-quickstart.md)
 - Architecture and governance: [.specify/memory/constitution.md](.specify/memory/constitution.md)
 
 ## Project Name and Description
@@ -49,7 +49,7 @@ Repository policy keeps self-hosting as a first-class supported path. Hosted or 
 Documentation split:
 
 - `website/content/`: public end-user and operator pages (Hugo; deploys on release tags)
-- `docs/`: internal contributor, engineering, and operational guidance — see [docs/README.md](docs/README.md)
+- `docs/`: internal contributor, engineering, and operational guidance - see [docs/README.md](docs/README.md)
 - `specs/`: Spec Kit feature specifications, plans, tasks, and contracts
 
 ## Key Features
@@ -199,11 +199,12 @@ For the full internal setup guide, including the recommended separate-registrati
   - Node.js (LTS) for local JavaScript syntax checks used in CI.
   - GitHub CLI for issue and pull request workflows.
 
-If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`.
+If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`. Playwright Chromium for E2E tests is optional: set `INSTALL_PLAYWRIGHT_E2E=1` before creating the container, or run `.devcontainer/install-playwright-browsers.sh` later (see [tests/ImportToPlanner.E2E.Tests/README.md](tests/ImportToPlanner.E2E.Tests/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ### Restore, format, build, test
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet restore ImportToPlanner.slnx
 dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
 dotnet build ImportToPlanner.slnx
@@ -215,9 +216,9 @@ git ls-files '*.js' | xargs -n1 node --check
 
 The repository includes ready-made Aspire launch profiles in [.vscode/launch.json](.vscode/launch.json):
 
-- `Aspire: Run (Single Tenant - In Memory)` — recommended first run for contributors and local evaluation.
-- `Aspire: Run (Single Tenant + Graph)` — self-hosted single-tenant sign-in and real Planner calls.
-- `Aspire: Run (Multi Tenant + Hosted Storage)` — hosted shared multi-tenant verification with local hosted-storage emulation.
+- `Aspire: Run (Single Tenant - In Memory)` - recommended first run for contributors and local evaluation.
+- `Aspire: Run (Single Tenant + Graph)` - self-hosted single-tenant sign-in and real Planner calls.
+- `Aspire: Run (Multi Tenant + Hosted Storage)` - hosted shared multi-tenant verification with local hosted-storage emulation.
 
 The first profile is deliberately ordered first so a new VS Code user lands on the simplest path. Profile names are historical labels; all supported paths now use Graph plus storage-backed services.
 
@@ -305,6 +306,7 @@ Repository areas:
 - `docs/`: internal engineering guidance.
 - `website/`: Hugo public site source (`website/content/`).
 - `specs/`: Spec Kit artefacts (specs, plans, tasks, quickstarts, contracts).
+- `plan/`: pull request titles, labels, and review metadata ([plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)).
 
 ## Development Workflow
 
@@ -335,7 +337,7 @@ Key standards:
 - Prefer MudBlazor components and parameters before custom CSS or HTML workarounds.
 - Use async end-to-end for I/O and avoid blocking calls.
 - Avoid exposing secrets, certificate values, or tenant-sensitive identifiers.
-- Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` before finalising code changes (CI enforces this).
+- Run `bash scripts/verify-no-em-dash.sh` and `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` before finalising doc and code changes (CI enforces both).
 
 Standards references:
 
@@ -384,7 +386,7 @@ Contributions are welcome, but scope remains intentionally focused.
 Recommended contributor flow:
 
 1. Create a branch from `main`.
-2. Run restore, format, build, test, and JavaScript syntax checks locally.
+2. Run em dash verification, restore, format, build, test, and JavaScript syntax checks locally.
 3. Make the smallest change that satisfies the requirement.
 4. Update tests and documentation alongside behaviour changes.
 5. Open a PR targeting `main` with a clear explanation of what changed and why.

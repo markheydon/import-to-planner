@@ -101,7 +101,7 @@ contracts, or cross-layer refactoring.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -127,7 +127,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
 and [contracts/docs-site-contract.md](contracts/docs-site-contract.md).
 
 Key design outcomes:

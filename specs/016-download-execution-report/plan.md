@@ -16,7 +16,7 @@ After import execution, operators need a session-local CSV artefact of the repor
 
 **Primary Dependencies**: Existing import execution stack (`ImportExecutionUseCase`, `ImportExecutionResult`, `ImportExecutionPresenter`, `HomeExecutionReport`), MudBlazor report UI, `IJSRuntime` / small `wwwroot` download helper, public docs under `docs/`
 
-**Storage**: N/A — CSV generated on demand in memory; same session boundary as `WorkflowCoordinationState.ExecutionReport` (FR-009)
+**Storage**: N/A - CSV generated on demand in memory; same session boundary as `WorkflowCoordinationState.ExecutionReport` (FR-009)
 
 **Testing**: xUnit v3 in `ImportToPlanner.Tests` (CSV exporter + execution row population); `ImportToPlanner.Web.Tests` for download control visibility; architecture compliance filter; `dotnet format` gate per AGENTS.md
 
@@ -28,7 +28,7 @@ After import execution, operators need a session-local CSV artefact of the repor
 
 **Constraints**: UK English headings and labels; no tenant secrets in CSV; no CsvHelper dependency in Application (manual RFC 4180 escaping); credits summary stays on-screen only; constitution dependency direction
 
-**Scale/Scope**: Application models + exporter, execution use case touch, presenter + one Razor component, optional JS snippet, two doc pages, tests — no new projects
+**Scale/Scope**: Application models + exporter, execution use case touch, presenter + one Razor component, optional JS snippet, two doc pages, tests - no new projects
 
 ## Constitution Check
 
@@ -57,7 +57,7 @@ specs/016-download-execution-report/
 ├── quickstart.md
 ├── contracts/
 │   └── execution-report-csv-contracts.md
-└── tasks.md             # Phase 2 (/speckit-tasks) — not created by /speckit-plan
+└── tasks.md             # Phase 2 (/speckit-tasks) - not created by /speckit-plan
 ```
 
 ### Source Code (repository root)
@@ -99,7 +99,7 @@ No constitution violations. No extra packages or cross-layer leaks.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -117,7 +117,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/execution-report-csv-contracts.md](contracts/execution-report-csv-contracts.md).
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/execution-report-csv-contracts.md](contracts/execution-report-csv-contracts.md).
 
 Key design outcomes:
 

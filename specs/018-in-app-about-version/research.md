@@ -10,9 +10,9 @@
   the public Hugo site already uses `github.ref_name` on tag deploys. MinVer is the reference
   Solo Dev Board pattern cited in spec 017 assumptions, adapted here without a multi-environment
   version matrix.
-- Alternatives considered: Manual `Version` in csproj (rejected — duplicates tag discipline);
-  reading git at runtime in the web host (rejected — container images may omit `.git`; violates
-  single build-time source); Nerdbank.GitVersioning (rejected — heavier setup for a single app
+- Alternatives considered: Manual `Version` in csproj (rejected - duplicates tag discipline);
+  reading git at runtime in the web host (rejected - container images may omit `.git`; violates
+  single build-time source); Nerdbank.GitVersioning (rejected - heavier setup for a single app
   plus static site).
 
 ## Decision 2: Surface release label through Application boundary, render in Web
@@ -24,11 +24,11 @@
   injected in CI. A dedicated formatter/normaliser in Application (or Application-owned static
   helper tested in `ImportToPlanner.Tests`) enforces FR-005 rules (tag match vs pre-release
   suffix, never bare shipping SemVer on non-tag builds unless policy flag allows).
-- Rationale: Constitution III — Razor assembles UK English presentation strings; Application
+- Rationale: Constitution III - Razor assembles UK English presentation strings; Application
   owns “what label is honest for this deployment”. FR-010 requires unit tests on non-trivial
   parsing/formatting.
-- Alternatives considered: Razor-only read of `Assembly.GetExecutingAssembly()` (rejected —
-  untested policy in UI); Domain entity for release (rejected — not business policy).
+- Alternatives considered: Razor-only read of `Assembly.GetExecutingAssembly()` (rejected -
+  untested policy in UI); Domain entity for release (rejected - not business policy).
 
 ## Decision 3: About page as authenticated Blazor route `/about`
 
@@ -37,21 +37,21 @@
   return URL after auth). Do not use a modal dialog (clarification 2026-09-30).
 - Rationale: FR-002 and user story 1; existing `AuthorizeRouteView` does not globally require
   auth, so page-level gating matches established commercial profile behaviour.
-- Alternatives considered: `[Authorize]` on page only (rejected — inconsistent with profile UX
-  and Microsoft Identity Web redirect nuances); public About (rejected — clarification requires
+- Alternatives considered: `[Authorize]` on page only (rejected - inconsistent with profile UX
+  and Microsoft Identity Web redirect nuances); public About (rejected - clarification requires
   sign-in).
 
-## Decision 4: Shell entry points — footer link plus new Help menu
+## Decision 4: Shell entry points - footer link plus new Help menu
 
 - Decision: Add an internal `About` link to `MainLayout.razor` footer alongside existing
   external doc/legal links. Introduce a **Help** `MudMenu` as a shared component under
   `Components/Layout/` (for example `ImportWorkflowHelpMenu.razor`) and host it on import workflow
-  pages — today only `Home.razor` at `/`. The menu lists Documentation (external), Support
+  pages - today only `Home.razor` at `/`. The menu lists Documentation (external), Support
   (external), and About (internal route). Footer About may stay visible unsigned and gates on
   `/about`; Help About routes unsigned users through sign-in (FR-002 edge case).
 - Rationale: Clarification requires **both** footer and help; repository currently has footer
-  external links only and no help menu — planning must add help as part of implementation.
-- Alternatives considered: Footer only (rejected — fails clarification); help only (rejected).
+  external links only and no help menu - planning must add help as part of implementation.
+- Alternatives considered: Footer only (rejected - fails clarification); help only (rejected).
 
 ## Decision 5: Optional build metadata via CI and assembly attributes
 
@@ -60,21 +60,21 @@
   `/p:ContinuousIntegrationBuild=true`) in CI and container publish pipelines; About displays
   fields when present and omits them otherwise (FR-004).
 - Rationale: Support story 4 and edge case “metadata injection fails” without blocking About.
-- Alternatives considered: Always show placeholder “Unknown” (rejected — spec forbids misleading
+- Alternatives considered: Always show placeholder “Unknown” (rejected - spec forbids misleading
   placeholders).
 
-## Decision 6: Public-site FR-007 gap — hero-visible guide applicability
+## Decision 6: Public-site FR-007 gap - hero-visible guide applicability
 
 - Decision: Keep site-wide footer release line from spec 017 (`Documentation for release {{ tag }}`).
-  Add a compact release applicability callout on primary guide entry surfaces — at minimum the
+  Add a compact release applicability callout on primary guide entry surfaces - at minimum the
   landing page (`website/content/_index.md` or a Hugo partial included above the fold) and the
-  import workflow page — using the same `site.Params.releaseVersion` value as the footer. On
+  import workflow page - using the same `site.Params.releaseVersion` value as the footer. On
   `unreleased` builds, copy must state the guide build is unreleased, not a production tag.
 - Rationale: SC-005 requires visible applicability without scrolling past the hero/title; footer
   alone may require scrolling on long pages. Spec 018 owns remaining gaps; 017 footer satisfies
   site-wide label only.
 - Alternatives considered: Footer-only (insufficient for SC-005 on long pages); duplicate version
-  in every content file (rejected — use partial/shortcode).
+  in every content file (rejected - use partial/shortcode).
 
 ## Decision 7: Extend release runbook for three-way verification and app deploy
 
@@ -83,9 +83,9 @@
   documented self-hosted image/tag instructions) → checklist row for GitHub Release name, public
   site label, in-app About label (FR-009, SC-002).
 - Rationale: User story 3; current runbook covers Hugo only; staging deploy tracks `main`, not
-  release tags — runbook must document how production app cuts align with tags even if staging
+  release tags - runbook must document how production app cuts align with tags even if staging
   stays on main pre-release identifiers.
-- Alternatives considered: Separate new doc only (rejected — spec requires extending 017 runbook).
+- Alternatives considered: Separate new doc only (rejected - spec requires extending 017 runbook).
 
 ## Decision 8: Testing strategy
 
@@ -95,6 +95,6 @@
   for About page auth prompt, signed-in content, link hrefs, and basic accessibility structure
   (`h1`, focusable links). Optional `scripts/verify-guide-release-applicability.sh` in Hugo
   validate CI for FR-007. Optional Playwright journey for About path (SC-001) only if added
-  explicitly in tasks — not mandatory in plan.
+  explicitly in tasks - not mandatory in plan.
 - Rationale: FR-010, constitution VI, engineering policies (xUnit v3, NSubstitute, bUnit).
-- Alternatives considered: Manual-only verification (rejected — FR-010).
+- Alternatives considered: Manual-only verification (rejected - FR-010).

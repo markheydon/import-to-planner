@@ -15,7 +15,7 @@ Internal engineering documentation MUST live under `docs/` and MUST NOT appear i
 - Build output MUST be produced from `website/` only.
 - The custom domain MUST remain `docs.importplanner.app` (CNAME + Pages settings).
 - Live production updates MUST occur only on SemVer release tags (`v*`) or documented
-  manual workflow dispatch — not on every merge to `main`.
+  manual workflow dispatch - not on every merge to `main`.
 - Pull requests that change `website/**` MUST pass an automated Hugo build (compile) check.
 - Tagged production builds MUST set the visible release version to the tag name; all other
   builds MUST show an explicit non-release label (default: `unreleased`).

@@ -39,5 +39,5 @@ public static class ImportCreditPreviewPresenter
     /// Formats remaining credits for preview and confirm surfaces.
     /// </summary>
     public static string FormatRemainingCredits(int? remainingCredits, bool complimentaryUnlimitedAccess)
-        => complimentaryUnlimitedAccess ? "Unlimited" : remainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "—";
+        => complimentaryUnlimitedAccess ? "Unlimited" : remainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "-";
 }

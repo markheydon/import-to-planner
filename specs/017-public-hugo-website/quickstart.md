@@ -137,15 +137,15 @@ Complete this checklist **before** committing or publishing screenshots in
 
 Configure allowlist with your operator account; enable demo controls on non-production.
 
-1. Sign in — **Expected**: demo off; normal Graph path available.
-2. Enable demo toggle — **Expected**: synthetic data; indicator visible; no real tenant
+1. Sign in - **Expected**: demo off; normal Graph path available.
+2. Enable demo toggle - **Expected**: synthetic data; indicator visible; no real tenant
    names in UI.
-3. Complete import walkthrough — **Expected**: no Graph/upload calls (verify via logs,
+3. Complete import walkthrough - **Expected**: no Graph/upload calls (verify via logs,
    tests, or diagnostics flag).
-4. Sign out and sign in — **Expected**: demo off.
-5. Sign in as non-allowlisted user — **Expected**: no toggle.
+4. Sign out and sign in - **Expected**: demo off.
+5. Sign in as non-allowlisted user - **Expected**: no toggle.
 
-With demo controls disabled on production-like config — **Expected**: no toggle for any user.
+With demo controls disabled on production-like config - **Expected**: no toggle for any user.
 
 ## 11. Terms publication gate before first public site tag
 
@@ -160,5 +160,5 @@ role, and terms version reference; terms page in `website/` is not placeholder t
 | Live site updates on main merge | Old Jekyll workflow still enabled |
 | 404 on legacy paths | Permalink migration incomplete |
 | Demo shows real tenant data | Demo fixtures leaking live session state |
-| Graph calls during demo | Adapter guard missing — contract violation |
+| Graph calls during demo | Adapter guard missing - contract violation |
 | `invoke-hugo-site.sh` exits immediately with runtime error | Docker or Podman not installed or not on PATH; pass `--runtime` explicitly |

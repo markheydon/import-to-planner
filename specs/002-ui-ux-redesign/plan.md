@@ -1,4 +1,4 @@
-# Implementation Plan: UI/UX Redesign — Stepped Import Workflow (MudBlazor)
+# Implementation Plan: UI/UX Redesign - Stepped Import Workflow (MudBlazor)
 
 **Branch**: `002-ui-ux-redesign` | **Date**: 2026-05-12 | **Spec**: [spec.md](spec.md)  
 **Input**: Feature specification from `/specs/002-ui-ux-redesign/spec.md`
@@ -36,7 +36,7 @@ two project config files, two CSS files
 
 ## Constitution Check
 
-*GATE: Pre-phase assessment — all gates pass.*
+*GATE: Pre-phase assessment - all gates pass.*
 
 - **Code Quality Gate**: All changes are confined to the `ImportToPlanner.Web`
   presentation project. No new cross-layer coupling is introduced. Domain, Application,
@@ -58,7 +58,7 @@ two project config files, two CSS files
 
 - **Performance Gate**: MudBlazor renders server-side; no additional client-side bundle
   weight beyond the MudBlazor CSS (replacing Fluent CSS). Step card visibility is
-  controlled by Blazor rendering via conditional Razor expressions — no JavaScript
+  controlled by Blazor rendering via conditional Razor expressions - no JavaScript
   animation overhead. Performance expectation: identical to or better than the current
   layout.
 
@@ -130,7 +130,7 @@ No constitution gate violations. No complexity overrides required.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 All 12 decisions are resolved. No NEEDS CLARIFICATION items remain.
 
@@ -138,7 +138,7 @@ All 12 decisions are resolved. No NEEDS CLARIFICATION items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md) and [quickstart.md](quickstart.md).
+Complete - see [data-model.md](data-model.md) and [quickstart.md](quickstart.md).
 
 Key design outputs:
 

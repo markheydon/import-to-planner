@@ -60,7 +60,7 @@
 
 **Rationale**: Issue #99, `docs-internal/engineering-policies.md`, spec out of scope. Existing commercial tests already use stubs rather than Moq.
 
-**Alternatives considered**: Port #72 tests wholesale — rejected as cherry-picking the abandoned branch and as a test-stack regression.
+**Alternatives considered**: Port #72 tests wholesale - rejected as cherry-picking the abandoned branch and as a test-stack regression.
 
 ## 7. Graph package cleanup
 
@@ -76,7 +76,7 @@
 
 **Rationale**: Spec FR-019. 008 plan still documents an optional API service that `main` never used for real work.
 
-**Alternatives considered**: Leave 008 artefacts stale — causes the next implementer to reintroduce the second process.
+**Alternatives considered**: Leave 008 artefacts stale - causes the next implementer to reintroduce the second process.
 
 ## 9. Identity mapping stays in Web
 
@@ -84,7 +84,7 @@
 
 **Rationale**: Constitution III and spec FR-010. Removes a commercial-mode flag from inner commercial policy’s “self-host” branch.
 
-**Alternatives considered**: Keep `CommercialModeEnabled` on the access request so one use case handles both modes — fights the isolation goal.
+**Alternatives considered**: Keep `CommercialModeEnabled` on the access request so one use case handles both modes - fights the isolation goal.
 
 ## 10. Existing data and behaviour
 
@@ -94,7 +94,7 @@
 
 ## 11. Aspire-owned Azure storage clients (Tables and Blobs)
 
-**Decision**: AppHost remains the source of storage connectivity. Consuming app code uses Aspire **client integrations** and DI — it must not construct its own `TableServiceClient` or `BlobServiceClient` from connection strings or endpoints in production/runtime paths.
+**Decision**: AppHost remains the source of storage connectivity. Consuming app code uses Aspire **client integrations** and DI - it must not construct its own `TableServiceClient` or `BlobServiceClient` from connection strings or endpoints in production/runtime paths.
 
 Concrete rules:
 
@@ -110,24 +110,24 @@ Concrete rules:
 
 | AppHost resource | Kind | Consuming client on `web` | Same DI rule? |
 |------------------|------|---------------------------|---------------|
-| `storage` | Azure Storage account | Parent only; no app-level `BlobServiceClient`/`TableServiceClient` from the account resource itself | N/A — consume child `blobs` / `tables` |
-| `blobs` | Blob **service** | `AddAzureBlobServiceClient("blobs")` → DI `BlobServiceClient` | Yes — already stated. Data protection and any future blob use derive container/blob clients from this instance. |
-| `dataprotection` | Blob **container** (`AddBlobContainer`, `WithReference` + `WaitFor` on `web`) | No separate Aspire container client today. `HostedDataProtectionConfigurator` takes DI `BlobServiceClient` then `GetBlobContainerClient` / `GetBlobClient` using `Storage:DataProtectionContainer` (must stay aligned with AppHost `blobContainerName: "dataprotection"`). | Yes — do **not** `new BlobServiceClient` / `new BlobClient` from a connection string. Do **not** drop the AppHost container reference. Switching to `AddAzureBlobContainerClient("dataprotection")` is optional and **out of scope** for 009. |
-| `tables` | Table **service** (commercial mode only) | `AddAzureTableServiceClient("tables")` → DI `TableServiceClient` → `GetTableClient` | Yes — this feature’s move. |
+| `storage` | Azure Storage account | Parent only; no app-level `BlobServiceClient`/`TableServiceClient` from the account resource itself | N/A - consume child `blobs` / `tables` |
+| `blobs` | Blob **service** | `AddAzureBlobServiceClient("blobs")` → DI `BlobServiceClient` | Yes - already stated. Data protection and any future blob use derive container/blob clients from this instance. |
+| `dataprotection` | Blob **container** (`AddBlobContainer`, `WithReference` + `WaitFor` on `web`) | No separate Aspire container client today. `HostedDataProtectionConfigurator` takes DI `BlobServiceClient` then `GetBlobContainerClient` / `GetBlobClient` using `Storage:DataProtectionContainer` (must stay aligned with AppHost `blobContainerName: "dataprotection"`). | Yes - do **not** `new BlobServiceClient` / `new BlobClient` from a connection string. Do **not** drop the AppHost container reference. Switching to `AddAzureBlobContainerClient("dataprotection")` is optional and **out of scope** for 009. |
+| `tables` | Table **service** (commercial mode only) | `AddAzureTableServiceClient("tables")` → DI `TableServiceClient` → `GetTableClient` | Yes - this feature’s move. |
 | `web` | Project | User-facing host | N/A |
 | `commercialapiservice` | Project | Unused; deleted by this feature | Do not add a client for it |
-| `aca-env` | ACA environment | Publish/hosting only | N/A — not a data client |
+| `aca-env` | ACA environment | Publish/hosting only | N/A - not a data client |
 | Parameters (`azureAd*`, `enableCommercialMode`, certs, optional custom domain) | `AddParameter` + `WithEnvironment` | Configuration / secrets, not SDK clients | Correct as parameters; do not pretend they are `WithReference` storage |
 | Service defaults (OTLP, Azure Monitor, health, `HttpClient` + service discovery) | Injected by Aspire/`AddServiceDefaults` | `OTEL_EXPORTER_OTLP_ENDPOINT`, `APPLICATIONINSIGHTS_CONNECTION_STRING`, standard `IHttpClientFactory` | Keep using ServiceDefaults; do not stand up a parallel OpenTelemetry pipeline or raw `HttpClient` for Aspire service-to-service calls. There is no second project to discover after `commercialapiservice` is removed. |
 
 **Not AppHost resources (do not force Aspire client integrations):**
 
-- `GraphServiceClient` — Microsoft Graph via Microsoft.Identity.Web in Web; keep constructing through that auth path, not as an Aspire resource.
-- Entra / Azure AD — parameters and MSAL, not `AddAzure*` data clients.
+- `GraphServiceClient` - Microsoft Graph via Microsoft.Identity.Web in Web; keep constructing through that auth path, not as an Aspire resource.
+- Entra / Azure AD - parameters and MSAL, not `AddAzure*` data clients.
 
 **Deferred / explicitly not in AppHost today (same rule if ever added):** Redis, SQL, queues, Key Vault, Azure Functions (008 retention worker). If introduced later: AppHost resource + `WithReference` + matching Aspire client integration; never hand-built SDK clients on runtime paths.
 
 **Alternatives considered**:
 
 - Read `TABLES_CONNECTIONSTRING` / `TABLES_TABLEENDPOINT` and `new TableServiceClient` in Commercial: works from any language but drops Aspire health checks, tracing, and credential handling that the client integration already configures for C#.
-- Register Tables from Web `Program.cs` and only inject `TableServiceClient` into Commercial: also valid; if chosen, Web takes the `Aspire.Azure.Data.Tables` package and Commercial only consumes DI. Prefer keeping registration next to the adapters (`AddCommercialStorageClients`) so Graph no longer owns Tables packages — same shape as today’s Graph helper, moved.
+- Register Tables from Web `Program.cs` and only inject `TableServiceClient` into Commercial: also valid; if chosen, Web takes the `Aspire.Azure.Data.Tables` package and Commercial only consumes DI. Prefer keeping registration next to the adapters (`AddCommercialStorageClients`) so Graph no longer owns Tables packages - same shape as today’s Graph helper, moved.

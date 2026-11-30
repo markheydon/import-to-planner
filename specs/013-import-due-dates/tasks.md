@@ -49,7 +49,7 @@
 - [X] T008 [P] Update all remaining `CreateTaskAsync` implementers and call sites (`GraphPlannerGateway.cs`, `ImportExecutionUseCase.cs`, `CreditLedgerExecutionIntegrationTests.cs`, `ImportExecutionUseCaseTests.cs` nested doubles) to accept the new parameter
 - [X] T009 Include each row's due date as `yyyy-MM-dd` or empty in `ImportFingerprintBuilder.BuildRequestFingerprint` in `src/ImportToPlanner.Application/Services/ImportFingerprintBuilder.cs`
 
-**Checkpoint**: Foundation ready — inner models and gateway contract carry `DateOnly?`; fingerprint will detect date edits
+**Checkpoint**: Foundation ready - inner models and gateway contract carry `DateOnly?`; fingerprint will detect date edits
 
 ---
 
@@ -82,7 +82,7 @@
 - [X] T023 [US1] Add **Due date** column to the Task actions `MudDataGrid` in `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.razor`
 - [X] T024 [US1] Update `tests/ImportToPlanner.Tests/Fixtures/with-extra-columns.csv` so `Owner` is the extra column under test and `Due Date` is a supported heading
 
-**Checkpoint**: User Story 1 should be fully functional — preview shows dates, invalid rows block, files without the column still succeed
+**Checkpoint**: User Story 1 should be fully functional - preview shows dates, invalid rows block, files without the column still succeed
 
 ---
 
@@ -105,7 +105,7 @@
 - [X] T030 [US2] Map `dueDate` to Graph `DueDateTime` at 10:00 UTC on the calendar date in `src/ImportToPlanner.Infrastructure.Graph/Planner/GraphPlannerGateway.cs`
 - [X] T031 [US2] Verify execution remains blocked when parse result still has `Due Date` row errors (coordinator `HasErrors` path unchanged) in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 
-**Checkpoint**: User Story 2 should be fully functional — create path sets Planner due date; invalid preview still blocks execution
+**Checkpoint**: User Story 2 should be fully functional - create path sets Planner due date; invalid preview still blocks execution
 
 ---
 
@@ -125,7 +125,7 @@
 
 - [X] T035 [US3] Confirm skip path in `ImportExecutionUseCase` never invokes create or PATCH for due date on already-exists rows in `src/ImportToPlanner.Application/Services/ImportExecutionUseCase.cs`
 
-**Checkpoint**: User Story 3 should be fully functional — skip-only semantics preserved; CSV dates visible but not applied to existing tasks
+**Checkpoint**: User Story 3 should be fully functional - skip-only semantics preserved; CSV dates visible but not applied to existing tasks
 
 ---
 
@@ -142,7 +142,7 @@
 - [X] T038 [US4] Extend compact accepted-fields line to include optional **Due Date** in `src/ImportToPlanner.Web/Features/Import/Pages/Home/Home.razor`
 - [X] T039 [P] [US4] Update `tests/ImportToPlanner.Web.Tests/HomePageWorkflowTests.cs` (or equivalent accepted-fields assertion) if it asserts the accepted-fields copy
 
-**Checkpoint**: User Story 4 should be complete — operators can learn optional Due Date from docs and in-app guidance
+**Checkpoint**: User Story 4 should be complete - operators can learn optional Due Date from docs and in-app guidance
 
 ---
 
@@ -161,9 +161,9 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — can start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — delivers MVP preview
+- **Setup (Phase 1)**: No dependencies - can start immediately
+- **Foundational (Phase 2)**: Depends on Setup - **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational - delivers MVP preview
 - **User Story 2 (Phase 4)**: Depends on Foundational; logically follows US1 parser output but gateway wiring can proceed in parallel after Phase 2
 - **User Story 3 (Phase 5)**: Depends on US1 planning preview and US2 create path being in place
 - **User Story 4 (Phase 6)**: Can start after US1 parser behaviour is stable; docs may reference final format list from contracts
@@ -171,10 +171,10 @@
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational — no dependencies on other stories
-- **User Story 2 (P1)**: Can start after Foundational — needs `CsvTaskRow.DueDate` from parser (US1) for end-to-end create, but gateway mapping can be built and tested with stubs first
-- **User Story 3 (P2)**: Depends on US1 preview carrying `DueDate` on skip rows and US2 create path — independently testable via execution doubles
-- **User Story 4 (P3)**: Largely independent once accepted format list is final — can run in parallel with US2/US3 after US1 parser formats are settled
+- **User Story 1 (P1)**: Can start after Foundational - no dependencies on other stories
+- **User Story 2 (P1)**: Can start after Foundational - needs `CsvTaskRow.DueDate` from parser (US1) for end-to-end create, but gateway mapping can be built and tested with stubs first
+- **User Story 3 (P2)**: Depends on US1 preview carrying `DueDate` on skip rows and US2 create path - independently testable via execution doubles
+- **User Story 4 (P3)**: Largely independent once accepted format list is final - can run in parallel with US2/US3 after US1 parser formats are settled
 
 ### Within Each User Story
 
@@ -231,7 +231,7 @@ Task: "Map dueDateTime in GraphPlannerGateway.cs"
 ### MVP First (User Story 1 Only)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL — blocks all stories)
+2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1 (parser + preview)
 4. **STOP and VALIDATE**: Upload CSV with/without Due Date; confirm preview and row-level errors
 5. Deploy/demo preview safety before create wiring

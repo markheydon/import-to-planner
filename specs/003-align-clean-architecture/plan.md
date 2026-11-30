@@ -131,7 +131,7 @@ No constitution gate violations are planned. No complexity override is required.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -153,7 +153,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and
 [contracts/import-use-case-contracts.md](contracts/import-use-case-contracts.md).
 
 Key design outcomes:
