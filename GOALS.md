@@ -2,7 +2,7 @@
 
 **Project:** Import To Planner
 **Owner:** markheydon
-**Last updated:** 2026-03-23
+**Last updated:** 2026-11-30
 
 ---
 
@@ -49,3 +49,4 @@ Operators need a safe, reviewable path to move CSV task lists into Microsoft Pla
 | Date | Change | Reason |
 |---|---|---|
 | 2026-03-23 | Initial goals from product README | Template asset sync |
+| 2026-11-30 | Cross-linked governance docs in `docs/README.md` | Developer asset refresh PR |

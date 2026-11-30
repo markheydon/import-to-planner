@@ -199,11 +199,12 @@ For the full internal setup guide, including the recommended separate-registrati
   - Node.js (LTS) for local JavaScript syntax checks used in CI.
   - GitHub CLI for issue and pull request workflows.
 
-If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`. Container create provisions Playwright Chromium for E2E tests (see `tests/ImportToPlanner.E2E.Tests/README.md`).
+If you prefer a containerised setup, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`. Playwright Chromium for E2E tests is optional: set `INSTALL_PLAYWRIGHT_E2E=1` before creating the container, or run `.devcontainer/install-playwright-browsers.sh` later (see [tests/ImportToPlanner.E2E.Tests/README.md](tests/ImportToPlanner.E2E.Tests/README.md) and [CONTRIBUTING.md](CONTRIBUTING.md)).
 
 ### Restore, format, build, test
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet restore ImportToPlanner.slnx
 dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
 dotnet build ImportToPlanner.slnx
@@ -305,6 +306,7 @@ Repository areas:
 - `docs/`: internal engineering guidance.
 - `website/`: Hugo public site source (`website/content/`).
 - `specs/`: Spec Kit artefacts (specs, plans, tasks, quickstarts, contracts).
+- `plan/`: pull request titles, labels, and review metadata ([plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md)).
 
 ## Development Workflow
 
@@ -335,7 +337,7 @@ Key standards:
 - Prefer MudBlazor components and parameters before custom CSS or HTML workarounds.
 - Use async end-to-end for I/O and avoid blocking calls.
 - Avoid exposing secrets, certificate values, or tenant-sensitive identifiers.
-- Run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` before finalising code changes (CI enforces this).
+- Run `bash scripts/verify-no-em-dash.sh` and `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal` before finalising doc and code changes (CI enforces both).
 
 Standards references:
 
@@ -384,7 +386,7 @@ Contributions are welcome, but scope remains intentionally focused.
 Recommended contributor flow:
 
 1. Create a branch from `main`.
-2. Run restore, format, build, test, and JavaScript syntax checks locally.
+2. Run em dash verification, restore, format, build, test, and JavaScript syntax checks locally.
 3. Make the smallest change that satisfies the requirement.
 4. Update tests and documentation alongside behaviour changes.
 5. Open a PR targeting `main` with a clear explanation of what changed and why.

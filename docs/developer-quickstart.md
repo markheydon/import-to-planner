@@ -51,7 +51,7 @@ aspire stop
 ```
 
 For local development, a container runtime is required so Azurite can run.
-ASP.NET Core Data Protection keys are always persisted to blob storage in this feature branch.
+ASP.NET Core Data Protection keys are always persisted to blob storage when you run through Aspire or equivalent storage-backed configuration.
 
 ## Configuration focus
 

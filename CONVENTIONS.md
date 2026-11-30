@@ -3,7 +3,7 @@
 # Conventions
 
 **Project:** Import To Planner
-**Last updated:** 2026-03-23
+**Last updated:** 2026-11-30
 
 When in doubt, follow this file. Significant architecture changes need an ADR or constitution update. Layer rules, bUnit expectations, and coverage policy live in [docs/engineering-policies.md](docs/engineering-policies.md); architecture principles in [.specify/memory/constitution.md](.specify/memory/constitution.md).
 
@@ -23,6 +23,7 @@ src/
 tests/
 ├── ImportToPlanner.Tests/
 ├── ImportToPlanner.Web.Tests/
+├── ImportToPlanner.E2E.Tests/   # Playwright browser journeys (optional in dev container)
 └── …
 
 website/content/     # Hugo public docs

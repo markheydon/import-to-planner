@@ -1,7 +1,7 @@
 # Scope
 
 **Project:** Import To Planner
-**Last updated:** 2026-03-23
+**Last updated:** 2026-11-30
 
 ---
 
@@ -29,3 +29,4 @@ Do not implement without an explicit scope change.
 | Date | Change | Reason |
 |---|---|---|
 | 2026-03-23 | Initial scope from constitution and README | Template asset sync |
+| 2026-11-30 | No scope change; governance doc index updated | Developer asset refresh PR |

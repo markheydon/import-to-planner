@@ -106,6 +106,9 @@ Open a [GitHub Issue](https://github.com/markheydon/import-to-planner/issues/new
 
 ## Pull Request Process
 
+Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) for title shape, labels, and the
+agent pre-merge checklist. Label names are defined in [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md).
+
 1. **Fork** the repository and create your branch from `main`.
 2. **Target `main`** - all PRs must target the `main` branch.
 3. **Linear history only** - squash or rebase your commits before opening a PR. Merge commits are not permitted (enforced by the branch ruleset).
@@ -151,11 +154,12 @@ This project follows a strict layered clean architecture. Respect the existing l
 |---------|-------|----------------|
 | `ImportToPlanner.Domain` | Domain | Entities, value objects, business rules |
 | `ImportToPlanner.Application` | Application | Use-case orchestration, application interfaces |
-| `ImportToPlanner.Infrastructure.Graph` | Infrastructure | Microsoft Graph implementation details |
+| `ImportToPlanner.Infrastructure.Graph` | Infrastructure | CSV parsing and Microsoft Graph adapters |
+| `ImportToPlanner.Commercial` | Infrastructure | Hosted commercial accounts and credit persistence |
 | `ImportToPlanner.Web` | Presentation | Blazor UI delivery only |
 
 - **No business logic in `ImportToPlanner.Web`** - UI components should delegate to application services.
-- Dependencies must point inward: `Web` → `Application` ← `Infrastructure.Graph`; `Application` → `Domain`.
+- Dependencies must point inward: `Web` / `Infrastructure.Graph` / `Commercial` → `Application` → `Domain`.
 - Do not place framework, Graph SDK, or EF/ORM concerns inside `Application` or `Domain`.
 
 ### Tests

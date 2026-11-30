@@ -64,5 +64,7 @@ Repository testing notes
 
 Guidance and skills
 -------------------
-- Refer to the `csharp-xunit` and `dotnet-best-practices-repo` skills for test patterns
-  and repository-aligned practices.
+- Follow [CONVENTIONS.md](../CONVENTIONS.md), [AGENTS.md](../AGENTS.md) (Testing), and
+  [docs/engineering-policies.md](../docs/engineering-policies.md). For test authoring and
+  commands, use the Cursor **dotnet-test** plugin skills `code-testing`, `run-tests`, and
+  `platform-detection` when an agent runs tests.
