@@ -35,8 +35,8 @@ Repository testing standards
 - Blazor UI tests use **bUnit** as component unit tests; they are not end-to-end tests.
 - **AppHost modelling and orchestration are not tested** in this repository.
 - **Playwright** (C#) in `tests/ImportToPlanner.E2E.Tests/` covers a small set of
-  high-value browser journeys. **Dev container / Codespaces:** Chromium is installed
-  on container create via `.devcontainer/install-playwright-browsers.sh` (no Node.js).
+  high-value browser journeys. **Dev container / Codespaces:** opt in with
+  `INSTALL_PLAYWRIGHT_E2E=1` or run `.devcontainer/install-playwright-browsers.sh` (no Node.js).
   Elsewhere, install browsers once per machine after upgrading the `Microsoft.Playwright`
   package (details in [`ImportToPlanner.E2E.Tests/README.md`](ImportToPlanner.E2E.Tests/README.md)):
 

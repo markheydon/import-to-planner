@@ -16,7 +16,7 @@ Tests start the web app in-process with test doubles. The factory sets `IMPORT_T
 
 - .NET 10 SDK only (no Node.js).
 - PowerShell (`pwsh`) to run `playwright.ps1 install chromium` when browsers are not yet installed.
-- **Dev container / Codespaces:** `postCreate` runs [`.devcontainer/install-playwright-browsers.sh`](../../.devcontainer/install-playwright-browsers.sh) automatically (`install chromium` and `install-deps chromium` via the C# driver only).
+- **Dev container / Codespaces:** set `INSTALL_PLAYWRIGHT_E2E=1` in your host environment before creating the container to run [`.devcontainer/install-playwright-browsers.sh`](../../.devcontainer/install-playwright-browsers.sh) on post-create. Otherwise run that script manually when you need E2E locally.
 
 ## Local run
 

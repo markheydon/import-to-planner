@@ -30,6 +30,4 @@ Follow `CONVENTIONS.md`, `.specify/memory/constitution.md`, and `docs/engineerin
 | Pre-merge branch review | `code-review` (`.agents/skills/`), not `implementation-guardrails` |
 | Microsoft Graph adapters | `docs/microsoft-graph-guidelines.md` |
 
-<!-- BEGIN STACK:ASPIRE -->
 **Scoped rules:** AppHost → [apphost.mdc](apphost.mdc). Tests → [testing.mdc](testing.mdc). Blazor UI → `mudblazor` (`.agents/skills/mudblazor/SKILL.md`) for `**/*.razor`.
-<!-- END STACK:ASPIRE -->

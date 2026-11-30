@@ -12,9 +12,7 @@ Follow the **Testing** section in `CONVENTIONS.md`. Repository assert, mock, and
 - NSubstitute for mocks when needed; prefer `QueuedHttpMessageHandler` and JSON fixtures for HTTP/SDK tests.
 - Do not add FluentAssertions, AwesomeAssertions, Shouldly, Moq, NUnit, or MSTest.
 - Do not use the `writing-mstest-tests` plugin skill (MSTest is not used here).
-<!-- BEGIN STACK:ASPIRE -->
 - Do not unit-test Aspire AppHost resource modelling or orchestration.
-<!-- END STACK:ASPIRE -->
 
 ## Skills
 
