@@ -16,7 +16,7 @@ Replace the Home page’s five always-expanded step cards with a persistent head
 
 **Primary Dependencies**: Blazor Interactive Server, MudBlazor 9.9.0 (`MudStepper`, `MudExpansionPanels`, `MudGrid`, `MudHidden` / `MudDrawer` for optional Phase 4), existing Home presenters and `WorkflowCoordinationState`, xUnit v3, NSubstitute, bUnit
 
-**Storage**: N/A — no new persistence. Existing `WorkflowCoordinationState` remains the source of import selections and results.
+**Storage**: N/A - no new persistence. Existing `WorkflowCoordinationState` remains the source of import selections and results.
 
 **Testing**: bUnit in `ImportToPlanner.Web.Tests` (workflow, smoke, identity, commercial access/retention). Architecture scans unchanged unless Web gains forbidden inner-layer types (it must not). No AppHost tests. No Playwright suite unless a later explicit journey is requested (not required here). `ProfilePageTests` expected unchanged.
 
@@ -32,7 +32,7 @@ Replace the Home page’s five always-expanded step cards with a persistent head
 
 ## Constitution Check
 
-*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below — still passes.*
+*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below - still passes.*
 
 - **I. Dependency Direction**: Changes stay in `ImportToPlanner.Web` and `ImportToPlanner.Web.Tests`. No Application or Domain edits.
 - **II. Technology-neutral core**: Step titles, gating, and import meaning stay as today. MudBlazor is an outer presentation choice.
@@ -99,9 +99,9 @@ See [research.md](./research.md). All Technical Context items are resolved from 
 
 ## Phase 1 Design
 
-- [data-model.md](./data-model.md) — presentation state: viewed step, layout mode, summary context.
-- [contracts/wizard-layout-ui-contract.md](./contracts/wizard-layout-ui-contract.md) — regions, gates, chrome, alerts, testable markup.
-- [quickstart.md](./quickstart.md) — bUnit, format, commercial on/off, optional Aspire visual check.
+- [data-model.md](./data-model.md) - presentation state: viewed step, layout mode, summary context.
+- [contracts/wizard-layout-ui-contract.md](./contracts/wizard-layout-ui-contract.md) - regions, gates, chrome, alerts, testable markup.
+- [quickstart.md](./quickstart.md) - bUnit, format, commercial on/off, optional Aspire visual check.
 
 ## Implementation sketch (for `/speckit-tasks`)
 

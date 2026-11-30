@@ -153,7 +153,7 @@ public partial class Home
         var title = GetWorkflowStepPresentation(step).Title;
         if (IsStepComplete(step) && viewedStep != step)
         {
-            return $"{title} — {GetStepSummary(step)}";
+            return $"{title} - {GetStepSummary(step)}";
         }
 
         return title;
@@ -217,7 +217,7 @@ public partial class Home
     {
         if (step == 4 && canExecute && executionResult is null)
         {
-            return "Preview ready — confirm to import.";
+            return "Preview ready - confirm to import.";
         }
 
         return IsStepComplete(step) ? GetStepSummary(step) : null;

@@ -6,7 +6,7 @@
 
 **Status**: Draft
 
-**Input**: User description: "Give hosted and self-hosted users a clear in-app view of which release they are running, aligned with SemVer `vX.Y.Z` tags used for the public user guide (GitHub issue #164). Surface version on an About page or dialog—not only on the public documentation site. Pair production app releases with the same tags as the public site so docs and app do not diverge. Follow-on to public Hugo site work (#123 / spec 017); land before or with the first commercial v1.0 public release."
+**Input**: User description: "Give hosted and self-hosted users a clear in-app view of which release they are running, aligned with SemVer `vX.Y.Z` tags used for the public user guide (GitHub issue #164). Surface version on an About page or dialog - not only on the public documentation site. Pair production app releases with the same tags as the public site so docs and app do not diverge. Follow-on to public Hugo site work (#123 / spec 017); land before or with the first commercial v1.0 public release."
 
 **Traceability**: GitHub [#164](https://github.com/markheydon/import-to-planner/issues/164) (story), [#123](https://github.com/markheydon/import-to-planner/issues/123) (public site release versioning), [#134](https://github.com/markheydon/import-to-planner/issues/134) (footer/help links to terms, privacy, support).
 
@@ -18,7 +18,7 @@
 - Q: When someone is not signed in, what should happen if they open the About page URL or follow an About link? → A: Sign-in required; unsigned users are sent through sign-in before the About page is shown.
 - Q: For non-tag builds, what release label should About show? → A: Full SemVer string including pre-release identifiers derived from git/build metadata (not a bare shipping tag).
 - Q: For public user guide “applies to release X” (FR-007), what is in scope for this feature versus spec 017? → A: Close any remaining public-site gaps so users can see which release the guide applies to, in addition to in-app About and the release runbook.
-- Q: Where must signed-in users open About from—footer, help, or both? → A: Both footer and help MUST link to the About page wherever those shell regions exist.
+- Q: Where must signed-in users open About from - footer, help, or both? → A: Both footer and help MUST link to the About page wherever those shell regions exist.
 - Q: Where does the Help menu live when only the import home route exists? → A: Shared Help component under layout chrome, hosted on `Home.razor` (`/`) today; any future import workflow routes MUST reuse it. Footer About stays on `MainLayout` and may be visible unsigned (sign-in gate on `/about`).
 
 ## User Scenarios & Testing *(mandatory)*
@@ -45,7 +45,7 @@ A user reading the public user guide needs to see which product release the docu
 
 **Why this priority**: Issue follow-up comment (2026-09-30) requires obvious doc–product alignment; mismatched version labels erode trust when the public site and app ship on different cadences.
 
-**Independent Test**: Can be tested on a tagged public release by comparing the release label on the public site, the in-app About label, and the published user guide’s stated applicable release—they must agree for that cut.
+**Independent Test**: Can be tested on a tagged public release by comparing the release label on the public site, the in-app About label, and the published user guide’s stated applicable release - they must agree for that cut.
 
 **Acceptance Scenarios**:
 
@@ -59,7 +59,7 @@ A user reading the public user guide needs to see which product release the docu
 
 A maintainer preparing the first commercial v1.0 (and subsequent releases) needs a documented order of operations so the GitHub Release tag, public documentation deploy, and production app deploy all represent one product version.
 
-**Why this priority**: Without aligned tagging discipline, users see one version in the app and another on the public site—exactly the confusion this story prevents.
+**Why this priority**: Without aligned tagging discipline, users see one version in the app and another on the public site - exactly the confusion this story prevents.
 
 **Independent Test**: Can be tested by following the internal release runbook for a test tag in a non-production environment and completing the verification checklist (About, public site label, GitHub Release tag).
 
@@ -90,7 +90,7 @@ A user reporting a problem via GitHub Issues or email needs to attach enough bui
 ### Edge Cases
 
 - What happens when a self-hosted operator builds from source without creating a git tag? About must show an honest pre-release or local-build label, not a fabricated shipping version.
-- How does About behave for signed-out users? The About page requires sign-in: unsigned users who navigate to the About route or follow an About link are sent through sign-in before content is shown. About must not expose tenant-sensitive data. Shell About links follow the same sign-in requirement (for example hidden or inactive until signed in, or routing through sign-in when used unsigned—implementation detail left to planning).
+- How does About behave for signed-out users? The About page requires sign-in: unsigned users who navigate to the About route or follow an About link are sent through sign-in before content is shown. About must not expose tenant-sensitive data. Shell About links follow the same sign-in requirement (for example hidden or inactive until signed in, or routing through sign-in when used unsigned - implementation detail left to planning).
 - What if the public site still shows the previous tag while staging app deploys advance on main? Staging About labels must remain pre-release; public site continues to show the last tagged release until the next tag deploy.
 - What if build metadata injection fails in continuous integration? Release version from tag discipline still displays; optional fields are absent rather than incorrect.
 - Accessibility: About content must be readable with screen readers and keyboard navigation consistent with the rest of the app shell.
@@ -112,7 +112,7 @@ A user reporting a problem via GitHub Issues or email needs to attach enough bui
 
 ### Key Entities
 
-- **Release version label**: The SemVer string shown to users—from an official `vX.Y.Z` tag on production releases, or a full SemVer with pre-release identifiers from git/build metadata on non-tag builds.
+- **Release version label**: The SemVer string shown to users - from an official `vX.Y.Z` tag on production releases, or a full SemVer with pre-release identifiers from git/build metadata on non-tag builds.
 - **Build metadata**: Optional timestamp and source revision information attached at build time for diagnostics.
 - **About page**: Dedicated in-app route combining product identity, release label, optional build metadata, and links to public legal and documentation pages (not implemented as a modal dialog).
 - **Release verification checklist**: Maintainer artefact recording that tag, public site, and app About labels match for a given release.
@@ -138,12 +138,12 @@ A user reporting a problem via GitHub Issues or email needs to attach enough bui
 ## Dependencies
 
 - **Pairs with**: spec 017 / #123 (public site release version and tag-only publish).
-- **Related**: #134 (terms, privacy, support links); milestone v1.0; GitHub issue #164 comment thread on workflow screenshot follow-on (tracked separately—see out of scope).
+- **Related**: #134 (terms, privacy, support links); milestone v1.0; GitHub issue #164 comment thread on workflow screenshot follow-on (tracked separately - see out of scope).
 
 ## Out of Scope
 
 - Full Solo Dev Board **About version matrix** or per-environment continuous deployment coupling beyond honest labels for each deployment type.
-- Mandatory automated Playwright screenshot pipeline for documentation (including the distinct demo-workflow capture checklist on issue #164—follow-on work tracked on the issue, not part of About acceptance criteria).
+- Mandatory automated Playwright screenshot pipeline for documentation (including the distinct demo-workflow capture checklist on issue #164 - follow-on work tracked on the issue, not part of About acceptance criteria).
 - Changing spec 017 Hugo layout, demo mode, or terms gate scope (017 remains authoritative; 018 may add narrowly scoped public-site presentation only where FR-007 gaps remain).
 - Replacing GitHub Issues as the v1.0 support path (#134 / spec 017 clarifications).
 

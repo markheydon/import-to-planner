@@ -16,6 +16,9 @@ updates:
       - dependency-name: "Microsoft.Extensions.*"
         update-types:
           - version-update:semver-major
+      - dependency-name: "System.*"
+        update-types:
+          - version-update:semver-major
       - dependency-name: "Aspire.*"
         update-types:
           - version-update:semver-major
@@ -63,6 +66,26 @@ updates:
           - minor
           - patch
       other:
+        patterns:
+          - "*"
+        update-types:
+          - minor
+          - patch
+
+  - package-ecosystem: gomod
+    directory: /website
+    schedule:
+      interval: weekly
+      day: monday
+      time: "04:00"
+      timezone: Europe/London
+    open-pull-requests-limit: 5
+    labels:
+      - type/chore
+    assignees:
+      - markheydon
+    groups:
+      gomod:
         patterns:
           - "*"
         update-types:

@@ -86,7 +86,7 @@ ParseAsync(
 
 Equivalence: A file with canonical headers and identity mapping MUST produce the same `CsvTaskRow` set as today’s parser for the same bytes.
 
-## Layout store (Web — `IImportColumnMappingLayoutStore`)
+## Layout store (Web - `IImportColumnMappingLayoutStore`)
 
 ```text
 GetAsync(layoutSignature) → SavedLayoutMapping?
@@ -133,4 +133,4 @@ Align with `specs/007-end-user-docs-site/contracts/docs-site-contract.md`.
 
 ## Supersedes
 
-Issue #132 contract note that `Assignee` / `Email` remain unexpected until #127 — after this feature, those aliases map to Assigned To when present in the catalog.
+Issue #132 contract note that `Assignee` / `Email` remain unexpected until #127 - after this feature, those aliases map to Assigned To when present in the catalog.

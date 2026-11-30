@@ -31,6 +31,6 @@
 
 ## Notes
 
-- FR-011 (files under `/docs`) and FR-012 (auto-publish) name a folder path and a publishing trigger — these are delivery constraints rather than implementation details and are intentionally retained at this level of specificity to match the acceptance criteria from issue #11.
+- FR-011 (files under `/docs`) and FR-012 (auto-publish) name a folder path and a publishing trigger - these are delivery constraints rather than implementation details and are intentionally retained at this level of specificity to match the acceptance criteria from issue #11.
 - Self-hosted deployment guidance (FR-014, US6) is marked as secondary (SHOULD/P6) to preserve primary user focus.
 - All items pass. Spec is ready for `/speckit.clarify` or `/speckit.plan`.

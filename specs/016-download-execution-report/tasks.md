@@ -21,11 +21,11 @@ description: "Task list for Download Execution Report as CSV"
 
 ## Path Conventions
 
-- `src/ImportToPlanner.Application/` — domain outcomes and CSV serializer
-- `src/ImportToPlanner.Web/` — presenter mapping, report UI, JS download
-- `tests/ImportToPlanner.Tests/` — exporter and use case unit tests
-- `tests/ImportToPlanner.Web.Tests/` — report step UI tests
-- `docs/` — public end-user documentation
+- `src/ImportToPlanner.Application/` - domain outcomes and CSV serializer
+- `src/ImportToPlanner.Web/` - presenter mapping, report UI, JS download
+- `tests/ImportToPlanner.Tests/` - exporter and use case unit tests
+- `tests/ImportToPlanner.Web.Tests/` - report step UI tests
+- `docs/` - public end-user documentation
 
 ---
 
@@ -40,7 +40,7 @@ description: "Task list for Download Execution Report as CSV"
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Structured per-row execution outcomes and CSV serialization in Application — **required before user story UI and reconciliation work**.
+**Purpose**: Structured per-row execution outcomes and CSV serialization in Application - **required before user story UI and reconciliation work**.
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete.
 
@@ -60,7 +60,7 @@ description: "Task list for Download Execution Report as CSV"
 
 **Goal**: Operators with a completed execution report can save the report as a CSV from wizard step 5 via **Download report** (FR-001, FR-008, FR-009).
 
-**Independent Test**: Complete any import that produces a report, choose **Download report** on the report step, and confirm a CSV file is saved (mixed, all-success, and all-failure runs; no offer when no report — US1 scenario 4).
+**Independent Test**: Complete any import that produces a report, choose **Download report** on the report step, and confirm a CSV file is saved (mixed, all-success, and all-failure runs; no offer when no report - US1 scenario 4).
 
 ### Tests for User Story 1
 
@@ -103,7 +103,7 @@ description: "Task list for Download Execution Report as CSV"
 
 **Goal**: Public help mentions CSV download and typical uses (FR-011, SC-004).
 
-**Independent Test**: Read `docs/import-workflow.md` and `docs/faq.md` and confirm each mentions execution report CSV download (record-keeping, sharing, correcting source for re-upload; no separate retry-failed-only control — FR-012).
+**Independent Test**: Read `docs/import-workflow.md` and `docs/faq.md` and confirm each mentions execution report CSV download (record-keeping, sharing, correcting source for re-upload; no separate retry-failed-only control - FR-012).
 
 ### Implementation for User Story 3
 
@@ -130,7 +130,7 @@ description: "Task list for Download Execution Report as CSV"
 ### Phase Dependencies
 
 - **Setup (Phase 1)**: T001 immediately; T002 completes after T008/T009
-- **Foundational (Phase 2)**: Blocks all user stories — complete T003–T009 before Phase 3+
+- **Foundational (Phase 2)**: Blocks all user stories - complete T003–T009 before Phase 3+
 - **User Story 1 (Phase 3)**: UI and JS after foundational; T014 fully functional after T019–T020
 - **User Story 2 (Phase 4)**: Presenter mapping and SC-005 tests; T020 finishes US1 download pipeline
 - **User Story 3 (Phase 5)**: Can proceed in parallel with late US1/US2 once copy is stable; merge with feature

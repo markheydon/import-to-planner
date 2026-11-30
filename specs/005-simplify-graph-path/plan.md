@@ -148,7 +148,7 @@ conventional project structure, not to add architectural complexity.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -174,7 +174,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md),
 and [contracts/runtime-cleanup-contracts.md](contracts/runtime-cleanup-contracts.md).
 
 Key design outcomes:

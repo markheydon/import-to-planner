@@ -2,7 +2,7 @@
 name: github-issue-spec-seeds
 description: >-
   Structure GitHub issue bodies with fenced specify/plan seeds for the Spec Kit
-  workflow (/speckit.specify, /speckit.plan). Not a Spec Kit skill—pair with
+  workflow (/speckit.specify, /speckit.plan). Not a Spec Kit skill - pair with
   github-issues for gh/MCP writes.
 ---
 

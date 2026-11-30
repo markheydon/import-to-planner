@@ -34,7 +34,7 @@
 
 ## Phase 2: Foundational (Blocking Prerequisites)
 
-**Purpose**: Shared parser pipeline that all user stories depend on — BOM strip, header sniffing, explicit delimiter, and file-level failure paths
+**Purpose**: Shared parser pipeline that all user stories depend on - BOM strip, header sniffing, explicit delimiter, and file-level failure paths
 
 **⚠️ CRITICAL**: No user story work can begin until this phase is complete
 
@@ -45,7 +45,7 @@
 - [X] T007 Return single file-level `ImportValidationError` for unsupported separators (tab, pipe) and skip heading validation in `src/ImportToPlanner.Infrastructure.Graph/Import/CsvImportParser.cs`
 - [X] T008 Default single-column headers (no unquoted comma or semicolon) to comma delimiter in `src/ImportToPlanner.Infrastructure.Graph/Import/CsvImportParser.cs`
 
-**Checkpoint**: Foundation ready — delimiter detection runs before heading validation; user story tests and docs can proceed
+**Checkpoint**: Foundation ready - delimiter detection runs before heading validation; user story tests and docs can proceed
 
 ---
 
@@ -165,8 +165,8 @@
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — can start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS** all user stories
+- **Setup (Phase 1)**: No dependencies - can start immediately
+- **Foundational (Phase 2)**: Depends on Setup - **BLOCKS** all user stories
 - **User Stories (Phases 3–7)**: All depend on Foundational completion
   - US1 and US2 (both P1) can proceed in parallel after Phase 2
   - US3 and US4 (both P2) can proceed in parallel after Phase 2
@@ -175,11 +175,11 @@
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: After Foundational — no dependency on other stories
-- **User Story 2 (P1)**: After Foundational — independent; BOM strip is in Foundational, story adds BOM-specific tests
-- **User Story 3 (P2)**: After Foundational — independent; ambiguous/unsupported paths are in Foundational, story adds message and assertion tests
-- **User Story 4 (P2)**: After Foundational — independent; relies on CsvHelper quote behaviour once delimiter is set
-- **User Story 5 (P3)**: After Foundational — independent documentation work; can run in parallel with parser test phases
+- **User Story 1 (P1)**: After Foundational - no dependency on other stories
+- **User Story 2 (P1)**: After Foundational - independent; BOM strip is in Foundational, story adds BOM-specific tests
+- **User Story 3 (P2)**: After Foundational - independent; ambiguous/unsupported paths are in Foundational, story adds message and assertion tests
+- **User Story 4 (P2)**: After Foundational - independent; relies on CsvHelper quote behaviour once delimiter is set
+- **User Story 5 (P3)**: After Foundational - independent documentation work; can run in parallel with parser test phases
 
 ### Within Each User Story
 
@@ -224,7 +224,7 @@ Task T027: "Update docs/troubleshooting.md"
 ### MVP First (User Story 1 Only)
 
 1. Complete Phase 1: Setup
-2. Complete Phase 2: Foundational (CRITICAL — blocks all stories)
+2. Complete Phase 2: Foundational (CRITICAL - blocks all stories)
 3. Complete Phase 3: User Story 1 (semicolon parsing and tests)
 4. **STOP and VALIDATE**: Run `CsvImportParserTests` for semicolon cases
 5. Demo with a semicolon Excel-export CSV if desired

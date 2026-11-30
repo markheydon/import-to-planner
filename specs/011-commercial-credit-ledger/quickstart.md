@@ -24,18 +24,18 @@ Local hosted commercial: set AppHost `Parameters:enableCommercialMode` to `true`
 
 Run `dotnet test ImportToPlanner.slnx` and expect coverage equivalent to:
 
-1. **First grant (US1 / SC-001, SC-003)** — In-memory ledger: first `EnsureCurrentBalance` in a UTC month grants 25 at `OccurredUtc`; mid-month still 25; second call same month does not grant.
-2. **Month boundary (SC-004, SC-014)** — Clock at month-end leftover 10 free; next preview/confirm/execute in the new month writes expiry then a new grant of 25; remaining is 25, not 35.
-3. **Dormant (FR-007)** — No sign-in and no balance call ⇒ no grant or expiry rows.
-4. **Validation does not grant (SC-005)** — CSV parse errors ⇒ no ledger writes.
-5. **Preview does not consume (SC-005)** — Preview with N ≤ M leaves remaining unchanged except due expiry/grant.
-6. **Insufficient confirm (SC-006, SC-013)** — N > M disables/refuses confirm with N, M, shortfall; live re-check after another consumer reduced M.
-7. **Ledger unavailable (SC-015)** — Preview/confirm/execute fail closed; no grant; remaining not treated as 0.
-8. **Execute metering (SC-008, SC-009)** — One usage per created task; stop at 0; no negative; remaining Create rows visible as credit-exhausted; buckets/reuse do not consume.
-9. **Usage record failure (SC-016)** — Created task kept; retry then stop; not-started rows visible.
-10. **Concurrent grant** — Two Ensure calls same month ⇒ one `FreeGrant`.
-11. **Commercial off (SC-011)** — No table client; no warning; confirm not credit-blocked; summary has no credit figures.
-12. **Architecture** — Ledger types not in Application/Domain; Commercial still Graph/Stripe-free; format gate.
+1. **First grant (US1 / SC-001, SC-003)** - In-memory ledger: first `EnsureCurrentBalance` in a UTC month grants 25 at `OccurredUtc`; mid-month still 25; second call same month does not grant.
+2. **Month boundary (SC-004, SC-014)** - Clock at month-end leftover 10 free; next preview/confirm/execute in the new month writes expiry then a new grant of 25; remaining is 25, not 35.
+3. **Dormant (FR-007)** - No sign-in and no balance call ⇒ no grant or expiry rows.
+4. **Validation does not grant (SC-005)** - CSV parse errors ⇒ no ledger writes.
+5. **Preview does not consume (SC-005)** - Preview with N ≤ M leaves remaining unchanged except due expiry/grant.
+6. **Insufficient confirm (SC-006, SC-013)** - N > M disables/refuses confirm with N, M, shortfall; live re-check after another consumer reduced M.
+7. **Ledger unavailable (SC-015)** - Preview/confirm/execute fail closed; no grant; remaining not treated as 0.
+8. **Execute metering (SC-008, SC-009)** - One usage per created task; stop at 0; no negative; remaining Create rows visible as credit-exhausted; buckets/reuse do not consume.
+9. **Usage record failure (SC-016)** - Created task kept; retry then stop; not-started rows visible.
+10. **Concurrent grant** - Two Ensure calls same month ⇒ one `FreeGrant`.
+11. **Commercial off (SC-011)** - No table client; no warning; confirm not credit-blocked; summary has no credit figures.
+12. **Architecture** - Ledger types not in Application/Domain; Commercial still Graph/Stripe-free; format gate.
 
 ## Manual / Aspire spot-check (commercial on)
 

@@ -26,7 +26,19 @@ dotnet test ImportToPlanner.slnx
 aspire run
 ```
 
-If you prefer a containerised development environment, GitHub Codespaces is supported through `.devcontainer/devcontainer.json`.
+If you prefer a containerised development environment, GitHub Codespaces is supported through
+[`.devcontainer/devcontainer.json`](.devcontainer/devcontainer.json). The Dev Container
+includes the .NET 10 SDK image, Aspire CLI, Spec Kit (`specify`), Docker-in-Docker (for
+Azurite), GitHub CLI, Azure CLI, and dev-agent tooling via markheydon Dev Container features.
+Spec Kit is installed by the container feature; you do not need a separate `uv` or
+`setup-spec-kit.sh` step.
+
+Aspire CLI, Spec Kit, and dev-agent tooling are supplied by pinned
+[markheydon Dev Container features](https://github.com/markheydon/devcontainer-features) referenced in
+[`devcontainer-lock.json`](.devcontainer/devcontainer-lock.json). Upgrade those features deliberately
+(rebuild the container and run the full validation baseline) rather than floating unpinned tags in
+`devcontainer.json`. The base image is `mcr.microsoft.com/devcontainers/dotnet:10.0`, which includes
+PowerShell (`pwsh`) used by Playwright browser install when you opt in with `INSTALL_PLAYWRIGHT_E2E=1`.
 
 ### Optional local tooling
 
@@ -39,7 +51,7 @@ For the current AppHost in this repository, a container runtime is required for 
 If you plan to use AI tooling that benefits from Aspire agent setup, run `aspire agent init` locally in your environment. This repository does not commit Aspire agent or MCP configuration by default.
 
 For where agent skills, instructions, and Spec Kit assets live in this repository, see
-[AGENTS.md](AGENTS.md) (especially **Agent asset layout**).
+[AGENTS.md](AGENTS.md) (especially **Skills**).
 
 For the full developer quick-start, including when to use Aspire versus plain local execution and how authority configuration affects behaviour, see [docs/developer-quickstart.md](docs/developer-quickstart.md).
 
@@ -56,6 +68,7 @@ dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity 
 Then run the full baseline:
 
 ```bash
+bash scripts/verify-no-em-dash.sh
 dotnet restore ImportToPlanner.slnx
 dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal
 dotnet build ImportToPlanner.slnx
@@ -92,6 +105,9 @@ Open a [GitHub Issue](https://github.com/markheydon/import-to-planner/issues/new
 ---
 
 ## Pull Request Process
+
+Follow [plan/PULL_REQUEST_POLICY.md](plan/PULL_REQUEST_POLICY.md) for title shape, labels, and the
+agent pre-merge checklist. Label names are defined in [plan/LABEL_STRATEGY.md](plan/LABEL_STRATEGY.md).
 
 1. **Fork** the repository and create your branch from `main`.
 2. **Target `main`** - all PRs must target the `main` branch.
@@ -138,11 +154,12 @@ This project follows a strict layered clean architecture. Respect the existing l
 |---------|-------|----------------|
 | `ImportToPlanner.Domain` | Domain | Entities, value objects, business rules |
 | `ImportToPlanner.Application` | Application | Use-case orchestration, application interfaces |
-| `ImportToPlanner.Infrastructure.Graph` | Infrastructure | Microsoft Graph implementation details |
+| `ImportToPlanner.Infrastructure.Graph` | Infrastructure | CSV parsing and Microsoft Graph adapters |
+| `ImportToPlanner.Commercial` | Infrastructure | Hosted commercial accounts and credit persistence |
 | `ImportToPlanner.Web` | Presentation | Blazor UI delivery only |
 
 - **No business logic in `ImportToPlanner.Web`** - UI components should delegate to application services.
-- Dependencies must point inward: `Web` → `Application` ← `Infrastructure.Graph`; `Application` → `Domain`.
+- Dependencies must point inward: `Web` / `Infrastructure.Graph` / `Commercial` → `Application` → `Domain`.
 - Do not place framework, Graph SDK, or EF/ORM concerns inside `Application` or `Domain`.
 
 ### Tests

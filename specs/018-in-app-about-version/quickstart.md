@@ -11,7 +11,7 @@ Runnable checks after implementation. Details live in
 - Local or staging app with Microsoft sign-in configured.
 - Optional: tagged test release `v0.0.0-test` in a fork (for three-way checklist dry run).
 
-## 1. Unit tests — release labelling
+## 1. Unit tests - release labelling
 
 From repository root:
 
@@ -23,7 +23,7 @@ dotnet test tests/ImportToPlanner.Web.Tests/ImportToPlanner.Web.Tests.csproj --f
 **Expected**: All filtered tests pass; formatter/policy cases cover tag, pre-release, and
 missing metadata per `release-version-contract.md`.
 
-## 2. Local non-tag build — honest pre-release label
+## 2. Local non-tag build - honest pre-release label
 
 ```bash
 dotnet build ImportToPlanner.slnx
@@ -35,7 +35,7 @@ dotnet build ImportToPlanner.slnx
 - About (signed in) shows a SemVer string **with** pre-release identifiers, not bare `v1.0.0`.
 - Optional build metadata rows absent locally unless MSBuild properties are set.
 
-## 3. About page — auth and content (manual or bUnit-backed)
+## 3. About page - auth and content (manual or bUnit-backed)
 
 1. Open `/about` while signed out.
 2. **Expected**: Sign-in prompt or redirect; no release label visible.
@@ -54,7 +54,7 @@ On signed-in import workflow view:
 - Help menu includes About plus documentation/support paths per
   `app-external-links-amendment.md`.
 
-## 5. Public site — guide applicability (FR-007)
+## 5. Public site - guide applicability (FR-007)
 
 Build Hugo site locally:
 
@@ -99,7 +99,7 @@ After T029:
 
 **Expected**: Exit 0; landing and import-workflow HTML reference the same release parameter as the site footer.
 
-## 8. Support triage — quotable version (SC-004)
+## 8. Support triage - quotable version (SC-004)
 
 Scripted exercise (under one minute):
 

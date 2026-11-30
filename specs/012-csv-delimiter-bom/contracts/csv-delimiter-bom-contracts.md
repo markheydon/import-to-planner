@@ -56,7 +56,7 @@ A valid semicolon-delimited file MUST produce the same `CsvTaskRow` values (name
 - User-selected delimiter parameter
 - Additional encodings (Windows-1252, UTF-16)
 - Excel workbook (`application/vnd.openxmlformats-officedocument.spreadsheetml.sheet`)
-- Heading aliases / mapping (#127) — mapping MUST consume already-split, BOM-free headers from this parser
+- Heading aliases / mapping (#127) - mapping MUST consume already-split, BOM-free headers from this parser
 
 ## Upload size (Web, unchanged)
 

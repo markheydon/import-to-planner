@@ -40,7 +40,7 @@ public static class ImportCreditPreviewPresenter
     /// Formats remaining credits for preview and confirm surfaces.
     /// </summary>
     public static string FormatRemainingCredits(int? remainingCredits, bool complimentaryUnlimitedAccess)
-        => complimentaryUnlimitedAccess ? "Unlimited" : remainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "—";
+        => complimentaryUnlimitedAccess ? "Unlimited" : remainingCredits?.ToString(CultureInfo.InvariantCulture) ?? "-";
 
     /// <summary>
     /// Heading for the credit pack chooser on preview when credits are insufficient.
@@ -73,7 +73,7 @@ public static class ImportCreditPreviewPresenter
     {
         ArgumentNullException.ThrowIfNull(pack);
         var amount = (pack.AmountMinor / 100m).ToString("0.00", CultureInfo.InvariantCulture);
-        return $"{pack.DisplayName} — {pack.CreditQuantity.ToString(CultureInfo.InvariantCulture)} credits ({amount} {pack.Currency.ToUpperInvariant()})";
+        return $"{pack.DisplayName} - {pack.CreditQuantity.ToString(CultureInfo.InvariantCulture)} credits ({amount} {pack.Currency.ToUpperInvariant()})";
     }
 
     /// <summary>

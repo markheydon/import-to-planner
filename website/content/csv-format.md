@@ -13,7 +13,7 @@ The required column is:
 Accepted columns are:
 
 - Task Name (required)
-- Description (optional) — written to the task notes in Planner when provided (maximum 32,768 characters)
+- Description (optional) - written to the task notes in Planner when provided (maximum 32,768 characters)
 - Priority (optional)
 - Bucket (optional)
 - Goal (optional)

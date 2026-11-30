@@ -10,8 +10,8 @@
 
 **Alternatives considered**:
 
-- Reconstruct export from preview + string lists only — rejected; failures and credit stops do not reliably carry row numbers today.
-- Replace summary lists with structured rows only — rejected; larger refactor with no user benefit in this increment.
+- Reconstruct export from preview + string lists only - rejected; failures and credit stops do not reliably carry row numbers today.
+- Replace summary lists with structured rows only - rejected; larger refactor with no user benefit in this increment.
 
 ## 2. Manual follow-up in the same CSV
 
@@ -21,8 +21,8 @@
 
 **Alternatives considered**:
 
-- Separate `manual-actions.csv` download — rejected by spec and issue.
-- Embed manual actions only as extra columns on source rows — rejected; goal-level `EnsureGoalExists` is not 1:1 with a single source row.
+- Separate `manual-actions.csv` download - rejected by spec and issue.
+- Embed manual actions only as extra columns on source rows - rejected; goal-level `EnsureGoalExists` is not 1:1 with a single source row.
 
 ## 3. CSV format and encoding
 
@@ -32,8 +32,8 @@
 
 **Alternatives considered**:
 
-- UTF-8 BOM on export — deferred; not required if quoting is correct; keeps export consistent with public samples.
-- Semicolon separator — rejected; export is not locale-sniffed; operators can import into Excel with locale settings.
+- UTF-8 BOM on export - deferred; not required if quoting is correct; keeps export consistent with public samples.
+- Semicolon separator - rejected; export is not locale-sniffed; operators can import into Excel with locale settings.
 
 ## 4. Filename pattern
 
@@ -43,7 +43,7 @@
 
 **Alternatives considered**:
 
-- Include plan name — rejected; plan names may contain invalid filename characters and are not required for reconciliation.
+- Include plan name - rejected; plan names may contain invalid filename characters and are not required for reconciliation.
 
 ## 5. Download delivery (Blazor)
 
@@ -53,8 +53,8 @@
 
 **Alternatives considered**:
 
-- New minimal API endpoint — rejected; adds persistence/temp-file risk and crosses unnecessary boundary for session-local data.
-- `<a download href="data:text/csv...">` only — acceptable fallback if JS module is avoided; interop preferred for large reports and consistent MIME type.
+- New minimal API endpoint - rejected; adds persistence/temp-file risk and crosses unnecessary boundary for session-local data.
+- `<a download href="data:text/csv...">` only - acceptable fallback if JS module is avoided; interop preferred for large reports and consistent MIME type.
 
 ## 6. User-safe text in CSV
 
@@ -70,7 +70,7 @@
 
 **Alternatives considered**:
 
-- Web-only tests — insufficient for CSV content edge cases (commas in task names).
+- Web-only tests - insufficient for CSV content edge cases (commas in task names).
 
 ## 8. Documentation
 

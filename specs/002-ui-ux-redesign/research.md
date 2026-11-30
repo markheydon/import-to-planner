@@ -1,8 +1,8 @@
-# Research: UI/UX Redesign — Stepped Import Workflow (MudBlazor)
+# Research: UI/UX Redesign - Stepped Import Workflow (MudBlazor)
 
 **Feature**: 002-ui-ux-redesign  
 **Date**: 2026-05-12  
-**Status**: Complete — all unknowns resolved
+**Status**: Complete - all unknowns resolved
 
 ## Summary
 
@@ -26,16 +26,16 @@ the step indicator and `MudText` for headings. No wizard widget or accordion com
 layout, not a contained wizard widget. `MudPaper` cards give each step a clean, elevated
 surface; the visual state (locked / active / complete) is expressed entirely through
 MudBlazor properties (`Elevation`, `Color`, `Disabled`) and a single scoped CSS utility
-class for the active-step accent border — the only custom CSS in this feature, used as a
+class for the active-step accent border - the only custom CSS in this feature, used as a
 last resort per the MudBlazor skill decision order. `MudAvatar` for the step circle is
 intent-driven: `Color.Default` (locked), `Color.Primary` (active), `Color.Success`
 (complete, with a checkmark icon replacing the number).
 
 **Alternatives considered**:
-- `MudExpansionPanels` for collapsible steps: Rejected — the requirement is a static
+- `MudExpansionPanels` for collapsible steps: Rejected - the requirement is a static
   vertical sequence, not a collapsed/expanded accordion. Collapsible behaviour is
   explicitly deferred to a follow-up iteration (FR-003).
-- A third-party Blazor stepper: Rejected — MudBlazor primitives are sufficient and
+- A third-party Blazor stepper: Rejected - MudBlazor primitives are sufficient and
   keeping a single UI library is the correct scope boundary.
 
 ---
@@ -64,25 +64,25 @@ the MudBlazor theme automatically.
 
 ---
 
-## Decision 3: Execution report UI — tabbed categories
+## Decision 3: Execution report UI - tabbed categories
 
 **Decision**: `MudTabs` + `MudTabPanel` inside Step 5 (Confirm & Import) to categorise
 the execution report. Tab headers include `MudBadge` for non-zero count indicators:
 
 | Tab            | Source property              | Badge condition          |
 |----------------|------------------------------|-------------------------|
-| Summary        | `Created` + `ReusedOrSkipped`| — (no badge)            |
+| Summary        | `Created` + `ReusedOrSkipped`| - (no badge)            |
 | Manual Actions | `ManualActions`              | Count when `> 0`        |
 | Errors         | `Errors`                     | Count when `> 0`        |
 
-Each tab title is a `RenderFragment` wrapping a `MudBadge` around a `MudText` label —
+Each tab title is a `RenderFragment` wrapping a `MudBadge` around a `MudText` label -
 the standard MudBlazor approach for badged tab headings.
 
 **Alternatives considered**:
-- `MudExpansionPanels` for each result section: Rejected — tabs are the correct
+- `MudExpansionPanels` for each result section: Rejected - tabs are the correct
   affordance for mutually exclusive result categories. Accordions require active user
   effort to discover errors.
-- Flat rendering (current approach): Rejected — produces an undifferentiated long list
+- Flat rendering (current approach): Rejected - produces an undifferentiated long list
   that grows with each category and makes errors easy to miss.
 
 ---
@@ -101,15 +101,15 @@ Configuration:
 - `Placeholder` is set to a descriptive prompt (e.g., "Search or select a container…").
 
 This satisfies all three selector requirements:
-- FR-013: No preselection — `Value` is `null` on initialisation.
-- FR-014: Explicit selection only — `ValueChanged` is the sole callback; nothing fires on render.
-- FR-015: Searchable — `SearchFunc` filters the in-memory list as the user types.
+- FR-013: No preselection - `Value` is `null` on initialisation.
+- FR-014: Explicit selection only - `ValueChanged` is the sole callback; nothing fires on render.
+- FR-015: Searchable - `SearchFunc` filters the in-memory list as the user types.
 
 **Alternatives considered**:
-- `MudSelect<T>`: Rejected — does not provide search-as-you-type for large lists
+- `MudSelect<T>`: Rejected - does not provide search-as-you-type for large lists
   without additional manual filtering wiring. Can preselect the first item when the
   bound collection has a default value.
-- Custom text input + dropdown: Rejected — MudBlazor has a first-class component;
+- Custom text input + dropdown: Rejected - MudBlazor has a first-class component;
   custom solutions violate the skill's decision-order principle.
 
 ---
@@ -124,7 +124,7 @@ A `MudButton` inside the `<ButtonTemplate>` acts as the visible upload trigger,
 styled with `Variant.Outlined`.
 
 **Alternatives considered**:
-- Raw `<InputFile>` element: Rejected — `MudFileUpload<T>` is the MudBlazor-native
+- Raw `<InputFile>` element: Rejected - `MudFileUpload<T>` is the MudBlazor-native
   equivalent and integrates with the component decision order.
 
 ---
@@ -134,16 +134,16 @@ styled with `Variant.Outlined`.
 **Decision**: `MudAlert` for all inline contextual messages.
 
 Severity mapping:
-- `Severity.Info` — instructional messages, "no containers found" prompt.
-- `Severity.Warning` — no plans for container; stale-preview warning.
-- `Severity.Error` — validation errors present.
-- `Severity.Success` — execution complete with link to plan in Planner.
+- `Severity.Info` - instructional messages, "no containers found" prompt.
+- `Severity.Warning` - no plans for container; stale-preview warning.
+- `Severity.Error` - validation errors present.
+- `Severity.Success` - execution complete with link to plan in Planner.
 
 `MudAlert` renders inline inside the relevant step card, keeping contextual messaging
 co-located with the step it relates to.
 
 **Alternatives considered**:
-- `ISnackbar` for persistent state messages (stale preview, no plans found): Rejected —
+- `ISnackbar` for persistent state messages (stale preview, no plans found): Rejected -
   snackbars are ephemeral and unsuitable for conditions that must remain visible until
   resolved. `ISnackbar` is reserved for transient operation outcomes.
 
@@ -173,9 +173,9 @@ co-located with the step it relates to.
 **Decision**: Replace the custom `app-shell` div + `app-header` div layout with the
 standard MudBlazor shell:
 
-- `MudLayout` — outer shell
-- `MudAppBar Elevation="1"` — top bar with app title, user identity, sign-in/sign-out
-- `MudMainContent Class="pa-4"` — page content area
+- `MudLayout` - outer shell
+- `MudAppBar Elevation="1"` - top bar with app title, user identity, sign-in/sign-out
+- `MudMainContent Class="pa-4"` - page content area
 
 Providers in `MainLayout.razor`:
 ```razor
@@ -187,10 +187,10 @@ Providers in `MainLayout.razor`:
 
 The `app.css` global stylesheet retains only Blazor reconnect/error overlay styles.
 All shell layout CSS in `MainLayout.razor.css` and `.import-grid` utility classes in
-`app.css` are removed — MudBlazor utility classes and `MudStack` replace them.
+`app.css` are removed - MudBlazor utility classes and `MudStack` replace them.
 
 **Alternatives considered**:
-- Keep the existing custom header div: Rejected — it requires maintaining custom CSS
+- Keep the existing custom header div: Rejected - it requires maintaining custom CSS
   that MudBlazor handles natively via `MudLayout`/`MudAppBar`/`MudMainContent`.
 
 ---

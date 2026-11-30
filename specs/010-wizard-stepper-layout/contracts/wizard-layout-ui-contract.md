@@ -44,7 +44,7 @@ Rules:
 
 - Visible titles must not include redundant `Step X` text.
 - Completed steps show a completion cue and may show compact summary text (location, plan, file, import completed, report available).
-- Step 4 completes after import runs; until then it may show interim summary text such as “Preview ready — confirm to import.” when a valid preview exists.
+- Step 4 completes after import runs; until then it may show interim summary text such as “Preview ready - confirm to import.” when a valid preview exists.
 - Step 5 is locked until import has run; it shows the execution report only.
 - Locked steps are not selectable.
 - Signed-in commercial header order: email and tenant name, then icon actions (theme menu and profile control), then Sign out.
@@ -65,7 +65,7 @@ Rules:
 | Theme (auto / light / dark) | Yes | Yes |
 | Email | Yes when signed in | Yes when signed in |
 | Tenant display name | When available | When available |
-| Profile → `/profile` | No | Yes when signed in with an active account — icon control with accessible name “Profile” (and **Open profile** on the retention gate) |
+| Profile → `/profile` | No | Yes when signed in with an active account - icon control with accessible name “Profile” (and **Open profile** on the retention gate) |
 | Sign out / Sign in | Yes | Yes |
 | Account-created success alert | No | Yes after first successful commercial sign-in, **once**, above the wizard |
 

@@ -29,7 +29,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 - [X] T001 Create sample directory `src/ImportToPlanner.Web/wwwroot/samples/` per plan.md
 - [X] T002 [P] Add minimal example CSV `src/ImportToPlanner.Web/wwwroot/samples/import-minimal.csv` (comma-separated UTF-8; header row **Task Name** only; 2+ safe UK English placeholder task rows; no personal data)
-- [X] T003 [P] Add full example CSV `src/ImportToPlanner.Web/wwwroot/samples/import-full.csv` (comma-separated UTF-8; canonical headers for all **IsEnabled** catalog fields at release time — Task Name, Description, Priority, Bucket, Goal, Due Date, Assigned To — with example values valid per `docs/csv-format.md`)
+- [X] T003 [P] Add full example CSV `src/ImportToPlanner.Web/wwwroot/samples/import-full.csv` (comma-separated UTF-8; canonical headers for all **IsEnabled** catalog fields at release time - Task Name, Description, Priority, Bucket, Goal, Due Date, Assigned To - with example values valid per `docs/csv-format.md`)
 
 ---
 
@@ -55,7 +55,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ---
 
-## Phase 3: User Story 1 — Start from a valid example file (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Start from a valid example file (Priority: P1) 🎯 MVP
 
 **Goal**: Download minimal or full sample CSV from the upload step and reach preview without manual column mapping when headers are canonical.
 
@@ -72,7 +72,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ---
 
-## Phase 4: User Story 2 — Import files that use familiar column names (Priority: P1)
+## Phase 4: User Story 2 - Import files that use familiar column names (Priority: P1)
 
 **Goal**: Auto-map common synonym headers without manual assignment when unambiguous.
 
@@ -89,7 +89,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ---
 
-## Phase 5: User Story 3 — Fix incomplete or conflicting mappings (Priority: P2)
+## Phase 5: User Story 3 - Fix incomplete or conflicting mappings (Priority: P2)
 
 **Goal**: Mapping editor for missing Task Name or conflicting assignments; preview blocked until resolved and confirmed.
 
@@ -98,7 +98,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 ### Implementation for User Story 3
 
 - [X] T023 [US3] Implement mapping editor UI on upload step in `src/ImportToPlanner.Web/Features/Import/Pages/Home/` (MudBlazor dialog or panel per mudblazor skill: one control per canonical field, source header dropdown, “Do not import” for optional fields; pre-fill `SuggestedAssignments`; UK English copy)
-- [X] T024 [US3] Handle `Conflict` and `NeedsTaskName` in `ImportWorkflowCoordinator` and `Home.WorkflowActions.razor.cs` — force `ShowMappingEditor`, block preview/import until `ToConfirmedMapping` succeeds with Task Name assigned (FR-008, FR-009, FR-010)
+- [X] T024 [US3] Handle `Conflict` and `NeedsTaskName` in `ImportWorkflowCoordinator` and `Home.WorkflowActions.razor.cs` - force `ShowMappingEditor`, block preview/import until `ToConfirmedMapping` succeeds with Task Name assigned (FR-008, FR-009, FR-010)
 - [X] T025 [US3] On mapping confirm, set `ConfirmedColumnMapping`, `IsColumnMappingConfirmed = true`, invalidate stale preview when mapping changes after preview (data-model.md state transitions)
 - [X] T026 [P] [US3] Add coordinator-focused tests or extend `tests/ImportToPlanner.Web.Tests/HomePageWorkflowTests.cs` to assert preview blocked when proposal is `NeedsTaskName` and allowed after simulated confirm (if pattern exists; otherwise document manual gate in quickstart only)
 
@@ -106,7 +106,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ---
 
-## Phase 6: User Story 4 — Reuse a confirmed mapping for the same layout (Priority: P2)
+## Phase 6: User Story 4 - Reuse a confirmed mapping for the same layout (Priority: P2)
 
 **Goal**: Browser-local layout memory keyed by normalised header layout, not file name or row data.
 
@@ -124,7 +124,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ---
 
-## Phase 7: User Story 5 — See when mapping was automatic (Priority: P3)
+## Phase 7: User Story 5 - See when mapping was automatic (Priority: P3)
 
 **Goal**: Compact summary when auto-mapping succeeds; user can open editor before preview.
 
@@ -157,9 +157,9 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ### Phase Dependencies
 
-- **Phase 1 (Setup)**: No dependencies — sample files can be added early.
+- **Phase 1 (Setup)**: No dependencies - sample files can be added early.
 - **Phase 2 (Foundational)**: Depends on Phase 1 for full-sample column alignment; **blocks all user stories**.
-- **Phase 3 (US1)**: Depends on Phase 2 — MVP delivery point.
+- **Phase 3 (US1)**: Depends on Phase 2 - MVP delivery point.
 - **Phase 4 (US2)**: Depends on Phase 2; can overlap US1 after T016 coordinator wiring.
 - **Phase 5 (US3)**: Depends on Phase 2 and coordinator peek/proposal from T016.
 - **Phase 6 (US4)**: Depends on T025 confirm path from US3.
@@ -182,22 +182,22 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 - T013 and T014 (test files) after T008/T011 respectively.
 - T021 and T022 (US2 tests) in parallel.
 - T035 and T036 (docs) in parallel.
-- After Phase 2, US1 and US2 implementation tasks touch different concerns (samples/UI vs alias/parser) but share coordinator — sequence T015–T016 before heavy US2 parser work to avoid merge conflicts.
+- After Phase 2, US1 and US2 implementation tasks touch different concerns (samples/UI vs alias/parser) but share coordinator - sequence T015–T016 before heavy US2 parser work to avoid merge conflicts.
 
 ### Parallel Example: User Story 2
 
 ```bash
 # After T019 completes, run in parallel:
-# Task T021 — CsvColumnMappingServiceTests alias pack
-# Task T022 — CsvImportParserTests canonical vs alias twins
+# Task T021 - CsvColumnMappingServiceTests alias pack
+# Task T022 - CsvImportParserTests canonical vs alias twins
 ```
 
 ### Parallel Example: Foundational tests
 
 ```bash
 # After T008 and T011:
-# Task T013 — CsvColumnMappingServiceTests.cs
-# Task T014 — CsvImportParserTests mapping cases
+# Task T013 - CsvColumnMappingServiceTests.cs
+# Task T014 - CsvImportParserTests mapping cases
 ```
 
 ---
@@ -223,7 +223,7 @@ Repository layout per plan.md: `src/ImportToPlanner.Application/`, `src/ImportTo
 
 ## Notes
 
-- Excel import (#55) MUST reuse `ICsvColumnMappingService` and `ImportColumnFieldCatalog` later — no second alias list (FR-016, plan.md).
+- Excel import (#55) MUST reuse `ICsvColumnMappingService` and `ImportColumnFieldCatalog` later - no second alias list (FR-016, plan.md).
 - Delimiter/BOM (#133) remains in parser only; mapping MUST NOT re-sniff (FR-017).
 - Issue #132: `Assignee` / `Email` aliases move to Assigned To via catalog (contracts supersede note).
 - All tasks use checklist format with sequential IDs T001–T040.

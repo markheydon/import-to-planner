@@ -32,7 +32,7 @@ Keep shipped commercial account behaviour (spec 008 / issue #64) inside a **sing
 
 ## Constitution Check
 
-*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below — still passes.*
+*GATE: Pre-phase assessment passes. Re-checked after Phase 1 design below - still passes.*
 
 - **I. Dependency Direction**: `Web` / `Commercial` / `Infrastructure.Graph` → Application → Domain. Application will not reference Commercial. Commercial will not reference Graph.
 - **II. Technology-neutral core**: Commercial account/audit/profile types leave Application. Remaining inner types are import/planner policy and shared tenant/session abstractions.
@@ -117,9 +117,9 @@ See [research.md](./research.md). All Technical Context items are resolved from 
 
 ## Phase 1 Design
 
-- [data-model.md](./data-model.md) — ownership move; 008 fields and transitions unchanged.
-- [contracts/commercial-module-contracts.md](./contracts/commercial-module-contracts.md) — project, DI, AppHost, evidence.
-- [quickstart.md](./quickstart.md) — restore, test, format, static topology, optional staging check.
+- [data-model.md](./data-model.md) - ownership move; 008 fields and transitions unchanged.
+- [contracts/commercial-module-contracts.md](./contracts/commercial-module-contracts.md) - project, DI, AppHost, evidence.
+- [quickstart.md](./quickstart.md) - restore, test, format, static topology, optional staging check.
 
 ## Implementation sketch (for `/speckit-tasks`)
 

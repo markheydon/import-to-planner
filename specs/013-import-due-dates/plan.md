@@ -16,7 +16,7 @@ Accept optional CSV heading **Due Date**, parse ISO and UK day-first calendar da
 
 **Primary Dependencies**: Existing `ICsvImportParser` / `CsvTaskRow`, `IPlannerGateway.CreateTaskAsync`, Microsoft Graph `plannerTask.dueDateTime` (Infrastructure only), MudBlazor preview grid, public docs under `docs/`
 
-**Storage**: N/A — no new persistence
+**Storage**: N/A - no new persistence
 
 **Testing**: xUnit v3 in `ImportToPlanner.Tests` (`CsvImportParserTests`, `ImportExecutionUseCaseTests`, `ImportPlanningUseCaseTests`, `GraphPlannerGatewayTests`); architecture compliance unchanged; no AppHost tests; no Playwright for this increment
 
@@ -57,7 +57,7 @@ specs/013-import-due-dates/
 ├── quickstart.md
 ├── contracts/
 │   └── import-due-dates-contracts.md
-└── tasks.md             # Phase 2 (/speckit-tasks) — not created by /speckit-plan
+└── tasks.md             # Phase 2 (/speckit-tasks) - not created by /speckit-plan
 ```
 
 ### Source Code (repository root)
@@ -101,7 +101,7 @@ No constitution violations. Gateway arity increases by one parameter; a create-r
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -118,7 +118,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/import-due-dates-contracts.md](contracts/import-due-dates-contracts.md).
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/import-due-dates-contracts.md](contracts/import-due-dates-contracts.md).
 
 Key design outcomes:
 

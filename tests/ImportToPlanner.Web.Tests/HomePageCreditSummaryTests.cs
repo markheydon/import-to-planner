@@ -75,6 +75,8 @@ public sealed class HomePageCreditSummaryTests
 
         Assert.Contains("Credits used (free monthly)", cut.Markup, StringComparison.OrdinalIgnoreCase);
         Assert.Contains(">0<", cut.Markup, StringComparison.Ordinal);
+        Assert.Contains("Remaining credits", cut.Markup, StringComparison.OrdinalIgnoreCase);
+        Assert.Contains("<td>-</td>", cut.Markup, StringComparison.Ordinal);
         Assert.Contains("Errors: 1", cut.Markup, StringComparison.OrdinalIgnoreCase);
         Assert.Contains("Import finished with errors", cut.Markup, StringComparison.OrdinalIgnoreCase);
         Assert.DoesNotContain("Import complete.", cut.Markup, StringComparison.Ordinal);

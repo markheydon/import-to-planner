@@ -8,7 +8,7 @@
 
 ## Summary
 
-First-time and repeat CSV importers need downloadable examples, synonym header support, optional mapping UI, and browser-local layout memory — without duplicating delimiter logic (#133) or Excel work (#55). Add an Application-level column catalog and mapping service, extend `ICsvImportParser` with header peek and mapping-aware parse, ship `wwwroot` sample files, extend the Home upload step (MudBlazor) with downloads/mapping summary/editor, persist confirmed layouts in `localStorage`, and align public CSV docs with the same samples and alias guidance.
+First-time and repeat CSV importers need downloadable examples, synonym header support, optional mapping UI, and browser-local layout memory - without duplicating delimiter logic (#133) or Excel work (#55). Add an Application-level column catalog and mapping service, extend `ICsvImportParser` with header peek and mapping-aware parse, ship `wwwroot` sample files, extend the Home upload step (MudBlazor) with downloads/mapping summary/editor, persist confirmed layouts in `localStorage`, and align public CSV docs with the same samples and alias guidance.
 
 ## Technical Context
 
@@ -57,7 +57,7 @@ specs/015-csv-column-mapping/
 ├── quickstart.md
 ├── contracts/
 │   └── csv-column-mapping-contracts.md
-└── tasks.md             # Phase 2 (/speckit-tasks) — not created by /speckit-plan
+└── tasks.md             # Phase 2 (/speckit-tasks) - not created by /speckit-plan
 ```
 
 ### Source Code (repository root)
@@ -101,7 +101,7 @@ No constitution violations. No new projects.
 
 ## Phase 0: Research
 
-Complete — see [research.md](research.md).
+Complete - see [research.md](research.md).
 
 Resolved decisions:
 
@@ -119,7 +119,7 @@ No `NEEDS CLARIFICATION` items remain.
 
 ## Phase 1: Design
 
-Complete — see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/csv-column-mapping-contracts.md](contracts/csv-column-mapping-contracts.md).
+Complete - see [data-model.md](data-model.md), [quickstart.md](quickstart.md), and [contracts/csv-column-mapping-contracts.md](contracts/csv-column-mapping-contracts.md).
 
 Key design outcomes:
 
@@ -151,4 +151,4 @@ All gates remain Pass. No Complexity Tracking entries.
 - Add MudBlazor mapping dialog or inline panel per `mudblazor` skill; avoid custom CSS where components suffice.
 - Generate full sample values from `docs/csv-format.md` rules (priority text, due date ISO, assignee placeholder emails).
 - After code changes, run `dotnet format ImportToPlanner.slnx --no-restore --verify-no-changes --verbosity minimal`.
-- Document in plan/tasks that Excel (#55) must call the same Application mapping service — no second alias list.
+- Document in plan/tasks that Excel (#55) must call the same Application mapping service - no second alias list.

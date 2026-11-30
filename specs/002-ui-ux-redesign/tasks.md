@@ -1,4 +1,4 @@
-# Tasks: UI/UX Redesign — Stepped Import Workflow (MudBlazor)
+# Tasks: UI/UX Redesign - Stepped Import Workflow (MudBlazor)
 
 **Input**: Design documents from `/specs/002-ui-ux-redesign/`  
 **Prerequisites**: `plan.md`, `spec.md`, `research.md`, `data-model.md`, `quickstart.md`  
@@ -39,7 +39,7 @@
 
 ---
 
-## Phase 3: User Story 1 — Guided Step-by-Step Import (Priority: P1) 🎯 MVP
+## Phase 3: User Story 1 - Guided Step-by-Step Import (Priority: P1) 🎯 MVP
 
 **Goal**: The user can complete a full end-to-end import through five vertically stacked step cards that unlock in sequence.
 
@@ -66,7 +66,7 @@
 
 ---
 
-## Phase 4: User Story 2 — Clear Visual Status and Progress (Priority: P2)
+## Phase 4: User Story 2 - Clear Visual Status and Progress (Priority: P2)
 
 **Goal**: Users can distinguish completed, active, and locked steps at a glance without reading the full body content.
 
@@ -86,7 +86,7 @@
 
 ---
 
-## Phase 5: User Story 4 — Searchable Selectors for Large Tenant Datasets (Priority: P2)
+## Phase 5: User Story 4 - Searchable Selectors for Large Tenant Datasets (Priority: P2)
 
 **Goal**: Users can search container and plan lists and select results with keyboard or pointer input.
 
@@ -105,7 +105,7 @@
 
 ---
 
-## Phase 6: User Story 3 — Stale Preview Warning (Priority: P3)
+## Phase 6: User Story 3 - Stale Preview Warning (Priority: P3)
 
 **Goal**: If the user changes selections after generating a preview, the execute step locks again and a contextual stale-preview warning appears inline in Step 4.
 

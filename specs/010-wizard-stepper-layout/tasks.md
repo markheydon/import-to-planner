@@ -165,22 +165,22 @@ description: "Task list for feature implementation"
 
 ### Phase Dependencies
 
-- **Setup (Phase 1)**: No dependencies — can start immediately
-- **Foundational (Phase 2)**: Depends on Setup — **BLOCKS all user stories**
-- **User Story 1 (Phase 3)**: Depends on Foundational — core MVP stepper layout
-- **User Story 2 (Phase 4)**: Depends on Phase 3 markup existing — gate/chrome verification; can overlap final US1 tasks
-- **User Story 3 (Phase 5)**: Depends on Phase 3 — requires stepper skeleton and single pane
-- **User Story 4 (Phase 6)**: Depends on Phase 3 — report polish in existing confirm/preview panes
-- **User Story 5 (Phase 7)**: Depends on Phases 3–5 — optional; skip if stacked layout from US1/US3 is already usable
+- **Setup (Phase 1)**: No dependencies - can start immediately
+- **Foundational (Phase 2)**: Depends on Setup - **BLOCKS all user stories**
+- **User Story 1 (Phase 3)**: Depends on Foundational - core MVP stepper layout
+- **User Story 2 (Phase 4)**: Depends on Phase 3 markup existing - gate/chrome verification; can overlap final US1 tasks
+- **User Story 3 (Phase 5)**: Depends on Phase 3 - requires stepper skeleton and single pane
+- **User Story 4 (Phase 6)**: Depends on Phase 3 - report polish in existing confirm/preview panes
+- **User Story 5 (Phase 7)**: Depends on Phases 3–5 - optional; skip if stacked layout from US1/US3 is already usable
 - **Polish (Phase 8)**: Depends on desired user stories being complete
 
 ### User Story Dependencies
 
-- **User Story 1 (P1)**: Can start after Foundational — no dependencies on other stories
-- **User Story 2 (P1)**: Depends on US1 wizard markup — independently testable via gate/chrome tests
-- **User Story 3 (P2)**: Depends on US1 — independently testable once stepper exists
-- **User Story 4 (P3)**: Depends on US1 — independently testable via preview/import journeys
-- **User Story 5 (P4)**: Depends on US1; benefits from US3 rail — **optional**
+- **User Story 1 (P1)**: Can start after Foundational - no dependencies on other stories
+- **User Story 2 (P1)**: Depends on US1 wizard markup - independently testable via gate/chrome tests
+- **User Story 3 (P2)**: Depends on US1 - independently testable once stepper exists
+- **User Story 4 (P3)**: Depends on US1 - independently testable via preview/import journeys
+- **User Story 5 (P4)**: Depends on US1; benefits from US3 rail - **optional**
 
 ### Within Each User Story
 

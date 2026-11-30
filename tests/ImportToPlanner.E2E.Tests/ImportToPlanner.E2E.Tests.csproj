@@ -2,6 +2,7 @@
 
   <PropertyGroup>
     <IsPackable>false</IsPackable>
+    <SkipPlaywrightInstall Condition="'$(SkipPlaywrightInstall)' == ''">true</SkipPlaywrightInstall>
   </PropertyGroup>
 
   <ItemGroup>
@@ -20,5 +21,11 @@
     <ProjectReference Include="..\..\src\ImportToPlanner.Infrastructure.Graph\ImportToPlanner.Infrastructure.Graph.csproj" />
     <ProjectReference Include="..\..\src\ImportToPlanner.Web\ImportToPlanner.Web.csproj" />
   </ItemGroup>
+
+  <Target Name="InstallPlaywrightBrowsers" AfterTargets="Build" Condition="'$(SkipPlaywrightInstall)' != 'true' AND '$(DesignTimeBuild)' != 'true'">
+    <Exec WorkingDirectory="$(OutputPath)"
+          Command="pwsh ./playwright.ps1 install chromium"
+          IgnoreStandardErrorWarningFormat="true" />
+  </Target>
 
 </Project>
