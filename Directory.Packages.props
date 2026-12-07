@@ -12,11 +12,11 @@
     <PackageVersion Include="bunit" Version="2.15.2" />
     <PackageVersion Include="coverlet.collector" Version="10.1.1" />
     <PackageVersion Include="Microsoft.NET.Test.Sdk" Version="18.12.0" />
-    <PackageVersion Include="xunit.v3" Version="4.0.3" />
-    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.1" />
+    <PackageVersion Include="xunit.v3" Version="4.0.4" />
+    <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
-    <PackageVersion Include="Microsoft.Playwright" Version="1.65.1" />
-    <PackageVersion Include="AngleSharp" Version="1.11.0" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.65.2" />
+    <PackageVersion Include="AngleSharp" Version="1.11.1" />
 
     <!-- CSV parsing -->
     <PackageVersion Include="CsvHelper" Version="34.1.0" />
@@ -28,7 +28,7 @@
     <PackageVersion Include="MudBlazor" Version="9.14.0" />
 
     <!-- Microsoft Graph & Kiota -->
-    <PackageVersion Include="Microsoft.Graph" Version="6.11.1" />
+    <PackageVersion Include="Microsoft.Graph" Version="6.12.0" />
     <PackageVersion Include="Microsoft.Kiota.Abstractions" Version="2.1.2" />
 
     <!-- Identity / Authentication -->
