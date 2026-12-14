@@ -8,7 +8,8 @@
     "ghcr.io/devcontainers/features/azure-cli:1": {},
     "ghcr.io/markheydon/devcontainer-features/spec-kit:1": {},
     "ghcr.io/markheydon/devcontainer-features/dev-agent-tools:1": {},
-    "ghcr.io/stu-bell/devcontainer-features/cursor-cli:0": {}
+    "ghcr.io/markheydon/devcontainer-features/solo-dev-vault:1": {},
+    "ghcr.io/markheydon/devcontainer-features/cursor-cli:1": {}
   },
   "mounts": [
     {
@@ -30,8 +31,6 @@
     "INSTALL_PLAYWRIGHT_E2E": "${localEnv:INSTALL_PLAYWRIGHT_E2E}"
   },
   "onCreateCommand": "bash .devcontainer/setup-dotnet-dev-cert.sh && sudo apt-get update && sudo apt-get install -y libnss3-tools",
-  "updateContentCommand": "dotnet restore ImportToPlanner.slnx && dotnet restore src/ImportToPlanner.AppHost/ImportToPlanner.AppHost.csproj",
-  "postCreateCommand": "bash .devcontainer/post-create.sh",
   "postStartCommand": "aspire certs trust --non-interactive",
   "forwardPorts": [
     5126,
