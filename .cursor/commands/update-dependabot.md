@@ -62,27 +62,32 @@ Microsoft.OpenApi's versions are aligned to specific .NET versions therefore the
         update-types:
           - version-update:semver-major
 
-### LTS repos: Microsoft.Extensions.* major versions
+### LTS repos: .NET platform train major versions
 
-While the app targets the current LTS runtime (e.g. net10.0), do not take `Microsoft.Extensions.*` semver-major updates (11.x while on .NET 10). A `microsoft-extensions` group with `update-types: [minor, patch]` is not enough: Dependabot still opens **individual** PRs for majors. Add a job-level ignore:
+While the app targets the current LTS runtime (e.g. `net10.0`), NuGet packages that share the runtime major (10.x) must not jump to the next train (11.x) until you retarget the framework. That includes at least:
+
+- `Microsoft.AspNetCore.*`
+- `Microsoft.EntityFrameworkCore.*`
+- `Microsoft.Extensions.*`
+- `Npgsql.*` (Npgsql and Npgsql.EntityFrameworkCore.PostgreSQL version with .NET)
+
+Groups limited to `minor` + `patch` are not enough: Dependabot still opens **individual** or **multi-dependency** PRs for semver-majors. Add job-level ignores (pattern from [dotnet/aspire dependabot](https://github.com/dotnet/aspire/blob/main/.github/dependabot.yml)):
 
     ignore:
+      - dependency-name: "Microsoft.AspNetCore.*"
+        update-types:
+          - version-update:semver-major
+      - dependency-name: "Microsoft.EntityFrameworkCore.*"
+        update-types:
+          - version-update:semver-major
       - dependency-name: "Microsoft.Extensions.*"
         update-types:
           - version-update:semver-major
-
-### LTS repos: System.* major versions
-
-While the app targets a fixed runtime generation (e.g. `net10.0` in project files and `global.json`), Microsoft ships many runtime-aligned `System.*` packages on the same major band as the next runtime (e.g. `System.Security.Cryptography.Pkcs` 11.0.0 while the repo stays on .NET 10). Repos that pin those packages for transitive security or servicing (often noted in `Directory.Packages.props` as align with .NET N servicing) must stay on the current band's `N.0.x` line, not the next major.
-
-Dependabot treats a 10.x to 11.x bump as semver-major. The `other` group (minor and patch only) does not block those PRs. Add a job-level ignore on the NuGet job when the repo targets a fixed LTS or STS generation:
-
-    ignore:
-      - dependency-name: "System.*"
+      - dependency-name: "Npgsql.*"
         update-types:
           - version-update:semver-major
 
-Apply this alongside the `Microsoft.Extensions.*` ignore for LTS repos. Patch and minor updates within the current band (e.g. 10.0.14 to 10.0.15) should still flow through groups as usual.
+Add matching `aspnetcore`, `entity-framework`, `npgsql`, and `microsoft-extensions` groups with `update-types: [minor, patch]` only. Do not add `System.*` unless the repo pins `System.*` packages in central management.
 
 ### Repos with Aspire hosting packages (`Aspire.*`)
 
