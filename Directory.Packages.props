@@ -15,8 +15,8 @@
     <PackageVersion Include="xunit.v3" Version="4.0.4" />
     <PackageVersion Include="xunit.runner.visualstudio" Version="4.0.2" />
     <PackageVersion Include="NSubstitute" Version="6.2.0" />
-    <PackageVersion Include="Microsoft.Playwright" Version="1.66.0" />
-    <PackageVersion Include="AngleSharp" Version="1.11.1" />
+    <PackageVersion Include="Microsoft.Playwright" Version="1.66.1" />
+    <PackageVersion Include="AngleSharp" Version="1.11.2" />
 
     <!-- CSV parsing -->
     <PackageVersion Include="CsvHelper" Version="34.1.0" />
@@ -25,10 +25,10 @@
     <PackageVersion Include="MinVer" Version="8.0.0" />
 
     <!-- Blazor UI (MudBlazor) -->
-    <PackageVersion Include="MudBlazor" Version="9.15.0" />
+    <PackageVersion Include="MudBlazor" Version="9.16.0" />
 
     <!-- Microsoft Graph & Kiota -->
-    <PackageVersion Include="Microsoft.Graph" Version="6.12.0" />
+    <PackageVersion Include="Microsoft.Graph" Version="6.13.0" />
     <PackageVersion Include="Microsoft.Kiota.Abstractions" Version="2.2.0" />
 
     <!-- Identity / Authentication -->
@@ -74,9 +74,9 @@
     <!-- OpenTelemetry exporters and instrumentation -->
     <PackageVersion Include="OpenTelemetry.Exporter.OpenTelemetryProtocol" Version="1.22.0" />
     <PackageVersion Include="OpenTelemetry.Extensions.Hosting" Version="1.22.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.21.0" />
-    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.21.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.AspNetCore" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Http" Version="1.22.0" />
+    <PackageVersion Include="OpenTelemetry.Instrumentation.Runtime" Version="1.22.0" />
   </ItemGroup>
   <ItemGroup>
     <!-- Transitive security pins (NU1902/NU1903); align with .NET 10 servicing where applicable. -->
